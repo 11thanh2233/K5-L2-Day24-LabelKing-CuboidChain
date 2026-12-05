@@ -1,39 +1,85 @@
-# Day 24 · Dây chuyền cuboid
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Day 24 · Dây chuyền cuboid · Gán và kiểm chéo, viết luật bắt lỗi, nghiệm thu bằng QC 5" width="100%">
+</p>
 
-**AI20K K5 · 240 phút · Nhóm 4–5 người**
+<p align="center">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-2e548a?style=flat-square">
+  <img alt="CVAT 3D" src="https://img.shields.io/badge/CVAT-3D-1a3355?style=flat-square">
+  <img alt="240 phút" src="https://img.shields.io/badge/Bu%E1%BB%95i-240%20ph%C3%BAt-2f8f5b?style=flat-square">
+  <img alt="Nhóm 4–5 người" src="https://img.shields.io/badge/Nh%C3%B3m-4%E2%80%935%20ng%C6%B0%E1%BB%9Di-667085?style=flat-square">
+</p>
 
-Một cuboid đi qua tác giả, K1 rồi K2. Nhóm dùng camera và LiDAR để sửa nhãn, viết luật bắt lỗi, rồi quyết định có giao cả lô hay chưa bằng Phiếu QC 5.
+<h3 align="center">Ba người đã kiểm một lô nhãn.<br><em>Bạn cần bằng chứng gì trước khi ký giao lô?</em></h3>
 
-**Bắt đầu:** [Mở hướng dẫn lab](docs/lab-day24.html) · [Hồ sơ làm bài](ngay-24/lab-24.md) · [Đồng hồ 240 phút](docs/lab/timer-lab-24.html)
+---
+
+> **Bắt đầu ở đây.** Mở [hướng dẫn lab trong trình duyệt](docs/lab-day24.html). Khi bắt tay làm, dùng [sổ tay lệnh Day 24](ngay-24/lab-24.md) và [bảng tự kiểm từng chặng](CHECKPOINTS.md).
+
+Ngày 13 bạn đã căn cuboid. Ngày 14 bạn dùng PointPillars để tạo nhãn gợi ý. Hôm nay, cả nhóm sửa các nhãn đó, chuyền qua hai người kiểm và ghi lại vì sao từng hộp được giữ, sửa, thêm hoặc xóa. Cuối buổi, nhóm ký một quyết định cho cả lô: **Release** để giao, **Hold** để chờ kiểm thêm hoặc **Rework** để sửa rồi kiểm lại.
+
+**Sau buổi này, bạn làm được:**
+
+- Căn tâm, đáy, kích thước và hướng đầu của cuboid bằng camera và các góc nhìn LiDAR.
+- Chuyền một phần việc từ tác giả qua K1 và K2, xuất snapshot sau từng lượt và ghi bằng chứng vào audit.
+- Viết luật gắn cờ, đọc precision/recall và giải thích cờ nhầm hoặc lỗi bỏ sót.
+- Dùng Phiếu QC 5 để kiểm cả hộp đã có và frame có thể còn thiếu vật.
 
 ## Trước buổi học
 
-Clone repo Student được cấp. Nhận địa chỉ CVAT, phần việc và bộ dữ liệu VF đúng phiên bản từ coach. Từ thư mục repo, chạy:
+1. Clone repo Student được cấp, mở terminal ở thư mục repo rồi chạy:
 
-```sh
-python -m pip install -r requirements.txt
-python check_setup.py
+   ```sh
+   python -m pip install -r requirements.txt
+   python check_setup.py
+   ```
+
+   Thấy **Sẵn sàng** nghĩa là các lệnh starter mở được. Coach sẽ cấp địa chỉ CVAT, phần việc và dữ liệu VF; khi có đủ, dùng thêm `--cvat-url` và `--data-vf` để kiểm kết nối và dữ liệu.
+2. Điền [TEAM](TEAM.md). Với mỗi phần việc, ghi rõ ai gán nhãn, ai kiểm lần 1 và ai kiểm lần 2. Mở [đồng hồ Day 24](docs/lab/timer-lab-24.html) nếu nhóm tự canh giờ.
+
+## Lịch buổi học · 240 phút
+
+```mermaid
+flowchart LR
+    T1["14:00 · Chia vai và tạo pre-label"] --> T3["14:45 · Kiểm chéo vòng 1"]
+    T3 --> T4["15:30 · Viết luật"]
+    T4 --> T6["16:30 · Kiểm chéo vòng 2"]
+    T6 --> T7["17:10 · Nghiệm thu"]
+    T7 --> T9["17:35 · Trình bày"]
 ```
 
-Khi có địa chỉ CVAT và đường dẫn dữ liệu, có thể kiểm thêm bằng `python check_setup.py --cvat-url http://localhost:8080 --data-vf /duong-dan/Data-VF`. Thay giá trị bằng địa chỉ và đường dẫn thực tế. Mốc dữ liệu của lab là 50 m và task có năm lớp VF.
-
-## Lịch buổi và sản phẩm
-
-| Giờ | Việc | Kết quả |
+| Giờ | Chặng | Nhóm cần có khi xong |
 | --- | --- | --- |
-| 14:00–14:45 | Chia vai, chốt guideline v0 và chuẩn bị pre-label | Lịch chuyền, task CVAT, snapshot r0 |
-| 14:45–15:30 | Tác giả → K1 → K2, vòng 1 | Ba snapshot mỗi phần việc, nhật ký vòng 1 |
-| 15:30–16:30 | Sprint script, tìm điểm yếu, duyệt thay đổi | `checks.py`, báo cáo script, guideline và lịch v1 |
-| 16:30–17:10 | Vòng 2 với cổng QC | Ba snapshot mỗi phần việc, audit vòng 2, bản v1 |
-| 17:10–17:35 | Phiếu QC 5, coach mở gold | Hai CSV QC, quyết định lô, báo cáo sau đối chiếu |
-| 17:35–18:00 | Trình bày, tình huống khách trả lô, exit ticket | Bài trình bày 5 slide và phiếu cá nhân |
+| 14:00–14:45 | T1–T2 · Chia vai, guideline v0, pre-label | Lịch chuyền và snapshot gốc r0 cho từng phần việc |
+| 14:45–15:30 | T3 · Tác giả → K1 → K2 | Ba snapshot mỗi phần việc, nhật ký vòng 1 |
+| 15:30–16:30 | T4–T5 · Viết luật, tìm điểm yếu, duyệt thay đổi | `checks.py`, báo cáo script, guideline v1 |
+| 16:30–17:10 | T6 · Vòng 2 có cổng QC | Nhãn v1, snapshot và nhật ký vòng 2 |
+| 17:10–17:35 | T7–T8 · Nghiệm thu, đối chiếu gold do coach mở | Hai CSV QC, quyết định lô, nhận xét có số |
+| 17:35–18:00 | T9 · Trình bày và exit ticket | Năm slide của nhóm, phiếu cá nhân |
 
-Xem [CHECKPOINTS](CHECKPOINTS.md) để biết khi nào qua chặng. Điền [TEAM](TEAM.md) bằng mã vai hoặc bí danh. Khi chuẩn bị nộp, xem [SUBMISSION](SUBMISSION.md), [RUBRIC](RUBRIC.md) và [RULES](RULES.md).
+## Làm lab · Mở đúng công cụ ở từng chặng
 
-## Công cụ và biểu mẫu
+| Khi cần | Dùng |
+| --- | --- |
+| Chia lượt và xuất snapshot CVAT | [Lệnh T1–T3](ngay-24/lab-24.md#t1t3--chia-lượt-và-xuất-snapshot), [mẫu audit vòng 1](templates/audit_log_r1.csv) |
+| Viết thêm luật và xem audit | [Lệnh T4–T6](ngay-24/lab-24.md#t4t6--sprint-và-cổng-qc), [starter ba luật](scripts/checks_starter.py), [mẫu audit vòng 2](templates/audit_log_r2.csv) |
+| Quyết định có giao lô | [Phiếu QC 5](docs/qc5.html), [mẫu kiểm cuboid](docs/qc5.csv), [mẫu quét frame](docs/qc5-frames.csv) |
+| Soát đủ tệp trước khi nộp | `python -m labkit`; dùng `--checkpoint round-1` hoặc `--checkpoint qc` nếu đang giữa buổi |
 
-- [Lệnh thực hành](ngay-24/lab-24.md) cho lịch chuyền, xuất snapshot, chạy luật và đọc audit.
-- [Phiếu QC 5](docs/qc5.html), [CSV mẫu cuboid](docs/qc5.csv), [CSV quét frame](docs/qc5-frames.csv) và [mẫu audit/đề xuất](templates/).
-- `python -m labkit --checkpoint qc` soát hồ sơ ở mốc nghiệm thu. Dùng `round-1` để kiểm vòng 1 hoặc `submit` để kiểm hồ sơ cuối buổi.
+> [!IMPORTANT]
+> T7 kiểm ít nhất 60 cuboid của **cả nhóm** và quét thêm frame để tìm vật chưa có hộp. Một E5 nặng đã xác minh trong lượt quét dẫn đến **Rework** dù các hộp trong mẫu đạt. Nếu bằng chứng còn thiếu, ghi ca chờ phân xử. Xem [quy định làm bài](RULES.md) và [luật quyết định đầy đủ](docs/lab-day24.html#khuon-qc5).
 
-Kết quả làm bài nằm trong `ket-qua/` trên máy. Giữ dữ liệu VF, gold, ảnh, nhãn và kết quả chấm trong phạm vi lớp.
+## Chấm điểm và nộp bài
+
+Bài nhóm có **100 điểm**. [Rubric](RUBRIC.md) cho biết coach chấm guideline, audit, script, cải thiện qua hai vòng, QC 5, đối chiếu gold và trình bày như thế nào. Exit ticket nộp cá nhân.
+
+Trước khi gửi hồ sơ, chạy `python -m labkit --checkpoint submit` và đối chiếu [danh sách tệp phải nộp](SUBMISSION.md). Giữ đầu ra trong `ket-qua/` và gửi qua kênh riêng do coach chỉ định. Dữ liệu VF, ảnh, nhãn thật, gold và kết quả chấm giữ trong phạm vi lớp.
+
+## Bản đồ repo
+
+| Vị trí | Nội dung |
+| --- | --- |
+| [`docs/`](docs/) | Hướng dẫn HTML, đồng hồ và Phiếu QC 5 |
+| [`ngay-24/`](ngay-24/) | Sổ tay lệnh theo chặng |
+| [`scripts/`](scripts/) | Lịch chuyền, xuất snapshot, starter kiểm hộp và báo cáo audit |
+| [`templates/`](templates/) | Mẫu nhật ký và đề xuất đổi guideline |
+| [`ket-qua/`](ket-qua/) | Hồ sơ làm bài trên máy, được Git bỏ qua |
