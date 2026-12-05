@@ -41,9 +41,15 @@ Ngày 13 bạn đã căn cuboid. Ngày 14 bạn dùng PointPillars để tạo n
 
 Dùng [ảnh bãi xe thật](docs/assets/nhap-mon/bai-xe.jpg) để tìm đèn hậu, mặt đường và phần thân xe bị che. [Bài nhập môn đặt ảnh cạnh cả ba sơ đồ](docs/lab/nhap-mon-day-24.html#anh-xe).
 
+**Thử trên CVAT:** Trỏ chuột vào dòng **Car** trong bảng **Objects** để hiện chấm điều khiển. Vòng vàng trong ảnh chỉ vị trí bắt đầu kéo. Cả ba ảnh chụp dùng [cảnh điểm minh họa tự tạo](docs/assets/nhap-mon/NGUON-ANH.md#ảnh-chụp-cvat).
+
 ### A · Hộp quay ngược đầu
 
 ![Hai hộp cùng vị trí và kích thước. Bên đúng chỉ đầu xe, bên sai chỉ đuôi.](docs/assets/nhap-mon/huong-hop.png)
+
+![Ảnh CVAT Top. Vòng số 1 bao quanh chấm xanh nằm ngoài hộp, ngay phía trên cạnh dài.](docs/assets/cvat-demo/top-xoay.png)
+
+**1 · Xoay ở Top (góc trên).** Nhấn giữ **chấm xanh** phía ngoài hộp rồi kéo theo cung quanh tâm. So lại mũi tên hướng đầu xe với camera.
 
 **Thử nhìn:** Dấu hiệu nào cho biết mũi tên đang chỉ về đuôi?
 
@@ -58,6 +64,10 @@ Dùng [ảnh bãi xe thật](docs/assets/nhap-mon/bai-xe.jpg) để tìm đèn h
 
 ![Góc nhìn bên. Hộp đúng chạm mặt đường. Hộp sai có khoảng hở dưới đáy.](docs/assets/nhap-mon/day-hop.png)
 
+![Ảnh CVAT Side. Vòng số 2 nằm trong lòng hộp, cách các chấm đỏ ở góc.](docs/assets/cvat-demo/side-ha.png)
+
+**2 · Hạ ở Side (góc bên).** Nhấn giữ **trong lòng hộp**, tránh các chấm góc, rồi kéo thẳng xuống. Dừng khi đáy chạm hàng điểm nền. Cách này giữ nguyên chiều cao hộp.
+
 **Thử nhìn:** Hạ cả hộp hay chỉ kéo cạnh đáy?
 
 <details>
@@ -70,6 +80,10 @@ Hạ cả hộp. Kéo riêng cạnh đáy làm thay đổi chiều cao của khu
 ### C · Hộp quá nhỏ hay lệch tâm?
 
 ![Cùng một thân xe với hộp đúng, hộp co nhỏ quanh cùng tâm và hộp giữ kích thước nhưng bị lệch tâm.](docs/assets/nhap-mon/kich-thuoc-va-tam.png)
+
+![Ảnh CVAT Front. Vòng số 3 bao quanh chấm đỏ ở góc trên bên phải của hộp.](docs/assets/cvat-demo/front-noi.png)
+
+**3 · Nới ở Front (góc trước).** Nhấn giữ **chấm đỏ ở góc trên bên phải** rồi kéo ngang ra ngoài để nới chiều rộng. Mép đối diện giữ nguyên nên tâm hộp sẽ dịch theo. Kiểm lại cả hai mép trước khi lưu.
 
 **Thử nhìn:** Hộp nào cần nới cạnh? Hộp nào cần dời nguyên khung?
 
