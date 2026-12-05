@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 24 · Phiếu QC 5</title>
+<style>
+  body { max-width: 54rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #182634; }
+  a { color: #095f82; }
+  fieldset { border: 1px solid #aabdc7; border-radius: .4rem; margin: 1rem 0; padding: 1rem; }
+  legend { font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .7rem 1rem; }
+  label { display: block; }
+  input, select, textarea, button { font: inherit; box-sizing: border-box; }
+  label > :is(input, select, textarea) { display: block; width: 100%; padding: .25rem; }
+  output { display: block; border: 1px solid #aabdc7; padding: .7rem; margin: .7rem 0; }
+  button { padding: .35rem .7rem; }
+  .print-notes { display: none; }
+  @media print {
+    .no-print { display: none; }
+    .print-notes { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+    fieldset { break-inside: avoid; }
+    body { margin: 0; }
+  }
+</style>
+<main>
+  <h1>Phiếu QC 5</h1>
+  <p>Nhập tổng từ hai CSV đã đối chiếu với phạm vi của cả nhóm. In hoặc lưu PDF để giữ bản đã điền.</p>
+  <nav class="no-print" aria-label="Tài liệu QC">
+    <a href="qc5.csv" download>Mẫu cuboid</a> ·
+    <a href="qc5-frames.csv" download>Mẫu quét frame</a> ·
+    <a href="lab-day24.html#khuon-qc5">Luật quyết định</a>
+  </nav>
+  <form id="qc">
+    <fieldset>
+      <legend>Lô đã khóa</legend>
+      <div class="grid">
+        <label>Mã lô và nhóm<input name="lot" required></label>
+        <label>Task/job và nguồn manifest<input name="task" required></label>
+        <label>Phiên bản XML hoặc mã băm<input name="snapshot" required></label>
+        <label>Phiên bản guideline<input name="guideline" required></label>
+        <label>Người ký và thời điểm<input name="reviewer" required></label>
+        <label>Tổng số frame trong lô<input name="lotFrames" type="number" min="1" step="1" required></label>
+        <label>Đã đối chiếu đúng phiên bản và phạm vi cho các phát hiện?
+          <select name="scope" required><option value="">Chọn</option><option value="yes">Đã đối chiếu</option><option value="no">Chưa</option></select>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Mẫu cuboid</legend>
+      <div class="grid">
+        <label>Số cuboid duy nhất đã kiểm<input name="boxes" type="number" min="0" step="1" required></label>
+        <label>Lỗi nặng<input name="severeBoxes" type="number" min="0" step="1" required></label>
+        <label>Lỗi chính<input name="majorBoxes" type="number" min="0" step="1" required></label>
+        <label>Lỗi nhẹ<input name="minorBoxes" type="number" min="0" step="1" required></label>
+        <label>Cuboid chờ phân xử<input name="pendingBoxes" type="number" min="0" step="1" required></label>
+        <label>Số cuboid ở phần việc ít mẫu nhất<input name="minPart" type="number" min="0" step="1" required></label>
+        <label>Cuboid trong frame bẫy<input name="traps" type="number" min="0" step="1" required></label>
+        <label>Truck hoặc Bus và dải trên 30–50 m đã lấy mẫu nếu có?
+          <select name="coverage" required><option value="">Chọn</option><option value="yes">Đủ hoặc không áp dụng</option><option value="no">Còn thiếu</option></select>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Quét frame</legend>
+      <div class="grid">
+        <label>Số frame trong danh sách quét<input name="planned" type="number" min="0" step="1" required></label>
+        <label>Số frame đã quét<input name="scanned" type="number" min="0" step="1" required></label>
+        <label>Số frame có E5 đã xác minh<input name="e5Frames" type="number" min="0" step="1" required></label>
+        <label>Phát hiện E5 nặng (≤30 m)<input name="severeE5" type="number" min="0" step="1" required></label>
+        <label>Phát hiện E5 chính (&gt;30 đến 50 m)<input name="majorE5" type="number" min="0" step="1" required></label>
+        <label>Phát hiện chờ phân xử<input name="pendingE5" type="number" min="0" step="1" required></label>
+        <label>Danh sách quét có ≥1 frame mỗi phần việc?
+          <select name="frameCoverage" required><option value="">Chọn</option><option value="yes">Có</option><option value="no">Chưa</option></select>
+        </label>
+        <label>Hai CSV khớp phạm vi, không trùng và có bằng chứng theo luật?
+          <select name="logs" required><option value="">Chọn</option><option value="yes">Có</option><option value="no">Chưa</option></select>
+        </label>
+      </div>
+    </fieldset>
+    <label class="no-print">Phân bổ mẫu theo phần việc, cách chọn frame, bằng chứng và việc tiếp theo
+      <textarea name="notes" rows="4" required></textarea>
+    </label>
+    <p class="print-notes" id="print-notes"></p>
+    <output id="result" aria-live="polite">Điền phiếu để tính quyết định.</output>
+    <div class="no-print">
+      <button type="submit">Tính quyết định</button>
+      <button type="button" id="print" disabled>In hoặc lưu PDF</button>
+    </div>
+  </form>
+</main>
+<script>
+function decide(d) {
+  if (d.scope !== 'yes') {
+    return ['Hold', 'Xác minh phiên bản và phạm vi của phát hiện.'];
+  }
+  const validBoxes = d.severeBoxes + d.majorBoxes + d.minorBoxes <= d.boxes
+    && Math.max(d.pendingBoxes, d.minPart, d.traps) <= d.boxes;
+  const findings = d.severeE5 + d.majorE5;
+  const validFrames = d.planned <= d.lotFrames && d.scanned <= d.planned
+    && d.e5Frames <= Math.min(d.scanned, findings)
+    && (findings === 0 || d.e5Frames > 0)
+    && (d.scanned > 0 || d.pendingE5 === 0);
+  if ((validBoxes && d.severeBoxes > 0) || (validFrames && d.severeE5 > 0)) {
+    return ['Rework', 'Đã xác minh lỗi nặng trong phạm vi.'];
+  }
+  if (!validBoxes || !validFrames || d.logs !== 'yes') {
+    return ['Hold', 'Sửa số liệu hoặc nhật ký rồi kiểm lại.'];
+  }
+  if (d.boxes < 60 || d.minPart < 10 || d.traps < 6 || d.coverage !== 'yes') {
+    return ['Hold', 'Chưa đủ hạn ngạch mẫu cuboid.'];
+  }
+  if (20 * d.majorBoxes > d.boxes) {
+    return ['Rework', 'Tỷ lệ lỗi chính trong mẫu cuboid vượt 5%.'];
+  }
+  if (d.planned === 0 || d.scanned < d.planned || d.frameCoverage !== 'yes') {
+    return ['Hold', 'Chưa quét đủ frame theo danh sách và phần việc.'];
+  }
+  if (d.pendingBoxes > 0 || d.pendingE5 > 0) {
+    return ['Hold', 'Có ca chờ phân xử.'];
+  }
+  return ['Release', 'Đủ mẫu và độ phủ, không có lỗi nặng hoặc ca chờ, tỷ lệ lỗi chính trong mẫu ≤5%.'];
+}
+
+const form = document.querySelector('#qc');
+const result = document.querySelector('#result');
+const printButton = document.querySelector('#print');
+form.addEventListener('input', () => {
+  result.textContent = 'Phiếu đã thay đổi. Tính lại trước khi ký.';
+  printButton.disabled = true;
+});
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  for (const input of form.querySelectorAll('input[type="number"]')) {
+    data[input.name] = input.valueAsNumber;
+  }
+  const [status, reason] = decide(data);
+  const rate = data.boxes ? new Intl.NumberFormat('vi', { maximumFractionDigits: 2 }).format(100 * data.majorBoxes / data.boxes) + '%' : 'chưa có mẫu';
+  result.textContent = `${status} · ${reason} Lỗi chính trong mẫu: ${data.majorBoxes}/${data.boxes} (${rate}). Frame có E5 xác minh: ${data.e5Frames}/${data.scanned} frame đã quét.`;
+  printButton.disabled = false;
+});
+window.addEventListener('beforeprint', () => {
+  document.querySelector('#print-notes').textContent = form.elements.namedItem('notes').value;
+});
+printButton.addEventListener('click', () => window.print());
+</script>
+</html>

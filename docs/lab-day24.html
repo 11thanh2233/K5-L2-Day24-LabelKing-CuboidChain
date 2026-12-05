@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Ngày 24 · Dây chuyền cuboid</title>
+<style>
+  :root {
+    --vin-blue: #2e548a; --vin-blue-dark: #1a3355; --vin-red: #c83538; --light-blue: #dce6f5;
+    --ok: #2f8f5b; --amber: #d98a1c; --line: #d5deec; --soft: #f4f7fc; --fg: #2d2d2d; --muted: #667085;
+    --surface: #fff; --font: "Be Vietnam Pro", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.65 var(--font); color: var(--fg); background: var(--soft); }
+  header.top { background: var(--vin-blue); color: #fff; padding: 36px 16px 30px; border-bottom: 6px solid var(--vin-red); }
+  header.top > div, main, nav.toc > div { max-width: 1040px; margin: 0 auto; }
+  header.top img { height: 40px; }
+  header.top .eyebrow { margin-top: 18px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+  header.top h1 { margin: 6px 0 8px; font-size: clamp(26px, 4vw, 38px); font-weight: 800; line-height: 1.2; }
+  header.top p { margin: 0; opacity: .9; max-width: 72ch; }
+  .coach-only { display: inline-block; margin-top: 14px; background: var(--vin-red); color: #fff; font-weight: 700; font-size: 13px; padding: 3px 12px; border-radius: 999px; }
+  nav.toc { background: #fff; border-bottom: 1px solid var(--line); padding: 10px 16px; position: sticky; top: 0; z-index: 5; }
+  nav.toc > div { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+  nav.toc a { color: var(--vin-blue); text-decoration: none; white-space: nowrap; }
+  nav.toc a:hover { text-decoration: underline; }
+  main { padding: 8px 16px 64px; }
+  section.part { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin-top: 22px; scroll-margin-top: 60px; }
+  section.part > h2 { margin: 0 0 14px; font-size: 22px; color: var(--vin-blue-dark); display: flex; gap: 12px; align-items: baseline; }
+  section.part > h2 .n { font: 700 14px var(--mono); color: #fff; background: var(--vin-blue); border-radius: 6px; padding: 2px 8px; }
+  section.part.spec { border: 2px solid var(--vin-red); }
+  section.part.spec > h2 .n { background: var(--vin-red); }
+  h3 { font-size: 17px; color: var(--vin-blue-dark); margin: 18px 0 8px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  a { color: var(--vin-blue); }
+  code { font: 500 .9em var(--mono); background: var(--light-blue); color: var(--vin-blue-dark); padding: 1px 6px; border-radius: 4px; }
+  pre { font: 500 14px/1.5 var(--mono); background: #0f1b2d; color: #e6edf7; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: none; color: inherit; padding: 0; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+  .meta > div { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .meta b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .box { border-left: 5px solid var(--vin-blue); background: rgba(46,84,138,.06); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .box.warn { border-left-color: var(--vin-red); background: rgba(200,53,56,.06); }
+  .box.ok { border-left-color: var(--ok); background: rgba(47,143,91,.07); }
+  .box > b:first-child { display: block; margin-bottom: 4px; color: var(--vin-blue-dark); }
+  .scroll { overflow-x: auto; margin: 10px 0; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 560px; }
+  table.t th { background: var(--vin-blue); color: #fff; text-align: left; padding: 8px 12px; font-weight: 600; }
+  table.t td { border-top: 1px solid var(--line); padding: 8px 12px; vertical-align: top; }
+  table.t tr.hl td { background: rgba(200,53,56,.08); }
+  table.t tr.brk td { background: rgba(217,138,28,.10); }
+  table.t td.num, table.t th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  table.t tfoot td { font-weight: 700; border-top: 2px solid var(--vin-blue); }
+  .task { border: 1px solid var(--line); border-radius: 10px; margin: 14px 0; overflow: hidden; }
+  .task-h { background: var(--light-blue); padding: 10px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .task-h b { color: var(--vin-blue-dark); font-size: 17px; }
+  .task-h .min { font: 700 14px var(--mono); color: var(--vin-red); white-space: nowrap; }
+  .task > .c { padding: 8px 16px 12px; }
+  .task dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 14px; margin: 8px 0; }
+  .task dt { font-weight: 700; color: var(--vin-blue-dark); font-size: 14px; text-transform: uppercase; letter-spacing: .04em; }
+  .task dd { margin: 0; }
+  ol.check { list-style: none; padding-left: 0; }
+  ol.check li { padding-left: 30px; position: relative; }
+  ol.check li::before { content: ""; position: absolute; left: 4px; top: 5px; width: 15px; height: 15px; border: 2px solid var(--vin-blue); border-radius: 3px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: var(--light-blue); color: var(--vin-blue-dark); vertical-align: 1px; }
+  .pill.red { background: rgba(200,53,56,.14); color: var(--vin-red); }
+  .pill.ok { background: rgba(47,143,91,.14); color: var(--ok); }
+  .q { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  .q .stem { font-weight: 600; }
+  .q .ans { margin-top: 10px; background: rgba(47,143,91,.07); border-left: 4px solid var(--ok); padding: 8px 14px; border-radius: 0 6px 6px 0; }
+  .figure { margin: 14px 0; text-align: center; }
+  .figure svg { max-width: 100%; height: auto; }
+  .figure figcaption { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  footer.end { max-width: 1040px; margin: 30px auto 0; padding: 0 16px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 640px) { section.part { padding: 18px 16px; } body { font-size: 15px; } .task dl { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; font-size: 12pt; }
+    nav.toc { display: none; }
+    header.top { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section.part { break-inside: auto; border: 0; padding: 0; margin-top: 18pt; }
+    .task, .q, table.t tr { break-inside: avoid; }
+    table.t th, .task-h, section.part > h2 .n { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <div class="eyebrow">AI20K K5 · B–C · Ngày 24 · Buổi lab 14:00–18:00</div>
+  <h1>Lab Ngày 24: Dây chuyền cuboid</h1>
+  <p>Cả nhóm sửa pre-label PointPillars thành nhãn cuboid chuẩn bằng dây chuyền chuyền tay: người sau kiểm và sửa việc của người trước. Nhóm tự viết script bắt lỗi, lập báo cáo điểm yếu của từng thành viên, rồi so với gold ẩn.</p>
+  <span class="coach-only">Tài liệu thực hành dành cho học viên</span>
+</div></header>
+<nav class="toc"><div>
+  <a href="#tong-quan">1 Tổng quan</a><a href="#cau-chuyen">2 Câu chuyện</a><a href="#day-chuyen">3 Dây chuyền &amp; vai</a>
+  <a href="#du-lieu">4 Dữ liệu</a><a href="#chuan-bi">5 Chuẩn bị</a><a href="#kich-ban">6 Lịch 240′</a>
+  <a href="#nhiem-vu">7 Nhiệm vụ</a><a href="#khuon">8 Khuôn biểu mẫu</a><a href="#thach-thuc">9 Thách thức</a>
+  <a href="#loi">11 Lỗi hay gặp</a><a href="#exit">12 Exit ticket</a>
+
+</div></nav>
+<main>
+<section class="part" id="tong-quan"><h2><span class="n">1</span>Tổng quan</h2>
+  <div class="meta">
+    <div><b>Thời lượng</b>240′ gồm 10′ điểm danh đầu giờ</div>
+    <div><b>Nhóm</b>4–5 người, mọi người cùng gán và kiểm</div>
+    <div><b>Công cụ</b>CVAT 3D, PointPillars Day 14, Python</div>
+    <div><b>Dữ liệu</b>VF, 6 frame mỗi người, nhãn gold ẩn của coach</div>
+  </div>
+  <h3>Đầu ra học tập</h3>
+  <ol>
+    <li>Vận hành dây chuyền gán 3 lượt (tác giả, người kiểm 1, người kiểm 2) trên cuboid và ghi nhật ký kiểm theo mã lỗi E1–E8.</li>
+    <li>Viết script kiểm lỗi cuboid (luật đáy z, kích thước, số điểm, cộng thêm ít nhất 3 luật của nhóm) và đo recall, precision so với nhật ký của người.</li>
+    <li>Đọc nhật ký để tìm điểm yếu của từng thành viên, đặt một hành động cải thiện cho mỗi người, rồi chứng minh bằng số liệu vòng 2.</li>
+    <li>Phân biệt "ai cũng giữ nguyên" với "đúng": so kết quả cuối với gold ẩn và nhận ra lỗi do chính người kiểm gây ra.</li>
+    <li>Ra quyết định Release, Hold hoặc Rework cho lô cuboid dựa trên Phiếu QC 5 có số liệu.</li>
+  </ol>
+  <div class="box"><b>Bài này không làm gì</b>Không gán track, không nội suy, không dạy lại 7 tham số cuboid hay Bảng 4.3 (đã học ở Day 13 và buổi sáng). Chưa có tracking vì Ngày 26 mới dạy. Mỗi cuboid là Shape của một frame.</div>
+  <div class="box warn"><b>Quy tắc buổi</b>1) Mọi thay đổi quy tắc đi qua form đề xuất đổi quy tắc, không sửa guideline bằng miệng. 2) Mọi kết luận có số liệu, không "khoảng". 3) Báo cáo điểm yếu là phản hồi nghề nghiệp, không dùng để xếp hạng người.</div>
+</section>
+
+<section class="part" id="cau-chuyen"><h2><span class="n">2</span>Câu chuyện của buổi</h2>
+  <p>Nhóm là một xưởng nhãn nhận hợp đồng gán cuboid cho dự án xe tự lái. Máy đã gán sẵn bằng PointPillars. Khách hàng không hỏi máy gán nhanh cỡ nào mà hỏi một câu: <b>"Lô này đạt chuẩn chưa, và các bạn biết vì sao?"</b></p>
+  <p>Xưởng làm theo dây chuyền như nhà máy: không ai tự kiểm việc của mình. Người đầu sửa pre-label, người sau kiểm và sửa việc của người trước, người thứ ba kiểm lại cả hai. Ghi lại mọi lỗi tìm được cho phép nhóm trả lời hai câu hỏi mà một nhà máy luôn phải trả lời: <b>lỗi nào lặp lại</b> và <b>ai đang yếu ở đâu</b>. Từ đó nhóm viết script để bắt lỗi lặp lại tự động, rồi chạy vòng 2 với script làm cổng chất lượng.</p>
+  <p>Cuối buổi coach mở gold ẩn. Hai bài học khó nhất thường xuất hiện cùng lúc:</p>
+  <ul>
+    <li><b>Người kiểm cũng tạo lỗi.</b> Có hộp đúng bị sửa thành sai (kiểm quá tay) và hộp sai bị bỏ lọt qua cả hai lượt kiểm.</li>
+    <li><b>Ai cũng giữ nguyên không có nghĩa là đúng.</b> Cả ba người cùng thừa hưởng lỗi của pre-label và cùng bỏ qua, nên nhật ký không có dòng lỗi nào. Ngày 25 sẽ khai thác điểm này.</li>
+  </ul>
+</section>
+
+<section class="part" id="day-chuyen"><h2><span class="n">3</span>Dây chuyền và vai trong nhóm</h2>
+  <h3>Gói frame và phần việc</h3>
+  <p>Mỗi nhóm có <b>N người</b> (N = 4 hoặc 5) và nhận <b>6·N frame</b> (N = 4: 24 frame; N = 5: 30 frame), chia thành N <b>phần việc</b> A…, mỗi phần việc 6 frame. Mỗi phần việc đi qua 3 người theo thứ tự: <b>tác giả → người kiểm 1 (K1) → người kiểm 2 (K2)</b>. Phần k có tác giả là thành viên k, K1 là thành viên k+1, K2 là thành viên k+2 (vòng tròn). Ba lượt chạy song song nên ở mỗi lượt mỗi người làm đúng một phần việc khác nhau.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 760 330" role="img" aria-label="Ma trận chuyền tay 4 người, 3 lượt">
+      <style>
+        .h{font:700 15px "Be Vietnam Pro",system-ui,sans-serif;fill:#1a3355}
+        .c{font:700 15px "Be Vietnam Pro",system-ui,sans-serif;fill:#fff}
+        .s{font:500 12px "Be Vietnam Pro",system-ui,sans-serif;fill:#667085}
+        .n{font:600 15px "Be Vietnam Pro",system-ui,sans-serif;fill:#2d2d2d}
+      </style>
+      <text x="20" y="34" class="h">Thành viên</text>
+      <text x="200" y="22" class="h">Lượt 1 · 15′</text><text x="200" y="40" class="s">tác giả sửa pre-label</text>
+      <text x="400" y="22" class="h">Lượt 2 · 15′</text><text x="400" y="40" class="s">K1 kiểm, sửa, ghi nhật ký</text>
+      <text x="600" y="22" class="h">Lượt 3 · 15′</text><text x="600" y="40" class="s">K2 kiểm cả hai lần trước</text>
+      <g>
+        <text x="20" y="94" class="n">1 · An</text><text x="20" y="164" class="n">2 · Bình</text><text x="20" y="234" class="n">3 · Chi</text><text x="20" y="304" class="n">4 · Dũng</text>
+        <rect x="190" y="60" width="170" height="54" rx="8" fill="#2e548a"/><text x="205" y="92" class="c">Phần A · Tác giả</text>
+        <rect x="390" y="60" width="170" height="54" rx="8" fill="#d98a1c"/><text x="405" y="92" class="c">Phần D · K1</text>
+        <rect x="590" y="60" width="160" height="54" rx="8" fill="#c83538"/><text x="605" y="92" class="c">Phần C · K2</text>
+        <rect x="190" y="130" width="170" height="54" rx="8" fill="#2e548a"/><text x="205" y="162" class="c">Phần B · Tác giả</text>
+        <rect x="390" y="130" width="170" height="54" rx="8" fill="#d98a1c"/><text x="405" y="162" class="c">Phần A · K1</text>
+        <rect x="590" y="130" width="160" height="54" rx="8" fill="#c83538"/><text x="605" y="162" class="c">Phần D · K2</text>
+        <rect x="190" y="200" width="170" height="54" rx="8" fill="#2e548a"/><text x="205" y="232" class="c">Phần C · Tác giả</text>
+        <rect x="390" y="200" width="170" height="54" rx="8" fill="#d98a1c"/><text x="405" y="232" class="c">Phần B · K1</text>
+        <rect x="590" y="200" width="160" height="54" rx="8" fill="#c83538"/><text x="605" y="232" class="c">Phần A · K2</text>
+        <rect x="190" y="270" width="170" height="54" rx="8" fill="#2e548a"/><text x="205" y="302" class="c">Phần D · Tác giả</text>
+        <rect x="390" y="270" width="170" height="54" rx="8" fill="#d98a1c"/><text x="405" y="302" class="c">Phần C · K1</text>
+        <rect x="590" y="270" width="160" height="54" rx="8" fill="#c83538"/><text x="605" y="302" class="c">Phần B · K2</text>
+      </g>
+    </svg>
+    <figcaption>Ví dụ N = 4. Mỗi phần việc đi qua An (tác giả), Bình (K1), Chi (K2). Nhóm 5 người thêm phần E và Thành viên 5 theo cùng quy tắc vòng tròn.</figcaption>
+  </figure>
+  <div class="box"><b>Sau mỗi lượt, lưu một bản chụp (snapshot)</b>Cuối mỗi lượt từng người xuất phần việc của mình thành CSV Bảng A (xem mục 13.1), đặt tên <code>r1_L1_T.csv</code> (vòng 1, phần việc 1, sau lượt tác giả), <code>r1_L1_K1.csv</code>, <code>r1_L1_K2.csv</code>. Ba bản chụp này là dữ liệu để tính "người kiểm bắt được bao nhiêu lỗi thật và gây thêm bao nhiêu lỗi" ở phút 200.</div>
+  <h3>Vai phụ trách cố định cả buổi</h3>
+  <div class="scroll"><table class="t"><thead><tr><th>Mũ</th><th>Việc chính</th><th>Sản phẩm</th></tr></thead><tbody>
+    <tr><td><b>Guideline owner</b></td><td>Giữ guideline v0/v1, bảng mã lỗi, changelog; gửi đề xuất đổi quy tắc</td><td><code>guideline_v0.md</code>, <code>guideline_v1.md</code>, đề xuất đổi quy tắc</td></tr>
+    <tr><td><b>Script lead</b></td><td>Giữ <code>checks.py</code>, chạy đo recall/precision; chia việc viết luật cho cả nhóm</td><td><code>checks.py</code>, <code>script_report.md</code></td></tr>
+    <tr><td><b>Audit lead</b></td><td>Gom nhật ký của các lượt, chạy <code>audit_report.py</code>, soạn báo cáo điểm yếu</td><td><code>audit_log_r1.csv</code>, <code>member_report_v0.md</code></td></tr>
+    <tr><td><b>QA lead</b></td><td>Rút mẫu ≥ 60 cuboid, chia lượt quét E5 theo frame và ký quyết định</td><td><code>qc5.csv</code>, <code>qc5-frames.csv</code>, <code>decision.md</code></td></tr>
+    <tr><td><b>Thành viên 5</b> (nếu có)</td><td>Điều phối lịch chuyền và đồng hồ, kiểm tên file và snapshot</td><td>lịch chuyền, checklist nộp</td></tr>
+  </tbody></table></div>
+  <p>Nhóm 4 người: Script lead kiêm điều phối. Vai phụ trách không thay thế việc gán và kiểm: ai cũng làm đủ ba vai tác giả, K1, K2.</p>
+</section>
+
+<section class="part" id="du-lieu"><h2><span class="n">4</span>Dữ liệu và phạm vi</h2>
+<ul><li>Chỉ dùng file và task do coach cấp. Giữ point cloud, camera, nhãn và ảnh chụp trên máy hoặc nơi nộp riêng của lớp.</li>
+<li>Năm lớp VF là Car, Truck, Bus, Cyclist và Pedestrian. Kiểm trong bán kính ngang 50 m theo tâm hộp. Trục x sang trái, y ra sau, z hướng lên. Cuboid lưu tâm, chiều dài, rộng, cao theo mét. Yaw tính từ +x ngược chiều kim đồng hồ theo radian.</li></ul></section>
+
+<section class="part" id="chuan-bi"><h2><span class="n">5</span>Chuẩn bị trước buổi</h2>
+  <h3>Học viên, trước buổi</h3>
+  <ol class="check">
+    <li>Môi trường Day 14 chạy được: <code>python pp_selftest.py --data &lt;Data-VF&gt;</code> in <code>TẤT CẢ OK</code>.</li>
+    <li>CVAT 3D chạy trên máy (hoặc ngồi ghép đôi như Day 13), đã tải Data-VF.</li>
+    <li>Mang <code>best_config.json</code> tốt nhất của mình từ Day 14 (nếu có).</li>
+    <li>Dùng repo Student để lấy mã và mẫu phiếu. Nộp bài theo kênh riêng do coach chỉ định.</li>
+  </ol>
+</section>
+
+<section class="part" id="kich-ban"><h2><span class="n">6</span>Lịch từng phút (240′)</h2>
+  <div class="scroll"><table class="t"><thead><tr><th>Giờ</th><th>Phút</th><th>Task</th><th>Sản phẩm</th></tr></thead><tbody>
+    <tr><td>14:00–14:10</td><td class="num">0–10</td><td>Điểm danh, mã phiên, phân phần việc và vai phụ trách</td><td><code>session.md</code></td></tr>
+    <tr><td>14:10–14:30</td><td class="num">10–30</td><td>T1 Guideline v0, chốt mã lỗi, lịch chuyền tay</td><td>guideline v0</td></tr>
+    <tr><td>14:30–14:45</td><td class="num">30–45</td><td>T2 Pre-label PointPillars cho cả gói</td><td>pre-label trên CVAT</td></tr>
+    <tr class="brk"><td>14:45–15:30</td><td class="num">45–90</td><td><b>T3 Dây chuyền vòng 1</b> (3 lượt × 15′)</td><td>XML v0, <code>audit_log_r1.csv</code></td></tr>
+    <tr><td>15:30–16:05</td><td class="num">90–125</td><td><b>T4 Sprint script</b></td><td><code>checks.py</code>, <code>script_report.md</code></td></tr>
+    <tr><td>16:05–16:25</td><td class="num">125–145</td><td>T5 Báo cáo điểm yếu v0, ≥ 3 đề xuất đổi quy tắc</td><td><code>member_report_v0.md</code>, đề xuất đổi quy tắc</td></tr>
+    <tr class="hl"><td>16:25–16:30</td><td class="num">145–150</td><td>Đơn đổi yêu cầu và đổi lịch chuyền</td><td>lịch v2, guideline v1</td></tr>
+    <tr class="brk"><td>16:30–17:10</td><td class="num">150–190</td><td><b>T6 Dây chuyền vòng 2</b> với script làm cổng QC</td><td>XML v1, <code>audit_log_r2.csv</code></td></tr>
+    <tr><td>17:10–17:20</td><td class="num">190–200</td><td>T7 Phiếu QC 5, quyết định</td><td>Hai CSV QC 5, memo</td></tr>
+    <tr class="hl"><td>17:20–17:35</td><td class="num">200–215</td><td><b>T8 Mở gold ẩn</b>, coach chiếu bảng kết quả</td><td><code>gold_report.md</code></td></tr>
+    <tr><td>17:35–17:55</td><td class="num">215–235</td><td>T9 Present 5 slide và tình huống khách trả lô</td><td><code>present.pdf</code></td></tr>
+    <tr><td>17:55–18:00</td><td class="num">235–240</td><td>Exit ticket</td><td>phiếu 3 câu</td></tr>
+  </tbody><tfoot><tr><td colspan="2">Tổng</td><td colspan="2">240 phút</td></tr></tfoot></table></div>
+  <p>Buổi không có giờ nghỉ dài. Khoảng đổi phần việc giữa các lượt (1′) là lúc đứng dậy. Nếu trễ giờ, cắt T9 xuống 3 slide trước, không cắt T6 hay T8.</p>
+</section>
+
+<section class="part" id="nhiem-vu"><h2><span class="n">7</span>Nhiệm vụ chi tiết</h2>
+
+  <div class="task"><div class="task-h"><b>Điểm danh · mã phiên, phân phần việc và vai phụ trách</b><span class="min">10 phút</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd>Nhận danh sách frame và SEED từ coach. Dùng <code>scripts/session.py</code> để chia lượt kiểm, ghi vào <code>session.md</code>: mã nhóm, SEED, mã băm danh sách frame, thành viên và vai phụ trách. Gán số thứ tự 1…N cho thành viên (quyết định ai là tác giả của phần việc nào).</dd>
+    <dt>Vào</dt><dd>Mã nhóm, SEED, gói frame (6·N frame) từ coach.</dd>
+    <dt>Ra</dt><dd><code>session.md</code> có bảng phần việc (phần việc, frame, tác giả, K1, K2) cho vòng 1.</dd>
+    <dt>Xong khi</dt><dd>Mọi thành viên mở được phần việc của mình trong CVAT và biết lượt 2, lượt 3 mình kiểm phần việc nào.</dd></dl></div></div>
+
+  <div class="task"><div class="task-h"><b>T1 · Guideline v0, mã lỗi, lịch chuyền</b><span class="min">20 phút (10–30)</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd>Guideline owner dẫn cả nhóm viết guideline v0 tối đa một trang: 5 lớp cố định (Car, Truck, Bus, Pedestrian, Cyclist), 5 quy tắc có Rule ID dạng <code>[R-&lt;NHÓM&gt;-&lt;số&gt;]</code> cho các chủ đề che khuất, thưa điểm, hướng đầu xe, đáy chạm đường, ranh giới Car/Truck (bán tải, van). Nhóm xác nhận mã lỗi E1–E8 (mục 8.1) và có thể thêm tối đa 2 mã riêng (E9, E10). Gán thử 2 frame bằng pre-label tạm để thấy chỗ mơ hồ.</dd>
+    <dt>Vào</dt><dd>Guideline tóm tắt và Bảng 4.3 của Day 13, bảng mã lỗi mẫu.</dd>
+    <dt>Ra</dt><dd><code>guideline_v0.md</code> (≤ 1 trang, ≥ 5 Rule ID), bảng mã lỗi chốt, lịch chuyền vòng 1.</dd>
+    <dt>Xong khi</dt><dd>Mỗi quy tắc có tiêu chí đo được (ví dụ "khoảng hở đáy ≤ 0,3 m"), không có quy tắc kiểu "nên vẽ cho đẹp".</dd></dl></div></div>
+
+  <div class="task"><div class="task-h"><b>T2 · Pre-label PointPillars cho cả gói</b><span class="min">15 phút (30–45)</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd>Mỗi thành viên chạy PointPillars của Day 14 trên <b>một phần việc</b> của mình (6 frame) bằng cấu hình tốt nhất. Cả nhóm dùng <b>chung một <code>best_config.json</code></b>: chọn cấu hình có chi phí sửa thấp nhất trong các thành viên bằng <code>pp_compare</code> trên 1 frame; nếu không ai có thì dùng cấu hình mặc định. Nạp vào CVAT theo luồng <code>vf_cvat.py prelabel</code> của Day 14 rồi ghi task ID theo từng phần việc.</dd>
+    <dt>Vào</dt><dd>Gói frame, các <code>best_config.json</code> từ Day 14.</dd>
+    <dt>Ra</dt><dd>N task CVAT có sẵn cuboid pre-label (thuộc tính <code>pp_id</code>, <code>score</code>, <code>warn</code>).</dd>
+    <dt>Xong khi</dt><dd>Phần việc nào cũng mở được trong CVAT và có cuboid. Lưu bản pre-label gốc thành <code>r0_L&lt;k&gt;.csv</code> (không sửa) để so sánh ở T8.</dd></dl></div></div>
+
+  <div class="task"><div class="task-h"><b>T3 · Dây chuyền vòng 1</b><span class="min">45 phút (45–90) · 3 lượt × 15′</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd><b>Lượt 1 (tác giả):</b> sửa pre-label phần việc mình thành nhãn v0 theo guideline v0: xoá hộp ma, thêm hộp thiếu, chỉnh hướng, đáy, kích thước, lớp. Lưu và xuất <code>r1_L&lt;k&gt;_T.csv</code>.<br>
+      <b>Lượt 2 (K1):</b> nhận phần việc của người khác. Kiểm từng hộp theo 4 view và ảnh camera, sửa hộp sai, ghi <b>mỗi lỗi tìm được</b> thành một dòng nhật ký (mục 8.2). Xuất <code>r1_L&lt;k&gt;_K1.csv</code>.<br>
+      <b>Lượt 3 (K2):</b> kiểm bản đã qua tác giả và K1. Phải bắt cả lỗi K1 làm hỏng. Ghi dòng nhật ký với cột <code>nguon_loi</code> là <code>T</code> (lỗi do tác giả), <code>K1</code> (do người kiểm 1 gây ra) hoặc <code>PL</code> (từ pre-label, không ai sửa). Xuất <code>r1_L&lt;k&gt;_K2.csv</code>.</dd>
+    <dt>Vào</dt><dd>Phần việc của mình, guideline v0, bảng mã lỗi, mẫu nhật ký.</dd>
+    <dt>Ra</dt><dd><code>audit_log_r1.csv</code> (Audit lead gom từ cả nhóm), 3 snapshot mỗi phần việc, XML v0 của cả gói.</dd>
+    <dt>Xong khi</dt><dd>Cả 3 lượt xong cho mọi phần việc, mỗi dòng nhật ký đủ cột, không dòng nào thiếu mã lỗi hay phần việc.</dd></dl></div></div>
+
+  <div class="task"><div class="task-h"><b>T4 · Sprint script</b><span class="min">35 phút (90–125)</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd>Script lead nhận <code>checks_starter.py</code> trong <code>scripts/</code> có sẵn 3 luật mẫu: <code>R_DAY</code> (khoảng hở đáy với mặt đường), <code>R_SIZE</code> (kích thước ngoài khoảng Bảng 4.3 ± dung sai), <code>R_PTS</code> (số điểm LiDAR trong hộp quá ít). Cả nhóm chia nhau viết thêm <b>≥ 3 luật mới</b> bắt các mã lỗi hay gặp trong nhật ký (ví dụ E1 ngược đầu: hướng ngược chiều di chuyển của hộp cùng nhóm; E6 hộp ma: ít điểm và trùng đất; E7 hai hộp chồng nhau quá 0,3 IoU). Chạy script trên <code>r1_*_K2.csv</code>, so với nhật ký của người, tính <b>recall</b> (script bắt được bao nhiêu % lỗi người đã ghi) và <b>precision</b> (bao nhiêu % cờ của script là lỗi thật theo nhật ký).</dd>
+    <dt>Vào</dt><dd>Snapshot vòng 1, nhật ký vòng 1, <code>checks_starter.py</code>.</dd>
+    <dt>Ra</dt><dd><code>checks.py</code> (≥ 6 luật), <code>script_report.md</code>: bảng luật × mã lỗi × recall × precision, 3 ví dụ cờ đúng và 2 ví dụ cờ nhầm.</dd>
+    <dt>Xong khi</dt><dd>Script chạy hết bộ vòng 1 không lỗi, mỗi luật mới có ít nhất một ví dụ bắt đúng. Recall và precision có số cụ thể (kể cả khi thấp).</dd></dl>
+    <div class="box warn"><b>Không chấm theo độ dài code</b>Điểm theo recall, precision và chất lượng nhận xét về luật nào bắt tốt, luật nào cờ nhầm vì sao.</div></div></div>
+
+  <div class="task"><div class="task-h"><b>T5 · Báo cáo điểm yếu v0 và đề xuất đổi quy tắc</b><span class="min">20 phút (125–145)</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd>Audit lead chạy <code>audit_report.py</code> trên <code>audit_log_r1.csv</code> ra hai bảng: (a) <b>mã lỗi × tác giả</b> (ai hay mắc lỗi nào) và (b) <b>lỗi bị bỏ lọt × người kiểm</b> (lỗi mà người này đã nhận kiểm nhưng K2 vẫn tìm ra). Từng người đọc dòng của mình, tự chọn <b>một điểm yếu</b> và <b>một hành động</b> cụ thể có thể đo ở vòng 2. Guideline owner gửi <b>≥ 3 đề xuất đổi quy tắc</b> (mục 8.4) sửa các quy tắc gây lỗi lặp lại. Coach duyệt ≥ 1 đề xuất đổi quy tắc trong 5 phút.</dd>
+    <dt>Vào</dt><dd><code>audit_log_r1.csv</code>, <code>script_report.md</code>.</dd>
+    <dt>Ra</dt><dd><code>member_report_v0.md</code> (mục 8.3), ≥ 3 đề xuất đổi quy tắc đúng mẫu, <code>guideline_v1.md</code> với changelog gắn mã đề xuất đổi quy tắc.</dd>
+    <dt>Xong khi</dt><dd>Mỗi người có đúng một điểm yếu và một hành động đo được. Không dòng nào kết luận không có số.</dd></dl>
+    <div class="box ok"><b>Giữ đúng tinh thần</b>Đây là phản hồi nghề nghiệp. Cách nói đúng: "Bình hay sai E2 ở xe xa, hành động: kiểm z đáy bằng view bên trước khi lưu". Cách nói sai: "Bình làm tệ nhất".</div></div></div>
+
+  <div class="task"><div class="task-h"><b>Đơn đổi yêu cầu và đổi lịch chuyền</b><span class="min">5 phút (145–150)</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd>Coach công bố đơn đổi yêu cầu của khách (mục 9.2). Nhóm cập nhật guideline v1 và đổi lịch chuyền: người yếu mã lỗi X được ghép kiểm bởi người mạnh X (người có ít lỗi X bị bỏ lọt nhất). Không ai kiểm phần việc của chính mình.</dd>
+    <dt>Ra</dt><dd>Lịch chuyền v2 trong <code>session.md</code>, ghi chú thay đổi trong changelog.</dd></dl></div></div>
+
+  <div class="task"><div class="task-h"><b>T6 · Dây chuyền vòng 2 với script làm cổng QC</b><span class="min">40 phút (150–190)</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd>Chạy lại dây chuyền 3 lượt theo guideline v1 và lịch v2 (khoảng 13′ mỗi lượt). <b>Cổng QC:</b> trước khi chuyền phần việc cho người kế, chạy <code>checks.py</code> trên phần việc vừa sửa. Phần việc còn cờ phải sửa hết hoặc ghi lý do không sửa (ví dụ "vật thưa điểm, ngoài phạm vi"). Phần việc chưa qua cổng không được chuyền. Nhật ký vòng 2 dùng cùng mã lỗi và thêm cột <code>co_bi_script_co</code> (có/không).</dd>
+    <dt>Vào</dt><dd>Phần việc vòng 1 (K2) làm xuất phát, guideline v1, <code>checks.py</code>, lịch v2.</dd>
+    <dt>Ra</dt><dd>XML v1 của cả gói, <code>audit_log_r2.csv</code>, 3 snapshot mỗi phần việc <code>r2_L&lt;k&gt;_*.csv</code>.</dd>
+    <dt>Xong khi</dt><dd>Mọi phần việc qua cổng hoặc có lý do ghi rõ. Số cờ còn lại và số lỗi người tìm được ở vòng 2 đều có trong báo cáo.</dd></dl></div></div>
+
+  <div class="task"><div class="task-h"><b>T7 · Phiếu QC 5 và quyết định</b><span class="min">10 phút (190–200)</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd>QA lead khóa XML v1 của cả nhóm, rút <b>≥ 60 cuboid</b> và chia lượt quét E5 theo danh sách frame đã chốt. Đối chiếu hai nhật ký, nhập tổng vào <a href="qc5.html">Phiếu QC 5</a> rồi ghi quyết định theo <a href="#khuon-qc5">mục 8.5</a>.</dd>
+    <dt>Ra</dt><dd><code>qc5.csv</code>, <code>qc5-frames.csv</code> và <code>decision.md</code> hoặc bản PDF của phiếu, kèm căn cứ và người ký.</dd>
+    <dt>Xong khi</dt><dd>Quyết định khớp cả hai nhật ký. E5 nặng đã xác minh ở lượt quét dẫn đến <b>Rework</b>, kể cả khi mẫu hộp đạt.</dd></dl></div></div>
+
+  <div class="task"><div class="task-h"><b>T8 · Mở gold ẩn</b><span class="min">15 phút (200–215)</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd>Nhóm nộp XML/CSV v1 và các snapshot cho coach. Coach đối chiếu các snapshot và chiếu bảng tĩnh: F1 theo lớp, số ca ngược đầu, sai đáy, sai kích thước, và với từng người kiểm: <b>bắt thật</b> (sai → đúng), <b>gây thêm</b> (đúng → sai), <b>bỏ lọt</b> (sai → sai). Cũng chiếu tỉ lệ <b>"ai cũng giữ nguyên nhưng sai"</b> (hộp sai so gold mà không có dòng nhật ký nào).</dd>
+    <dt>Ra</dt><dd><code>gold_report.md</code> của nhóm do nhóm điền lại số từ bảng chiếu và viết 3 nhận xét có số.</dd>
+    <dt>Xong khi</dt><dd>Nhóm nêu được: lỗi nào còn sót sau v1, người kiểm nào gây thêm lỗi nhiều nhất (ở mức xu hướng, không phán xét), và pre-label sai ở đâu mà cả nhóm không sửa.</dd></dl></div></div>
+
+  <div class="task"><div class="task-h"><b>T9 · Present 5 slide</b><span class="min">20 phút (215–235)</span></div><div class="c"><dl>
+    <dt>Việc</dt><dd>17 phút đầu dành cho trình bày và hỏi đáp, vừa 4 lượt × (3′ + 1′) và 1′ chuyển. 3 phút cuối dành cho tình huống khách trả lô. Điều phối số lượt theo thời gian thực tế. Khuôn 5 slide: (1) gói frame và pre-label: accept/edit/delete/missed trên một phần việc; (2) dây chuyền và phân vai, một sơ đồ lượt chuyền; (3) điểm yếu → hành động → kết quả vòng 2 (số trước/sau); (4) script: luật nào bắt tốt nhất, recall/precision; (5) quyết định + một bài học từ gold.</dd>
+    <dt>Ra</dt><dd><code>submission/present.pdf</code>.</dd>
+    <dt>Xong khi</dt><dd>Đủ 5 slide, mỗi kết luận có số.</dd></dl></div></div>
+
+  <div class="task"><div class="task-h"><b>Exit ticket</b><span class="min">5 phút</span></div><div class="c"><p>3 câu trắc nghiệm ở mục 12 (Exit ticket). Coach phát và thu. Đáp án chỉ coach thấy.</p></div></div>
+</section>
+
+<section class="part" id="khuon"><h2><span class="n">8</span>Khuôn biểu mẫu</h2>
+  <h3 id="khuon-ma-loi">8.1 Mã lỗi chung</h3>
+  <div class="scroll"><table class="t"><thead><tr><th>Mã</th><th>Lỗi</th><th>Cách nhận ra</th><th>Mức mặc định</th></tr></thead><tbody>
+    <tr><td><code>E1</code></td><td>Ngược đầu</td><td>Yaw lệch quá 90° so với hướng đúng (nhìn ảnh camera để biết đầu/đuôi)</td><td><span class="pill red">nặng</span></td></tr>
+    <tr><td><code>E2</code></td><td>Sai đáy z</td><td>Đáy hộp lơ lửng hoặc chìm quá 0,3 m so với mặt đường</td><td><span class="pill">chính</span></td></tr>
+    <tr><td><code>E3</code></td><td>Sai kích thước</td><td>Dài, rộng hoặc cao lệch quá 15% so với vật, hoặc ngoài khoảng Bảng 4.3</td><td><span class="pill">chính</span></td></tr>
+    <tr><td><code>E4</code></td><td>Sai lớp</td><td>Car/Truck, Pedestrian/Cyclist, Bus/Truck sai (an toàn: Pedestrian ↔ Cyclist là nặng)</td><td><span class="pill red">nặng</span> hoặc <span class="pill">chính</span></td></tr>
+    <tr><td><code>E5</code></td><td>Thiếu vật</td><td>Vật có đủ điểm (hoặc thấy rõ trên camera) trong 50 m mà không có hộp</td><td><span class="pill red">nặng</span> nếu ≤ 30 m, ngược lại <span class="pill">chính</span></td></tr>
+    <tr><td><code>E6</code></td><td>Hộp ma</td><td>Hộp không có vật thật (ít điểm, trùng mặt đất, tường, cây)</td><td><span class="pill">chính</span></td></tr>
+    <tr><td><code>E7</code></td><td>Lệch tâm</td><td>Tâm hộp lệch quá 0,3 m so với vật thật (BEV-IoU thường chỉ 0,5–0,7)</td><td><span class="pill">chính</span></td></tr>
+    <tr><td><code>E8</code></td><td>Sai thuộc tính che khuất</td><td><code>occluded</code> bật/tắt sai so với quy tắc 15–20% của Day 13</td><td><span class="pill ok">nhẹ</span></td></tr>
+  </tbody></table></div>
+  <p>Nhóm được thêm tối đa 2 mã riêng (E9, E10) khi chốt ở T1. Mã riêng phải có tiêu chí nhận ra và mức, ghi trong guideline v0.</p>
+
+  <h3 id="khuon-nhat-ky">8.2 Nhật ký kiểm (<code>audit_log_r1.csv</code>, <code>audit_log_r2.csv</code>)</h3>
+  <p>Mỗi dòng là một lỗi tìm được. Cột bắt buộc:</p>
+  <pre><code>round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu</code></pre>
+  <p>Giá trị: <code>round</code> 1 hoặc 2; <code>lat</code> L1…L5 theo lịch chuyền; <code>frame</code> dạng <code>s03f17</code> (sequence 03, frame chỉ số 17, như Day 13); <code>luot</code> 2 hoặc 3; <code>muc</code> nang/chinh/nhe; <code>da_sua</code> co/khong; <code>nguon_loi</code> T (do tác giả), K1 (do người kiểm 1 làm hỏng), PL (từ pre-label, chưa ai sửa). Ví dụ nhóm 4 người (An, Bình, Chi, Dũng):</p>
+  <div class="scroll"><table class="t"><thead><tr><th>round</th><th>lat</th><th>frame</th><th>box_id</th><th>class</th><th>tac_gia</th><th>nguoi_kiem</th><th>luot</th><th>ma_loi</th><th>muc</th><th>da_sua</th><th>nguon_loi</th></tr></thead><tbody>
+    <tr><td>1</td><td>A</td><td>s01f12</td><td>7</td><td>Car</td><td>An</td><td>Bình</td><td>2</td><td>E2</td><td>chinh</td><td>co</td><td>T</td></tr>
+    <tr><td>1</td><td>A</td><td>s01f12</td><td>9</td><td>Cyclist</td><td>An</td><td>Bình</td><td>2</td><td>E1</td><td>nang</td><td>co</td><td>PL</td></tr>
+    <tr><td>1</td><td>A</td><td>s01f15</td><td>3</td><td>Truck</td><td>An</td><td>Chi</td><td>3</td><td>E3</td><td>chinh</td><td>co</td><td>K1</td></tr>
+    <tr><td>1</td><td>B</td><td>s03f09</td><td>14</td><td>Pedestrian</td><td>Bình</td><td>Chi</td><td>2</td><td>E5</td><td>nang</td><td>co</td><td>T</td></tr>
+    <tr><td>1</td><td>D</td><td>s05f20</td><td>11</td><td>Car</td><td>Dũng</td><td>An</td><td>2</td><td>E6</td><td>chinh</td><td>khong</td><td>PL</td></tr>
+  </tbody></table></div>
+  <p><code>ghi_chu</code> (cột cuối) ghi bằng chứng ngắn: ví dụ "đáy cao hơn mặt đường 0,45 m ở view bên". Dòng 3 (nguon_loi = K1) cho thấy K1 đã sửa Truck thành sai kích thước, K2 bắt lại: đây là loại dòng mà <code>reviewer_effect</code> đếm là "gây thêm".</p>
+
+  <h3 id="khuon-diem-yeu">8.3 Báo cáo điểm yếu (<code>member_report_v0.md</code>)</h3>
+  <pre><code># Báo cáo điểm yếu v0 · Nhóm &lt;mã&gt;
+Nguồn: audit_log_r1.csv (&lt;số&gt; dòng, &lt;số&gt; lỗi tìm thấy sau lượt 3)
+
+## Bảng 1 · Mã lỗi × tác giả
+| Tác giả | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng |
+...
+## Bảng 2 · Lỗi bị bỏ lọt × người kiểm (K1 bỏ, K2 mới bắt)
+| Người kiểm | E1 | E2 | ... | Tổng bỏ lọt | Gây thêm |
+...
+## Mỗi người một điểm yếu, một hành động
+| Thành viên | Điểm yếu (có số) | Hành động đo được ở vòng 2 | Chỉ số kiểm tra |
+| Bình | E2 chiếm 5/11 lỗi của phần B | Kiểm z đáy ở view bên trước khi lưu mọi hộp | E2 của Bình ở vòng 2 giảm ≥ 50% |
+## Lỗi lặp lại cả nhóm → đề xuất đổi quy tắc đã gửi
+| Mã lỗi | Số lần | Quy tắc gây ra | Mã đề xuất đổi quy tắc |
+## Lưu ý
+Báo cáo này là phản hồi nghề nghiệp, không dùng để xếp hạng.</code></pre>
+  <p>Báo cáo v1 (nộp cuối buổi) thêm cột "Kết quả vòng 2" và 3 dòng kết luận có số.</p>
+
+  <h3 id="khuon-cr">8.4 Form đề xuất đổi quy tắc</h3>
+  <div class="scroll"><table class="t"><thead><tr><th>Cột</th><th>Nội dung</th></tr></thead><tbody>
+    <tr><td><code>de_xuat_id</code></td><td>ĐX-01, ĐX-02… (mã duy nhất trong nhóm)</td></tr>
+    <tr><td><code>rule_id</code></td><td>Rule ID đang áp dụng, ví dụ <code>R-N03-02</code></td></tr>
+    <tr><td><code>clip_frame</code></td><td>Frame và hộp làm bằng chứng, ví dụ <code>s03f09 #14</code></td></tr>
+    <tr><td><code>quy_tac_hien_tai</code></td><td>Nguyên văn quy tắc v0</td></tr>
+    <tr><td><code>de_nghi</code></td><td>Câu chữ đề nghị, theo khuôn "Khi &lt;kịch bản&gt;, thì &lt;lớp / thuộc tính / hình học&gt; phải &lt;hành vi&gt;, đạt &lt;tiêu chí đo được&gt;"</td></tr>
+    <tr><td><code>bang_chung</code></td><td>Số liệu từ nhật ký (ví dụ "E2 xuất hiện 5 lần ở 4 hộp xe xa")</td></tr>
+    <tr><td><code>trang_thai</code></td><td>da_duyet, cho_duyet, tu_choi; kèm người duyệt</td></tr>
+  </tbody></table></div>
+  <p>Chỉ áp dụng đề xuất đổi quy tắc <code>da_duyet</code>. đề xuất đổi quy tắc <code>cho_duyet</code> không áp dụng, vòng 2 tiếp tục theo quy tắc v0 tương ứng. Hộp bị lấy mẫu QC mà vẫn mơ hồ vì đề xuất đổi quy tắc chờ duyệt phải đánh dấu <code>ambiguous_pending=yes</code>.</p>
+
+  <h3 id="khuon-qc5">8.5 Phiếu QC 5 và luật quyết định</h3>
+  <p>Một lô gồm toàn bộ phần việc nhóm nhận. Khóa XML v1, guideline, danh sách frame và phiên bản xuất trước khi kiểm.</p>
+  <p><a href="qc5.html">Mở phiếu quyết định</a> · <a href="qc5.csv" download>Mẫu cuboid</a> · <a href="qc5-frames.csv" download>Mẫu quét frame</a></p>
+  <ul>
+    <li><b>Mẫu cuboid.</b> Lấy ≥ 60 hộp duy nhất trong 50 m khớp XML v1, ≥ 10 mỗi phần việc, ≥ 6 ở frame khó do coach chỉ định và ≥ 1 Truck hoặc Bus nếu có. Lấy cả dải trên 30 đến 50 m nếu có hộp. Mỗi hộp tính một lần theo mức lỗi cao nhất đã xác minh.</li>
+    <li><b>Quét frame.</b> Chốt trước ≥ 1 frame mỗi phần việc, ưu tiên cả frame thưa hoặc không có hộp. Ghi frame đã xem, các phát hiện và bằng chứng. Với E5, vật đủ điều kiện gán nhãn ở ≤30 m là lỗi nặng. Trên 30 đến 50 m là lỗi chính, ghi và giao xử lý trong nhật ký frame. Tỷ lệ lỗi chính của mẫu cuboid dùng mẫu số là các hộp đã kiểm. Báo riêng số frame có E5 xác minh trên số frame đã quét.</li>
+  </ul>
+  <p>Áp các bước dưới đây theo thứ tự sau khi đối chiếu phiên bản và phạm vi lô. Khi phạm vi chưa xác minh, giữ <b>Hold</b>.</p>
+  <ol>
+    <li>Lỗi nặng trong mẫu hoặc E5 nặng đã xác minh ở lượt quét → <b>Rework</b>.</li>
+    <li>Số liệu mâu thuẫn, dòng ngoài phạm vi hoặc thiếu thông tin bắt buộc → <b>Hold</b>, sửa phiếu và kiểm lại.</li>
+    <li>Còn thiếu hạn ngạch mẫu cuboid → <b>Hold</b>, kiểm tiếp.</li>
+    <li>Lỗi chính &gt; 5% số cuboid đã kiểm → <b>Rework</b>.</li>
+    <li>Quét chưa đủ danh sách hoặc còn ca chờ phân xử ở một trong hai nhật ký → <b>Hold</b>.</li>
+    <li>Còn lại → <b>Release</b>.</li>
+  </ol>
+  <p>Với mẫu đủ và không có lỗi nặng, 3/60 lỗi chính đạt ngưỡng 5%, còn 4/60 thì Rework. Nếu phát hiện một E5 nặng đã xác minh, cả hai trường hợp đều Rework.</p>
+</section>
+
+<section class="part" id="thach-thuc"><h2><span class="n">9</span>Thách thức thêm</h2>
+  <h3>9.1 Các ca khó trong gói</h3><p>Ghi chú các ca còn thiếu bằng chứng và trao đổi với coach sau lượt kiểm.</p>
+  <h3>9.2 Đơn đổi yêu cầu lúc phút 145</h3>
+  <p>Coach công bố bất ngờ một trong các đơn sau (chọn trước, mỗi nhóm cùng một đơn để so sánh):</p>
+  <ul>
+    <li><b>Đơn A:</b> phạm vi chỉ còn 30 m nhưng sai số siết còn ±5% cho Car, Truck, Bus và ±10% cho Pedestrian, Cyclist (đúng như Day 13, nhưng giờ bắt buộc đo).</li>
+    <li><b>Đơn B:</b> Cyclist tách thành hai hộp: hộp người và hộp xe, thay vì một hộp bao cả hai.</li>
+  </ul>
+  <p>Nhóm có 5 phút (145–150) ra đề xuất đổi quy tắc, sửa guideline v1, sửa luật script tương ứng (ví dụ ngưỡng <code>R_SIZE</code>) rồi chạy vòng 2. Đơn B chỉ nên dùng khi coach đã kiểm CVAT hỗ trợ gắn hai hộp cho một vật; nếu không, dùng đơn A.</p>
+  <h3>9.3 Hiệu suất</h3>
+  <p>Ngoài chất lượng, mỗi nhóm báo <b>số cuboid hoàn thành mỗi giờ</b> (số cuboid trong XML v1 chia cho tổng thời gian gán và kiểm tính theo phút của vòng 1 và vòng 2). Một nhóm đạt F1 cao bằng cách xoá hộp khó, chỉ để lại hộp dễ, sẽ bị lộ ở <code>recall_30m</code> so với gold: số hộp trong 30 m không được thấp hơn 70% số hộp pre-label. Hiệu suất không có điểm riêng, chỉ để diễn giải kết quả.</p>
+</section>
+
+<section class="part" id="loi"><h2><span class="n">11</span>Lỗi hay gặp và cách gỡ</h2>
+  <div class="scroll"><table class="t"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân thường gặp</th><th>Cách gỡ</th></tr></thead><tbody>
+    <tr><td>Nhật ký lượt 3 trống</td><td>K2 tin K1 đã kiểm xong</td><td>Nhắc: lượt 3 phải bắt cả lỗi K1 làm hỏng. Bắt buộc tìm ít nhất 3 hộp để soi lại</td></tr>
+    <tr><td>Cả nhóm sửa theo thẩm mỹ, không theo guideline</td><td>Guideline v0 viết chung chung</td><td>Mỗi dòng nhật ký phải kèm Rule ID hoặc tiêu chí đo được</td></tr>
+    <tr><td>Script cờ gần như mọi Bus</td><td>Dải kích thước theo Bảng 4.3, Bus VF rộng 2,90 m</td><td>Dùng dung sai ±15% hoặc tăng ngưỡng riêng cho Bus và ghi vào <code>script_report.md</code></td></tr>
+    <tr><td>Snapshot thiếu hoặc sai tên</td><td>Quên xuất sau mỗi lượt</td><td>Điều phối nhắc ở mỗi lần đổi lượt; thiếu snapshot thì <code>reviewer_effect</code> bỏ qua phần việc đó</td></tr>
+    <tr><td>Hộp ngược đầu ở xe đỗ</td><td>Không đối chiếu ảnh camera để biết đầu/đuôi</td><td>Kiểm bằng camera trước/sau; quy ước hướng theo đầu xe nếu xe đứng yên</td></tr>
+    <tr><td>Báo cáo điểm yếu thành "ai tệ nhất"</td><td>Đọc bảng như bảng xếp hạng</td><td>Coach nhắc khuôn câu đúng; yêu cầu hành động cụ thể cho từng điểm yếu</td></tr>
+    <tr><td>Tưởng IoU giữa các lượt cao là đúng</td><td>Ba người cùng giữ nguyên lỗi pre-label</td><td>Đợi gold mở rồi so; nêu rõ "đồng thuận không phải đúng"</td></tr>
+    <tr><td>Chiếu gold sớm</td><td>Coach lỡ tay</td><td>Chỉ mở gold ở phút 200. Gold không có trong máy học viên</td></tr>
+    <tr><td>CVAT 3D chậm hoặc crash</td><td>Máy yếu, task quá lớn</td><td>Tách task theo phần việc (6 frame), dùng cấu hình lowspec của Day 13, ngồi ghép đôi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="part" id="exit"><h2><span class="n">12</span>Exit ticket (3 câu)</h2>
+  <div class="q"><div class="stem">Câu 1 · Hai hộp cùng kích thước và cùng tâm, yaw của hộp A là 10°, hộp B là 200°. Theo quy ước của lab, đây là lỗi gì?</div>
+    <ol type="A"><li>Không có lỗi, yaw chỉ khác nhau 190°</li><li>E1 ngược đầu, vì yaw lệch quá 90°</li><li>E7 lệch tâm</li><li>E3 sai kích thước</li></ol></div>
+  <div class="q"><div class="stem">Câu 2 · K1 sửa một hộp Car từ đúng sang sai kích thước, K2 bắt lại và sửa. <code>reviewer_effect</code> ghi nhận gì ở lượt của K1?</div>
+    <ol type="A"><li>Bắt thật +1</li><li>Gây thêm +1</li><li>Bỏ lọt +1</li><li>Không ghi nhận gì, vì K2 đã sửa</li></ol></div>
+  <div class="q"><div class="stem">Câu 3 · Cả 3 người trong dây chuyền đều giữ nguyên một hộp pre-label, nhật ký không có dòng nào cho hộp đó, IAA giữa các lượt rất cao. Điều nào chắc chắn đúng?</div>
+    <ol type="A"><li>Hộp đúng, vì ba người đồng ý</li><li>Hộp có thể sai: đồng thuận cao chỉ đo sự giống nhau giữa các lượt, không đo độ đúng so với gold</li><li>Hộp sai, vì pre-label luôn sai</li><li>Cần thêm người thứ tư kiểm lại thì mới biết</li></ol></div>
+</section>
+</main>
+</body>
+</html>
