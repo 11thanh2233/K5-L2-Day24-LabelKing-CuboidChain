@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 24 · Nhìn ảnh thật, kiểm nhãn bằng mắt</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #182838; background: #f3f6f8; }
+  main { max-width: 64rem; margin: auto; padding: 1.5rem 1rem 3rem; }
+  h1, h2, h3 { line-height: 1.22; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: .2em 0 .3em; }
+  h2 { margin-top: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+  a { color: #154b78; text-underline-offset: .18em; }
+  nav, .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+  section { margin-top: 1rem; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid #cbd7e2; border-radius: 1rem; background: white; }
+  figure { margin: 1rem 0; }
+  img { display: block; width: 100%; height: auto; border-radius: .55rem; }
+  figcaption, .muted { color: #43576b; font-size: .925rem; }
+  details { border-left: .25rem solid #4985ad; background: #eef6fb; padding: .65rem .9rem; margin: .75rem 0; }
+  summary { color: #133d5f; cursor: pointer; font-weight: 650; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap: .65rem; }
+  .case { border: 1px solid #cbd7e2; border-radius: .5rem; padding: .65rem .8rem; }
+  .case h3 { margin: 0; font-size: 1rem; }
+  .case p { margin-bottom: 0; }
+  .diagram { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; margin: 1rem 0; }
+  .box { position: relative; width: 6.2rem; height: 3.3rem; margin: 1rem 1rem .5rem 0; border: 3px solid #204e76; background: #d8e8f4; box-sizing: border-box; }
+  .box::before { content: ""; position: absolute; left: .35rem; right: -.85rem; height: .8rem; top: -.98rem; transform: skewX(-48deg); border: 3px solid #204e76; border-bottom: 0; background: #edf5fa; box-sizing: border-box; }
+  .box::after { content: ""; position: absolute; width: .9rem; top: -.45rem; bottom: .35rem; right: -.95rem; transform: skewY(-42deg); border: 3px solid #204e76; border-left: 0; background: #92b8d2; box-sizing: border-box; }
+  fieldset { display: grid; gap: .8rem; border: 1px solid #cbd7e2; border-radius: .5rem; }
+  label { display: block; font-weight: 650; }
+  textarea { display: block; box-sizing: border-box; width: 100%; min-height: 4.75rem; padding: .5rem; font: inherit; resize: vertical; }
+  button { margin-top: .75rem; padding: .6rem .9rem; border: 0; border-radius: .35rem; color: white; background: #204e76; font: 650 1rem system-ui; cursor: pointer; }
+  #print-notes { display: none; }
+  @media print {
+    body { background: white; }
+    nav, .screen-only, button, fieldset { display: none; }
+    #print-notes { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+    main, section { margin: 0; padding: 0; border: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="screen-only">
+    <h1>Nhìn ảnh thật, kiểm nhãn bằng mắt</h1>
+    <p>Một mình hay cùng nhóm, bạn đều có thể bắt đầu bằng bài 25–35 phút này. Mở bằng trình duyệt hoặc ghi đáp án ra giấy. Bạn chưa cần cài CVAT hay Python.</p>
+    <nav aria-label="Các bước">
+      <a href="#anh-xe">1. Xem hộp và hướng xe</a><a href="#hoi-an">2. Chọn nhãn</a><a href="#giao-lo">3. Quyết định giao lô</a><a href="#phieu">Phiếu của bạn</a>
+    </nav>
+  </header>
+  <section id="anh-xe" class="screen-only">
+    <h2>1. Đâu là đầu xe?</h2>
+    <div class="diagram"><div class="box" aria-hidden="true"></div><p><b>Cuboid là khung hộp 3D</b> ôm quanh vật. Khung ghi vị trí, dài, rộng, cao và hướng đầu. Khi kiểm nhãn thật, ảnh camera giúp nhận ra vật còn điểm LiDAR bổ sung thông tin về hình dạng và độ sâu.</p></div>
+    <figure>
+      <img src="../assets/nhap-mon/bai-xe.jpg" width="1280" height="960" alt="Bãi xe. Xe xanh sát trái lộ đèn trước và lưới tản nhiệt. Xe đen ngay sau lộ đèn đỏ phía đuôi bên phải ảnh.">
+      <figcaption>Ảnh bãi xe thật. StockyPics, CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Car_parking_(25737623545).jpg">Nguồn ảnh</a>.</figcaption>
+    </figure>
+    <p>Nhìn chiếc xe đen ngay sau xe xanh. Giả sử nhãn đang chỉ đầu xe về phía cụm đèn đỏ lộ ra. Bạn sẽ sửa gì hay giữ nguyên? Ghi một dấu hiệu bạn nhìn thấy và một điều còn cần kiểm nếu phải vẽ hộp 3D.</p>
+    <details><summary>Tự đối chiếu sau khi ghi</summary><p>Cụm đèn hậu và phần đuôi lộ bên phải ảnh. Nếu mũi tên chỉ vào đó thì cần kiểm lỗi ngược đầu (E1). Phần trước xe bị che, nên ảnh này chưa cho biết chính xác kích thước hay vị trí đáy. Mở ảnh từ góc khác hoặc xem cụm điểm trước khi chỉnh hộp.</p></details>
+  </section>
+  <section id="hoi-an" class="screen-only">
+    <h2>2. Đang dắt hay đang lái?</h2>
+    <figure>
+      <img src="../assets/nhap-mon/hoi-an.jpg" width="2048" height="1360" loading="lazy" alt="Hai người đội nón đi cạnh xe đạp chở hàng. Người áo tím cầm tay lái, chân ở mặt đường. Bên phải có người ngồi trên xe máy đang chạy.">
+      <figcaption>Phố Hội An. Mark Fischer, CC BY-SA 2.0. <a href="https://commons.wikimedia.org/wiki/File:Hoi_an_street.jpg">Nguồn ảnh</a>.</figcaption>
+    </figure>
+    <p>Giả sử cần kiểm nhãn cho người áo tím đang giữ tay lái xe đạp. Chọn <b>người đi bộ</b>, <b>người đang đi xe hai bánh</b> hoặc <b>chờ kiểm thêm</b>. Ghi dấu hiệu nhìn thấy. Nếu được xem thêm một góc ảnh, bạn muốn góc nào và vì sao?</p>
+    <details><summary>Tự đối chiếu sau khi ghi</summary><p>Người áo tím ở cạnh xe, chân ở mặt đường và tay giữ tay lái. Với quy ước lab, người đang dắt xe được gán <i>Pedestrian</i>, tức người đi bộ. <i>Cyclist</i> áp dụng cho người đang điều khiển xe hai bánh khi ngồi trên xe. Nếu chân hoặc tư thế bị che và thiếu bằng chứng, ghi chờ kiểm thêm.</p></details>
+  </section>
+  <section id="giao-lo" class="screen-only">
+    <h2>3. Bạn có ký giao lô?</h2>
+    <p>Dùng tình huống <b>giả định</b> dưới đây. Cả ba lô đã kiểm 60 hộp và đủ hạn ngạch lấy mẫu. Mỗi lô có 3 lỗi chính và chưa thấy lỗi nặng trong mẫu hộp. Ảnh ở trên dùng để luyện quan sát. Số lượng và khoảng cách trong ba lô do đề bài cung cấp.</p>
+    <div class="grid">
+      <div class="case"><h3>Lô A</h3><p>Đã quét đủ frame đã chọn. Không phát hiện E5 và không còn ca chờ.</p></div>
+      <div class="case"><h3>Lô B</h3><p>Lượt quét xác minh một người ở 22 m chưa có hộp.</p></div>
+      <div class="case"><h3>Lô C</h3><p>Có một vật nghi bỏ sót. Ảnh hiện tại chưa đủ để xác minh và chưa có căn cứ Rework khác.</p></div>
+    </div>
+    <p>Chọn <b>Giao lô (Release)</b>, <b>Chờ kiểm (Hold)</b> hoặc <b>Sửa và kiểm lại (Rework)</b> cho từng lô. Với lô C, ghi thêm bằng chứng cần lấy trước khi ký.</p>
+    <details><summary>Mở luật và tự đối chiếu</summary><ul>
+      <li><b>A · Release.</b> 3/60 = 5%, đã kiểm đủ và không còn ca chờ.</li>
+      <li><b>B · Rework.</b> Vật đủ điều kiện gán nhưng chưa có hộp là E5. Lỗi E5 đã xác minh ở ≤30 m là lỗi nặng, kể cả khi lượt quét tìm ra ngoài mẫu hộp.</li>
+      <li><b>C · Hold.</b> Ghi frame và vị trí nghi thiếu, rồi tìm góc camera hoặc cụm điểm đủ để xác nhận vật thuộc phạm vi gán.</li>
+    </ul></details>
+  </section>
+  <section class="screen-only" id="thu-cvat">
+    <h2>Muốn thử CVAT một mình?</h2>
+    <p>Dùng một frame thử được coach giao riêng. Chọn một vật nhìn rõ, lưu bản đầu rồi tự kiểm lại bằng góc từ trên, góc bên, góc trước và ảnh camera. Sửa một lỗi có căn cứ hoặc ghi lý do giữ nguyên. Ghi mã frame, một thay đổi trước/sau và điều còn chưa chắc. Bước này làm bằng giao diện CVAT, không cần viết code.</p>
+  </section>
+  <section id="phieu">
+    <h2>Phiếu tự kiểm Day 24</h2>
+    <p class="screen-only">Điền trước khi mở gợi ý. Sau đó tự rà lại một lần và ghi điều bạn sửa hoặc vẫn còn phân vân. Bạn có thể làm một mình, trên giấy hoặc trong mẫu này.</p>
+    <fieldset>
+      <legend>Bài làm</legend>
+      <label>Ảnh bãi xe · Kết luận, dấu hiệu, điều cần kiểm thêm
+        <textarea id="car" rows="3"></textarea>
+      </label>
+      <label>Ảnh Hội An · Chọn nhãn hoặc chờ kiểm, kèm bằng chứng
+        <textarea id="bicycle" rows="3"></textarea>
+      </label>
+      <label>Lô A, B, C · Quyết định từng lô và việc cần làm tiếp
+        <textarea id="decisions" rows="4"></textarea>
+      </label>
+      <label>Sau khi đối chiếu · Một điều bạn đổi hoặc còn phân vân
+        <textarea id="revision" rows="3"></textarea>
+      </label>
+    </fieldset>
+    <div id="print-notes" aria-hidden="true"></div>
+    <button type="button" id="print">In hoặc lưu PDF</button>
+    <p class="muted screen-only">Lưu phiếu trước khi đóng trang. Với bài thực hành CVAT, xem <a href="../lab-day24.html">luồng nhóm</a>. Xem <a href="../../SUBMISSION.md#bài-thực-hành-cá-nhân">cách bàn giao bài cá nhân</a> và <a href="../assets/nhap-mon/NGUON-ANH.md">ghi công ảnh</a>.</p>
+  </section>
+</main>
+<script>
+const fields = {
+  car: "Ảnh bãi xe",
+  bicycle: "Ảnh Hội An",
+  decisions: "Quyết định lô A, B, C",
+  revision: "Sau khi đối chiếu"
+};
+window.addEventListener("beforeprint", () => {
+  document.querySelector("#print-notes").textContent = Object.entries(fields)
+    .map(([id, label]) => `${label}\n${document.getElementById(id).value.trim() || "..........................................................."}`)
+    .join("\n\n");
+});
+document.querySelector("#print").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>

@@ -1,5 +1,11 @@
 # Nộp bài · Day 24
 
+## Bài thực hành cá nhân
+
+Dùng [bài bằng ảnh thật](docs/lab/nhap-mon-day-24.html) và [phiếu cá nhân](ngay-24/phieu-ca-nhan.md). Nộp một phiếu có nhận xét về hai ảnh, quyết định cho ba lô và một điều bạn sửa hoặc còn phân vân sau khi tự đối chiếu. Có thể lưu PDF từ trang bài tập hoặc ghi trên giấy theo hướng dẫn của lớp. Bài này dùng để tự luyện. Nếu dùng thay phần chấm bài nhóm, coach sẽ thông báo cách tính điểm trước buổi.
+
+## Bài thực hành CVAT theo nhóm
+
 Giữ hồ sơ trên máy trong `ket-qua/`. Gửi hồ sơ qua kênh riêng do coach chỉ định. Nếu nhóm dùng thư mục khác, thêm `--out-dir DUONG_DAN` khi chạy lệnh tự kiểm.
 
 | Mốc | Hồ sơ |

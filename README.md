@@ -1,19 +1,32 @@
-<p align="center">
-  <img src="docs/assets/hero.png" alt="Day 24 · Dây chuyền cuboid · Gán và kiểm chéo, viết luật bắt lỗi, nghiệm thu bằng QC 5" width="100%">
-</p>
+<h1 align="center">Day 24 · Dây chuyền cuboid</h1>
 
 <p align="center">
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-2e548a?style=flat-square">
+  <a href="docs/lab/nhap-mon-day-24.html"><img src="docs/assets/nhap-mon/hoi-an.jpg" alt="Phố Hội An, hai người đi cạnh xe đạp. Bấm để mở bài tập đọc ảnh." width="720"></a>
+</p>
+
+<p align="center"><a href="docs/assets/nhap-mon/NGUON-ANH.md">Ảnh Hội An · Mark Fischer · CC BY-SA 2.0</a></p>
+
+<p align="center">
+  <img alt="Bài nhập môn bằng ảnh" src="https://img.shields.io/badge/Nh%E1%BA%ADp%20m%C3%B4n-25%E2%80%9335%20ph%C3%BAt-2e548a?style=flat-square">
   <img alt="CVAT 3D" src="https://img.shields.io/badge/CVAT-3D-1a3355?style=flat-square">
   <img alt="240 phút" src="https://img.shields.io/badge/Bu%E1%BB%95i-240%20ph%C3%BAt-2f8f5b?style=flat-square">
-  <img alt="Nhóm 4–5 người" src="https://img.shields.io/badge/Nh%C3%B3m-4%E2%80%935%20ng%C6%B0%E1%BB%9Di-667085?style=flat-square">
+  <img alt="Có bài làm cá nhân" src="https://img.shields.io/badge/Th%E1%BB%B1c%20h%C3%A0nh-C%C3%A1%20nh%C3%A2n%20%7C%20Nh%C3%B3m-667085?style=flat-square">
 </p>
 
 <h3 align="center">Ba người đã kiểm một lô nhãn.<br><em>Bạn cần bằng chứng gì trước khi ký giao lô?</em></h3>
 
 ---
 
-> **Bắt đầu ở đây.** Mở [hướng dẫn lab trong trình duyệt](docs/lab-day24.html). Khi bắt tay làm, dùng [sổ tay lệnh Day 24](ngay-24/lab-24.md) và [bảng tự kiểm từng chặng](CHECKPOINTS.md).
+## Bắt đầu ở đây
+
+| Bạn muốn làm gì? | Mở gì trước? | Bạn làm ra gì? |
+| --- | --- | --- |
+| **Làm một mình hoặc mới học** | [Bài tập bằng ảnh thật](docs/lab/nhap-mon-day-24.html) · 25–35 phút, dùng trình duyệt hoặc giấy | Chọn nhãn, ghi dấu hiệu, quyết định ba lô và tự kiểm lại |
+| **Làm thực hành CVAT theo nhóm** | [Hướng dẫn lab](docs/lab-day24.html) · [Lệnh thực hành](ngay-24/lab-24.md) · [Tự kiểm từng chặng](CHECKPOINTS.md) | Sửa nhãn 3D qua hai lượt kiểm, chạy luật và nghiệm thu cả lô |
+
+**Làm nhóm mà chưa quen code?** Bạn có thể bắt đầu ở phần kiểm bằng mắt hoặc ghi bằng chứng vào nhật ký. Khi nhóm thử script, lấy các ca bạn đã kiểm để xem công cụ bắt đúng hay báo nhầm.
+
+**Thử ngay trên ảnh đầu trang.** Bạn sẽ gán nhãn gì cho người áo tím đang cầm tay lái? Nhìn vị trí chân và tư thế rồi mở [bài bằng ảnh thật](docs/lab/nhap-mon-day-24.html#hoi-an) để tự đối chiếu.
 
 Ngày 13 bạn đã căn cuboid. Ngày 14 bạn dùng PointPillars để tạo nhãn gợi ý. Hôm nay, cả nhóm sửa các nhãn đó, chuyền qua hai người kiểm và ghi lại vì sao từng hộp được giữ, sửa, thêm hoặc xóa. Cuối buổi, nhóm ký một quyết định cho cả lô: **Release** để giao, **Hold** để chờ kiểm thêm hoặc **Rework** để sửa rồi kiểm lại.
 
@@ -24,7 +37,7 @@ Ngày 13 bạn đã căn cuboid. Ngày 14 bạn dùng PointPillars để tạo n
 - Viết luật gắn cờ, đọc precision/recall và giải thích cờ nhầm hoặc lỗi bỏ sót.
 - Dùng Phiếu QC 5 để kiểm cả hộp đã có và frame có thể còn thiếu vật.
 
-## Trước buổi học
+## Chuẩn bị nếu làm thực hành CVAT
 
 1. Clone repo Student được cấp, mở terminal ở thư mục repo rồi chạy:
 
@@ -36,7 +49,7 @@ Ngày 13 bạn đã căn cuboid. Ngày 14 bạn dùng PointPillars để tạo n
    Thấy **Sẵn sàng** nghĩa là các lệnh starter mở được. Coach sẽ cấp địa chỉ CVAT, phần việc và dữ liệu VF; khi có đủ, dùng thêm `--cvat-url` và `--data-vf` để kiểm kết nối và dữ liệu.
 2. Điền [TEAM](TEAM.md). Với mỗi phần việc, ghi rõ ai gán nhãn, ai kiểm lần 1 và ai kiểm lần 2. Mở [đồng hồ Day 24](docs/lab/timer-lab-24.html) nếu nhóm tự canh giờ.
 
-## Lịch buổi học · 240 phút
+## Lịch buổi thực hành CVAT · 240 phút
 
 ```mermaid
 flowchart LR
@@ -70,7 +83,7 @@ flowchart LR
 
 ## Chấm điểm và nộp bài
 
-Bài nhóm có **100 điểm**. [Rubric](RUBRIC.md) cho biết coach chấm guideline, audit, script, cải thiện qua hai vòng, QC 5, đối chiếu gold và trình bày như thế nào. Exit ticket nộp cá nhân.
+Bài cá nhân bằng ảnh dùng phiếu tự kiểm. Các tiêu chí dưới đây áp dụng cho bài nhóm 100 điểm. [Rubric](RUBRIC.md) cho biết coach chấm guideline, audit, script, cải thiện qua hai vòng, QC 5, đối chiếu gold và trình bày như thế nào. Exit ticket nộp cá nhân.
 
 Trước khi gửi hồ sơ, chạy `python -m labkit --checkpoint submit` và đối chiếu [danh sách tệp phải nộp](SUBMISSION.md). Giữ đầu ra trong `ket-qua/` và gửi qua kênh riêng do coach chỉ định. Dữ liệu VF, ảnh, nhãn thật, gold và kết quả chấm giữ trong phạm vi lớp.
 

@@ -1,5 +1,7 @@
 # Chặng và điểm tự kiểm · Day 24
 
+Làm một mình hoặc chưa quen CVAT? Bắt đầu bằng [bài tập ảnh thật](docs/lab/nhap-mon-day-24.html) và [phiếu cá nhân](ngay-24/phieu-ca-nhan.md). Bảng dưới theo lịch thực hành CVAT của nhóm.
+
 | Khi nào | Bằng chứng cần có | Tự kiểm |
 | --- | --- | --- |
 | 14:10 · Nhận phần việc | Mã nhóm, SEED, dấu vết danh sách frame và vai T/K1/K2 | Mở đúng task, xem [TEAM](TEAM.md) và dấu vết trong `session.md` |
