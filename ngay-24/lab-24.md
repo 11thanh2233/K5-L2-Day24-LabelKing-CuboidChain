@@ -4,7 +4,7 @@
 
 ## T1–T3 · Chia lượt và xuất snapshot
 
-Coach cấp `frames.txt` với sáu frame cho mỗi phần việc. Thay bí danh, task ID và địa chỉ CVAT theo phân công.
+Coach cấp `frames.txt` với sáu frame cho mỗi phần việc. Thay bí danh và task ID theo phân công. Task của mỗi phần việc nằm trên CVAT local của tác giả, nên K1 và K2 ngồi vào máy tác giả để kiểm và chạy lệnh xuất ngay trên máy đó. Mỗi lượt, cả nhóm cùng đổi chỗ theo lịch chuyền.
 
 ```sh
 mkdir -p ket-qua/snapshots

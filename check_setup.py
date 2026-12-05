@@ -50,7 +50,7 @@ def main():
         parser.exit(1, "Chưa sẵn sàng. Cài phụ thuộc bằng python -m pip install -r requirements.txt.\n")
     print("Sẵn sàng. Các lệnh starter mở được.")
     if not (args.data_vf and args.cvat_url):
-        print("Kiểm thêm dữ liệu hoặc CVAT bằng --data-vf hoặc --cvat-url khi coach đã cấp.")
+        print("Kiểm thêm CVAT local bằng --cvat-url http://localhost:8080 và dữ liệu zip của coach bằng --data-vf.")
 
 
 if __name__ == "__main__":
