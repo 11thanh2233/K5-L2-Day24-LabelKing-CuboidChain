@@ -6,7 +6,9 @@ Dùng [bài bằng ảnh thật](docs/lab/nhap-mon-day-24.html) và [phiếu cá
 
 ## Bài thực hành CVAT theo nhóm
 
-Giữ hồ sơ trên máy trong `ket-qua/`. Gửi hồ sơ qua kênh riêng do coach chỉ định. Nếu nhóm dùng thư mục khác, thêm `--out-dir DUONG_DAN` khi chạy lệnh tự kiểm.
+Giữ hồ sơ trong `ket-qua/` của fork nhóm. Commit và push lên fork, rồi mỗi thành viên nộp link fork lên LMS. Coach chấm theo commit cuối trước hạn nộp. Không commit dữ liệu trong file zip của coach (BIN/PCD, ảnh camera) và ảnh BEV trong `ket-qua/bev/`; `.gitignore` đã bỏ qua các loại tệp này.
+
+Fork sẽ công khai khi repo gốc mở public, nên hồ sơ chỉ chứa số liệu nhãn (tọa độ, kích thước, mã lỗi) và văn bản. Trong `present.pdf` và `qc5.pdf`, dùng bảng, biểu đồ và sơ đồ; không chèn ảnh camera, ảnh chụp màn hình CVAT hay ảnh BEV. Cần minh họa một ca thì mở CVAT local khi trình bày. Gold của coach không bao giờ nằm trong fork; `gold_report.md` chỉ ghi số từ bảng coach chiếu.
 
 | Mốc | Hồ sơ |
 | --- | --- |

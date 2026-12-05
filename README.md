@@ -96,15 +96,20 @@ Khung giữa cắt thân xe dù tâm đúng, nên nới cạnh. Khung phải gi�
 
 ## Chuẩn bị nếu làm thực hành CVAT
 
-1. Clone repo Student được cấp, mở terminal ở thư mục repo rồi chạy:
+1. Một bạn fork repo này về GitHub của mình và thêm các bạn cùng nhóm làm collaborator. Cả nhóm dùng chung fork đó. Mỗi người clone fork, mở terminal ở thư mục repo rồi chạy:
 
    ```sh
    python -m pip install -r requirements.txt
    python check_setup.py
    ```
 
-   Thấy **Sẵn sàng** nghĩa là các lệnh starter mở được. Coach sẽ cấp địa chỉ CVAT, phần việc và dữ liệu VF; khi có đủ, dùng thêm `--cvat-url` và `--data-vf` để kiểm kết nối và dữ liệu.
-2. Điền [TEAM](TEAM.md). Với mỗi phần việc, ghi rõ ai gán nhãn, ai kiểm lần 1 và ai kiểm lần 2. Mở [đồng hồ Day 24](docs/lab/timer-lab-24.html) nếu nhóm tự canh giờ.
+   Thấy **Sẵn sàng** nghĩa là các lệnh starter mở được.
+2. Bật CVAT local đã cài ở Day 12–13. Lớp không có server CVAT chung, mỗi người dùng CVAT trên máy mình tại `http://localhost:8080`. Coach gửi dữ liệu VF bằng file zip. Giải nén vào `data/` (Git bỏ qua thư mục này) hoặc ra ngoài repo, rồi kiểm lại:
+
+   ```sh
+   python check_setup.py --cvat-url http://localhost:8080 --data-vf /duong-dan/Data-VF
+   ```
+3. Điền [TEAM](TEAM.md). Với mỗi phần việc, ghi rõ ai gán nhãn, ai kiểm lần 1 và ai kiểm lần 2. Mở [đồng hồ Day 24](docs/lab/timer-lab-24.html) nếu nhóm tự canh giờ.
 
 ## Lịch buổi thực hành CVAT · 240 phút
 
@@ -142,7 +147,7 @@ flowchart LR
 
 Bài cá nhân bằng ảnh dùng phiếu tự kiểm. Các tiêu chí dưới đây áp dụng cho bài nhóm 100 điểm. [Rubric](RUBRIC.md) cho biết coach chấm guideline, audit, script, cải thiện qua hai vòng, QC 5, đối chiếu gold và trình bày như thế nào. Exit ticket nộp cá nhân.
 
-Trước khi gửi hồ sơ, chạy `python -m labkit --checkpoint submit` và đối chiếu [danh sách tệp phải nộp](SUBMISSION.md). Giữ đầu ra trong `ket-qua/` và gửi qua kênh riêng do coach chỉ định. Dữ liệu VF, ảnh, nhãn thật, gold và kết quả chấm giữ trong phạm vi lớp.
+Trước khi nộp, chạy `python -m labkit --checkpoint submit` và đối chiếu [danh sách tệp phải nộp](SUBMISSION.md). Commit hồ sơ trong `ket-qua/` lên fork của nhóm, rồi mỗi thành viên nộp link fork lên LMS. Không commit dữ liệu trong file zip của coach (BIN/PCD, ảnh camera) và ảnh BEV dựng từ dữ liệu đó.
 
 ## Bản đồ repo
 
@@ -152,4 +157,4 @@ Trước khi gửi hồ sơ, chạy `python -m labkit --checkpoint submit` và �
 | [`ngay-24/`](ngay-24/) | Sổ tay lệnh theo chặng |
 | [`scripts/`](scripts/) | Lịch chuyền, xuất snapshot, starter kiểm hộp và báo cáo audit |
 | [`templates/`](templates/) | Mẫu nhật ký và đề xuất đổi guideline |
-| [`ket-qua/`](ket-qua/) | Hồ sơ làm bài trên máy, được Git bỏ qua |
+| [`ket-qua/`](ket-qua/) | Hồ sơ làm bài, commit lên fork để nộp |

@@ -1,8 +1,10 @@
 # Quy định làm bài · Day 24
 
-- Giữ BIN/PCD VF, ảnh, XML nhãn, snapshot, báo cáo chấm và thông tin đăng nhập trong phạm vi riêng của lớp. Dùng `ket-qua/` hoặc `local/` cho bản trên máy.
+- Dữ liệu VF đến từ file zip của coach. Không commit BIN/PCD, ảnh camera, ảnh BEV hay thông tin đăng nhập CVAT lên fork. Hồ sơ nộp (snapshot, XML nhãn, nhật ký, báo cáo) đặt trong `ket-qua/`; bản nháp riêng đặt trong `local/`.
+- Fork sẽ công khai. PDF trong `ket-qua/` chỉ dùng bảng, biểu đồ và sơ đồ, không chèn ảnh camera, ảnh chụp CVAT hay ảnh BEV.
+- Mỗi người chạy CVAT local tại `http://localhost:8080`. Phần việc nằm trên máy tác giả: K1 rồi K2 sang máy đó để kiểm và xuất snapshot, không chuyển task sang máy khác.
 - Ghi mã vai hoặc bí danh khi mô tả lỗi. Báo cáo nêu thao tác, số liệu và hành động cải thiện.
 - Giữ bản r0 và từng snapshot. Ghi audit ngay khi kiểm. Nối cờ script với đúng frame và ID thuộc phiên bản đang đo.
 - Với ca mơ hồ, ghi bằng chứng quan sát được và chuyển phân xử. Chỉ áp dụng thay đổi guideline đã duyệt.
 - Khi coach cho phép dùng AI, đưa ví dụ do nhóm tự tạo hoặc tài liệu được phép chia sẻ. Ghi cách kiểm lại luật do AI gợi ý.
-- Coach cấp kênh nhận bài và thời điểm nộp. Dùng [SUBMISSION](SUBMISSION.md) để soát hồ sơ trước khi gửi.
+- Nộp link fork của nhóm lên LMS trước hạn coach công bố. Dùng [SUBMISSION](SUBMISSION.md) để soát hồ sơ trước khi nộp.

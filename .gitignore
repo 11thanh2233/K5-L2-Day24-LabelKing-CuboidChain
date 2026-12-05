@@ -25,8 +25,12 @@ __pycache__/
 !/templates/audit_log_r2.csv
 !/templates/cr_form.csv
 
-/ket-qua/*
-!/ket-qua/.gitkeep
+# ket-qua/ is the submission folder: its tables, reports and slides are committed to the fork.
+# Raw VF data, camera images and BEV renders stay ignored by the rules above.
+!/ket-qua/**/*.csv
+!/ket-qua/**/*.xml
+!/ket-qua/**/*.json
+!/ket-qua/**/*.pdf
 
 !/docs/assets/hero.png
 !/docs/assets/nhap-mon/bai-xe.jpg
