@@ -4,7 +4,9 @@
 
 | Ca | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Việc cần kiểm thêm hoặc hành động kế tiếp |
 | --- | --- | --- | --- |
-| Ảnh bãi xe | | | |
+| Ảnh bãi xe · Hướng đầu | | | |
+| Sơ đồ · Đáy hộp | | | |
+| Sơ đồ · Kích thước và tâm | | | |
 | Ảnh Hội An | | | |
 | Lô A | | | |
 | Lô B | | | |

@@ -23,6 +23,18 @@
   .case { border: 1px solid #cbd7e2; border-radius: .5rem; padding: .65rem .8rem; }
   .case h3 { margin: 0; font-size: 1rem; }
   .case p { margin-bottom: 0; }
+  .compare-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1.25rem; align-items: start; }
+  .compare-layout > figure, .comparison figure { margin: 0; }
+  .comparison { min-width: 0; }
+  .comparison + .comparison { margin-top: 1.4rem; padding-top: 1.3rem; border-top: 1px solid #cbd7e2; }
+  .comparison h3 { margin: 0 0 .65rem; font-size: 1.12rem; }
+  .comparison figcaption { margin-top: .35rem; }
+  @media (min-width: 701px) {
+    .compare-layout > figure { position: sticky; top: 1.2rem; }
+  }
+  @media (max-width: 700px) {
+    .compare-layout { grid-template-columns: minmax(0, 1fr); }
+  }
   .diagram { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; margin: 1rem 0; }
   .box { position: relative; width: 6.2rem; height: 3.3rem; margin: 1rem 1rem .5rem 0; border: 3px solid #204e76; background: #d8e8f4; box-sizing: border-box; }
   .box::before { content: ""; position: absolute; left: .35rem; right: -.85rem; height: .8rem; top: -.98rem; transform: skewX(-48deg); border: 3px solid #204e76; border-bottom: 0; background: #edf5fa; box-sizing: border-box; }
@@ -46,18 +58,47 @@
     <h1>Nhìn ảnh thật, kiểm nhãn bằng mắt</h1>
     <p>Một mình hay cùng nhóm, bạn đều có thể bắt đầu bằng bài 25–35 phút này. Mở bằng trình duyệt hoặc ghi đáp án ra giấy. Bạn chưa cần cài CVAT hay Python.</p>
     <nav aria-label="Các bước">
-      <a href="#anh-xe">1. Xem hộp và hướng xe</a><a href="#hoi-an">2. Chọn nhãn</a><a href="#giao-lo">3. Quyết định giao lô</a><a href="#phieu">Phiếu của bạn</a>
+      <a href="#anh-xe">1. So ba lỗi hình học</a><a href="#hoi-an">2. Chọn nhãn</a><a href="#giao-lo">3. Quyết định giao lô</a><a href="#phieu">Phiếu của bạn</a>
     </nav>
   </header>
   <section id="anh-xe" class="screen-only">
-    <h2>1. Đâu là đầu xe?</h2>
-    <div class="diagram"><div class="box" aria-hidden="true"></div><p><b>Cuboid là khung hộp 3D</b> ôm quanh vật. Khung ghi vị trí, dài, rộng, cao và hướng đầu. Khi kiểm nhãn thật, ảnh camera giúp nhận ra vật còn điểm LiDAR bổ sung thông tin về hình dạng và độ sâu.</p></div>
-    <figure>
-      <img src="../assets/nhap-mon/bai-xe.jpg" width="1280" height="960" alt="Bãi xe. Xe xanh sát trái lộ đèn trước và lưới tản nhiệt. Xe đen ngay sau lộ đèn đỏ phía đuôi bên phải ảnh.">
-      <figcaption>Ảnh bãi xe thật. StockyPics, CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Car_parking_(25737623545).jpg">Nguồn ảnh</a>.</figcaption>
-    </figure>
-    <p>Nhìn chiếc xe đen ngay sau xe xanh. Giả sử nhãn đang chỉ đầu xe về phía cụm đèn đỏ lộ ra. Bạn sẽ sửa gì hay giữ nguyên? Ghi một dấu hiệu bạn nhìn thấy và một điều còn cần kiểm nếu phải vẽ hộp 3D.</p>
-    <details><summary>Tự đối chiếu sau khi ghi</summary><p>Cụm đèn hậu và phần đuôi lộ bên phải ảnh. Nếu mũi tên chỉ vào đó thì cần kiểm lỗi ngược đầu (E1). Phần trước xe bị che, nên ảnh này chưa cho biết chính xác kích thước hay vị trí đáy. Mở ảnh từ góc khác hoặc xem cụm điểm trước khi chỉnh hộp.</p></details>
+    <h2>1. Nhìn ảnh thật, so ba lỗi hình học</h2>
+    <div class="diagram"><div class="box" aria-hidden="true"></div><p><b>Cuboid là khung hộp 3D</b> ôm quanh vật. Khi kiểm nhãn thật, ảnh camera giúp nhận ra vật và hướng đầu xe. Các điểm LiDAR giúp xác định vị trí, kích thước và mặt đường.</p></div>
+    <div class="compare-layout">
+      <figure>
+        <img src="../assets/nhap-mon/bai-xe.jpg" width="1280" height="960" alt="Bãi xe. Xe xanh sát trái lộ đèn trước. Xe đen ngay sau lộ đèn hậu màu đỏ bên phải ảnh.">
+        <figcaption>Ảnh bãi xe thật. Ba sơ đồ dùng thân xe giản lược để luyện cách nhìn. StockyPics, CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Car_parking_(25737623545).jpg">Nguồn ảnh</a>.</figcaption>
+      </figure>
+      <div>
+        <article class="comparison" id="huong-hop">
+          <h3>A · Hộp quay ngược đầu</h3>
+          <figure>
+            <a href="../assets/nhap-mon/huong-hop.png"><img src="../assets/nhap-mon/huong-hop.png" width="1080" height="336" alt="Nhìn từ trên. Hai hộp trùng vị trí và kích thước. Bên đúng có mũi tên chỉ về đầu xe, bên sai chỉ về đuôi."></a>
+            <figcaption>Nhìn từ trên, hai khung giống nhau. So hướng mũi tên. Chạm hình để phóng to.</figcaption>
+          </figure>
+          <p>Nhìn xe đen trong ảnh bãi xe. Nếu nhãn chỉ đầu xe về phía cụm đèn đỏ lộ ra, bạn sẽ sửa gì? Dấu hiệu nào giúp bạn chọn?</p>
+          <details><summary>Mở lời giải · Hướng đầu xe</summary><p>Cụm đèn hậu nằm ở phần đuôi. Mũi tên chỉ về đó là dấu hiệu hộp quay ngược đầu (E1). Giữ tâm và kích thước nếu chúng vẫn khớp. Quay lại hướng đầu hộp sau khi xác nhận bằng camera.</p></details>
+        </article>
+        <article class="comparison" id="day-hop">
+          <h3>B · Hộp lơ lửng</h3>
+          <figure>
+            <a href="../assets/nhap-mon/day-hop.png"><img src="../assets/nhap-mon/day-hop.png" width="1080" height="336" loading="lazy" alt="Nhìn từ bên. Hộp đúng có đáy tại mặt đường. Hộp sai giữ nguyên chiều cao, nhưng cả hộp được nâng lên và có khe hở dưới đáy."></a>
+            <figcaption>Nhìn từ bên, đường ngang là mặt đường. So vị trí đáy hộp.</figcaption>
+          </figure>
+          <p>Trong ảnh thật, hãy tìm chỗ bánh xe chạm nền. Ở hình sai, hộp giữ nguyên chiều cao. Bạn sẽ hạ cả hộp hay chỉ kéo cạnh đáy?</p>
+          <details><summary>Mở lời giải · Đáy hộp</summary><p>Ở ca này, hạ cả hộp để đáy chạm mặt đường (E2). Kéo riêng cạnh đáy sẽ làm hộp cao thêm. Trên CVAT, kiểm nền bằng góc bên và cụm điểm trước khi lưu.</p></details>
+        </article>
+        <article class="comparison" id="kich-thuoc-va-tam">
+          <h3>C · Hộp quá nhỏ hay lệch tâm?</h3>
+          <figure>
+            <a href="../assets/nhap-mon/kich-thuoc-va-tam.png"><img src="../assets/nhap-mon/kich-thuoc-va-tam.png" width="1080" height="336" loading="lazy" alt="Cùng một thân xe nhìn từ trên. Hộp đúng ôm thân xe. Hộp quá nhỏ giữ tâm và cắt vào hai đầu xe. Hộp lệch tâm giữ kích thước của hộp đúng nhưng dịch lên và sang phải."></a>
+            <figcaption>Nhìn từ trên. So cạnh hộp và tâm hộp với cùng một thân xe.</figcaption>
+          </figure>
+          <p>Xe đen trong ảnh bị xe xanh che một phần. Ở sơ đồ, khung nào cần nới cạnh và khung nào cần dời nguyên hộp? Với ảnh thật, bạn cần thêm gì để kiểm phần bị che?</p>
+          <details><summary>Mở lời giải · Kích thước và tâm</summary><p>Hộp giữa có tâm đúng nhưng cắt vào thân xe. Nới các cạnh bị thiếu (E3). Hộp phải vẫn đủ kích thước, nhưng trượt khỏi thân xe. Dời cả hộp về tâm vật (E7). Dùng thêm góc nhìn hoặc cụm điểm để kiểm phần bị che.</p></details>
+        </article>
+      </div>
+    </div>
   </section>
   <section id="hoi-an" class="screen-only">
     <h2>2. Đang dắt hay đang lái?</h2>
@@ -92,7 +133,7 @@
     <p class="screen-only">Điền trước khi mở gợi ý. Sau đó tự rà lại một lần và ghi điều bạn sửa hoặc vẫn còn phân vân. Bạn có thể làm một mình, trên giấy hoặc trong mẫu này.</p>
     <fieldset>
       <legend>Bài làm</legend>
-      <label>Ảnh bãi xe · Kết luận, dấu hiệu, điều cần kiểm thêm
+      <label>Ảnh bãi xe · Hướng, đáy, kích thước và tâm hộp. Ghi cách sửa và căn cứ.
         <textarea id="car" rows="3"></textarea>
       </label>
       <label>Ảnh Hội An · Chọn nhãn hoặc chờ kiểm, kèm bằng chứng

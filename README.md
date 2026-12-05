@@ -37,6 +37,49 @@ Ngày 13 bạn đã căn cuboid. Ngày 14 bạn dùng PointPillars để tạo n
 - Viết luật gắn cờ, đọc precision/recall và giải thích cờ nhầm hoặc lỗi bỏ sót.
 - Dùng Phiếu QC 5 để kiểm cả hộp đã có và frame có thể còn thiếu vật.
 
+## Ba hình đúng/sai · Thử nhìn trước khi mở lời giải
+
+Dùng [ảnh bãi xe thật](docs/assets/nhap-mon/bai-xe.jpg) để tìm đèn hậu, mặt đường và phần thân xe bị che. [Bài nhập môn đặt ảnh cạnh cả ba sơ đồ](docs/lab/nhap-mon-day-24.html#anh-xe).
+
+### A · Hộp quay ngược đầu
+
+![Hai hộp cùng vị trí và kích thước. Bên đúng chỉ đầu xe, bên sai chỉ đuôi.](docs/assets/nhap-mon/huong-hop.png)
+
+**Thử nhìn:** Dấu hiệu nào cho biết mũi tên đang chỉ về đuôi?
+
+<details>
+<summary>Mở lời giải · Hướng đầu xe</summary>
+
+Đèn hậu giúp nhận ra đuôi xe. Nếu tâm và kích thước còn khớp, chỉ chỉnh hướng đầu hộp sau khi kiểm camera.
+
+</details>
+
+### B · Hộp lơ lửng
+
+![Góc nhìn bên. Hộp đúng chạm mặt đường. Hộp sai có khoảng hở dưới đáy.](docs/assets/nhap-mon/day-hop.png)
+
+**Thử nhìn:** Hạ cả hộp hay chỉ kéo cạnh đáy?
+
+<details>
+<summary>Mở lời giải · Đáy hộp</summary>
+
+Hạ cả hộp. Kéo riêng cạnh đáy làm thay đổi chiều cao của khung.
+
+</details>
+
+### C · Hộp quá nhỏ hay lệch tâm?
+
+![Cùng một thân xe với hộp đúng, hộp co nhỏ quanh cùng tâm và hộp giữ kích thước nhưng bị lệch tâm.](docs/assets/nhap-mon/kich-thuoc-va-tam.png)
+
+**Thử nhìn:** Hộp nào cần nới cạnh? Hộp nào cần dời nguyên khung?
+
+<details>
+<summary>Mở lời giải · Kích thước và tâm</summary>
+
+Khung giữa cắt thân xe dù tâm đúng, nên nới cạnh. Khung phải giữ kích thước nhưng sai vị trí, nên dời cả hộp.
+
+</details>
+
 ## Chuẩn bị nếu làm thực hành CVAT
 
 1. Clone repo Student được cấp, mở terminal ở thư mục repo rồi chạy:
