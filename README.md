@@ -1,22 +1,39 @@
 # Day 24 · Dây chuyền cuboid
 
-Mở [bài lab](docs/lab-day24.html) trong trình duyệt. Nhận địa chỉ CVAT, danh sách frame và dữ liệu VF từ coach. Dùng một bộ VF có đúng hệ trục của task. Mẫu phiếu gồm [phiếu quyết định](docs/qc5.html), [CSV mẫu cuboid](docs/qc5.csv) và [CSV quét frame](docs/qc5-frames.csv).
+**AI20K K5 · 240 phút · Nhóm 4–5 người**
 
-## Khởi động
+Một cuboid đi qua tác giả, K1 rồi K2. Nhóm dùng camera và LiDAR để sửa nhãn, viết luật bắt lỗi, rồi quyết định có giao cả lô hay chưa bằng Phiếu QC 5.
 
-Cần Python 3.10 trở lên. Các lệnh dưới đây chạy từ thư mục repo. Thay đường dẫn và ID bằng phần việc của nhóm.
+**Bắt đầu:** [Mở hướng dẫn lab](docs/lab-day24.html) · [Hồ sơ làm bài](ngay-24/lab-24.md) · [Đồng hồ 240 phút](docs/lab/timer-lab-24.html)
+
+## Trước buổi học
+
+Clone repo Student được cấp. Nhận địa chỉ CVAT, phần việc và bộ dữ liệu VF đúng phiên bản từ coach. Từ thư mục repo, chạy:
 
 ```sh
 python -m pip install -r requirements.txt
-mkdir -p local
-python scripts/session.py local/frames.txt TA TB TC TD > local/schedule.csv
-python scripts/export_snapshot.py --host http://localhost:8080 --user TEN_DANG_NHAP --task ID_TASK --out local/r1_L1_K2.csv
-python scripts/checks_starter.py local/r1_L1_K2.csv --data-vf /duong-dan/Data-VF > local/flags.csv
-python scripts/audit_report.py local/audit_log_r1.csv --schedule local/schedule.csv > local/audit_report.json
+python check_setup.py
 ```
 
-Lệnh xuất hỏi mật khẩu tại terminal. Lưu snapshot sau từng lượt với tên riêng. Khi nhập tâm trong CVAT, giữ cuboid thẳng đứng và dùng Shape cho từng frame.
+Khi có địa chỉ CVAT và đường dẫn dữ liệu, có thể kiểm thêm bằng `python check_setup.py --cvat-url http://localhost:8080 --data-vf /duong-dan/Data-VF`. Thay giá trị bằng địa chỉ và đường dẫn thực tế. Mốc dữ liệu của lab là 50 m và task có năm lớp VF.
 
-Ở T4, sao chép `checks_starter.py` thành `checks.py` và thêm ít nhất ba hàm `rule_*`. Ba luật mẫu kiểm đáy, kích thước và số điểm trong hộp. Mở lại hình để xác nhận mỗi cờ. Với `--audit`, dùng nhật ký đã đối chiếu ID với chính snapshot đang kiểm. Công cụ loại khỏi mẫu số các dòng chưa nối được với hộp đang có, ví dụ vật chưa được gán. Ghi cả số dòng loại khi báo recall/precision. Giá trị `null` nghĩa là mẫu số bằng 0.
+## Lịch buổi và sản phẩm
 
-Dùng các [mẫu nhật ký và đề xuất](templates/) rồi nộp theo §7–8 của lab. Giữ dữ liệu VF, ảnh, snapshots, nhật ký thật và kết quả trong thư mục `local/` hoặc kênh nộp riêng của lớp.
+| Giờ | Việc | Kết quả |
+| --- | --- | --- |
+| 14:00–14:45 | Chia vai, chốt guideline v0 và chuẩn bị pre-label | Lịch chuyền, task CVAT, snapshot r0 |
+| 14:45–15:30 | Tác giả → K1 → K2, vòng 1 | Ba snapshot mỗi phần việc, nhật ký vòng 1 |
+| 15:30–16:30 | Sprint script, tìm điểm yếu, duyệt thay đổi | `checks.py`, báo cáo script, guideline và lịch v1 |
+| 16:30–17:10 | Vòng 2 với cổng QC | Ba snapshot mỗi phần việc, audit vòng 2, bản v1 |
+| 17:10–17:35 | Phiếu QC 5, coach mở gold | Hai CSV QC, quyết định lô, báo cáo sau đối chiếu |
+| 17:35–18:00 | Trình bày, tình huống khách trả lô, exit ticket | Bài trình bày 5 slide và phiếu cá nhân |
+
+Xem [CHECKPOINTS](CHECKPOINTS.md) để biết khi nào qua chặng. Điền [TEAM](TEAM.md) bằng mã vai hoặc bí danh. Khi chuẩn bị nộp, xem [SUBMISSION](SUBMISSION.md), [RUBRIC](RUBRIC.md) và [RULES](RULES.md).
+
+## Công cụ và biểu mẫu
+
+- [Lệnh thực hành](ngay-24/lab-24.md) cho lịch chuyền, xuất snapshot, chạy luật và đọc audit.
+- [Phiếu QC 5](docs/qc5.html), [CSV mẫu cuboid](docs/qc5.csv), [CSV quét frame](docs/qc5-frames.csv) và [mẫu audit/đề xuất](templates/).
+- `python -m labkit --checkpoint qc` soát hồ sơ ở mốc nghiệm thu. Dùng `round-1` để kiểm vòng 1 hoặc `submit` để kiểm hồ sơ cuối buổi.
+
+Kết quả làm bài nằm trong `ket-qua/` trên máy. Giữ dữ liệu VF, gold, ảnh, nhãn và kết quả chấm trong phạm vi lớp.

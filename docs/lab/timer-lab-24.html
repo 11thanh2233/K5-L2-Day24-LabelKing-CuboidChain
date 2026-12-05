@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đồng hồ Day 24 · Dây chuyền cuboid</title>
+<style>
+  body { margin: 0; background: #f3f5f7; color: #142337; font: 1rem/1.55 system-ui, sans-serif; }
+  main { max-width: 64rem; margin: 4vh auto; padding: 1.5rem; }
+  h1 { margin: 0 0 .5rem; font-size: clamp(1.7rem, 4vw, 2.5rem); }
+  .panel { background: white; padding: clamp(1rem, 4vw, 2rem); border: 1px solid #cbd5e1; border-radius: .75rem; }
+  label { display: block; font-weight: 650; margin-bottom: .35rem; }
+  select, button { color: inherit; font: inherit; padding: .55rem .8rem; border: 1px solid #9fb0c3; border-radius: .35rem; background: white; }
+  select { width: 100%; }
+  #clock { display: block; font: 700 clamp(4rem, 14vw, 9rem)/1.3 ui-monospace, monospace; letter-spacing: -.045em; }
+  #toggle { background: #214e79; color: white; border-color: #214e79; }
+  #status { min-height: 1.5em; }
+  a { color: #214e79; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Đồng hồ Day 24</h1>
+  <p><a href="../lab-day24.html#kich-ban">Lịch lab đầy đủ</a></p>
+  <div class="panel">
+    <label for="stage">Chặng đang chạy</label>
+    <select id="stage">
+      <option value="10">14:00–14:10 · Nhận phần việc</option>
+      <option value="20">14:10–14:30 · T1 Guideline v0</option>
+      <option value="15">14:30–14:45 · T2 Pre-label</option>
+      <option value="15">14:45–15:00 · T3 Tác giả</option>
+      <option value="15">15:00–15:15 · T3 K1</option>
+      <option value="15">15:15–15:30 · T3 K2</option>
+      <option value="35">15:30–16:05 · T4 Sprint script</option>
+      <option value="20">16:05–16:25 · T5 Báo cáo và đề xuất</option>
+      <option value="5">16:25–16:30 · Đổi yêu cầu</option>
+      <option value="40">16:30–17:10 · T6 Vòng 2</option>
+      <option value="10">17:10–17:20 · T7 QC 5</option>
+      <option value="15">17:20–17:35 · T8 Mở gold</option>
+      <option value="20">17:35–17:55 · T9 Trình bày</option>
+      <option value="5">17:55–18:00 · Exit ticket</option>
+    </select>
+    <output id="clock" role="timer" aria-live="off">10:00</output>
+    <button type="button" id="toggle">Bắt đầu</button>
+    <button type="button" id="reset">Đặt lại</button>
+    <button type="button" id="next">Chặng tiếp</button>
+    <p id="status" role="status"></p>
+  </div>
+</main>
+<script>
+const stage = document.querySelector("#stage");
+const clock = document.querySelector("#clock");
+const toggle = document.querySelector("#toggle");
+const reset = document.querySelector("#reset");
+const next = document.querySelector("#next");
+const status = document.querySelector("#status");
+let remaining = Number(stage.value) * 60000;
+let deadline = null;
+function render() {
+  if (deadline !== null) {
+    remaining = Math.max(0, deadline - performance.now());
+    if (remaining === 0) {
+      deadline = null;
+      status.textContent = "Hết giờ. Chuyển chặng khi nhóm đã bàn giao.";
+    }
+  }
+  const seconds = Math.ceil(remaining / 1000);
+  const pad = n => String(n).padStart(2, "0");
+  clock.textContent = `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
+  toggle.textContent = deadline === null ? "Bắt đầu" : "Tạm dừng";
+  toggle.disabled = remaining === 0;
+  next.disabled = stage.selectedIndex === stage.options.length - 1;
+}
+function loadStage() {
+  deadline = null;
+  remaining = Number(stage.value) * 60000;
+  status.textContent = "";
+  render();
+}
+toggle.addEventListener("click", () => {
+  if (deadline === null) {
+    deadline = performance.now() + remaining;
+  } else {
+    remaining = Math.max(0, deadline - performance.now());
+    deadline = null;
+  }
+  render();
+});
+reset.addEventListener("click", loadStage);
+stage.addEventListener("change", loadStage);
+next.addEventListener("click", () => {
+  stage.selectedIndex += 1;
+  loadStage();
+});
+loadStage();
+setInterval(render, 200);
+</script>
+</body>
+</html>

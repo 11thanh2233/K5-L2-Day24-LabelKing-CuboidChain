@@ -24,3 +24,6 @@ __pycache__/
 !/templates/audit_log_r1.csv
 !/templates/audit_log_r2.csv
 !/templates/cr_form.csv
+
+/ket-qua/*
+!/ket-qua/.gitkeep
