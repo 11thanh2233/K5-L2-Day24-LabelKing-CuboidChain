@@ -130,6 +130,12 @@ def compare_flags(flags, boxes, audit):
             "precision": hits / len(raised) if raised else None}
 
 
+def write_flags(handle, flags):
+    writer = csv.writer(handle, lineterminator="\n")
+    writer.writerow(("frame", "box_id", "ma_loi", "luat"))
+    writer.writerows(flags)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
@@ -137,6 +143,7 @@ def main():
     parser.add_argument("--audit", type=Path,
                         help="Chỉ để thử nhanh trên MỘT snapshot chưa sửa. Recall/precision cho báo cáo: "
                              "dùng scripts/script_eval.py (chạy trên snapshot T và K1, không phải K2)")
+    parser.add_argument("--out", type=Path, help="Ghi cờ CSV UTF-8 trực tiếp vào tệp")
     args = parser.parse_args()
     rules = [(f"R_{name[5:].upper()}", rule) for name, rule in globals().items()
              if name.startswith("rule_") and callable(rule)]
@@ -153,9 +160,11 @@ def main():
             summary.update(compare_flags(flags, boxes, args.audit))
     except (OSError, ValueError) as exc:
         parser.exit(2, f"{exc}\n")
-    writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow(("frame", "box_id", "ma_loi", "luat"))
-    writer.writerows(flags)
+    if args.out:
+        with args.out.open("w", encoding="utf-8", newline="") as handle:
+            write_flags(handle, flags)
+    else:
+        write_flags(sys.stdout, flags)
     print(json.dumps(summary, ensure_ascii=False), file=sys.stderr)
 
 

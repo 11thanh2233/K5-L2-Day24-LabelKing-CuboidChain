@@ -183,10 +183,10 @@
 <section class="part" id="chuan-bi"><h2><span class="n">5</span>Chuẩn bị trước buổi</h2>
   <h3>Học viên, trước buổi</h3>
   <ol class="check">
-    <li>Môi trường Day 14 chạy được: <code>python pp_selftest.py --data &lt;Data-VF&gt;</code> in <code>TẤT CẢ OK</code>.</li>
-    <li>CVAT 3D local chạy tại <code>http://localhost:8080</code> (hoặc ngồi ghép đôi như Day 13). Lớp không có server CVAT chung. Đã giải nén file zip Data-VF coach gửi.</li>
+    <li>Môi trường Day 14 chạy được: <code>python scripts/pp_selftest.py --data &lt;Data-VF&gt;</code> in <code>TẤT CẢ OK</code>.</li>
+    <li>CVAT 3D local chạy tại <code>http://localhost:8080</code> (hoặc ngồi ghép đôi như Day 13). Lớp không có server CVAT chung. Đã giải nén ZIP Data-VF và <a href="../ngay-24/lab-24.md#tạo-task-cvat-3d">mở hoặc tạo task 3D đúng sáu frame</a>.</li>
     <li>Mang <code>best_config.json</code> tốt nhất của mình từ Day 14 (nếu có).</li>
-    <li>Nhóm fork repo Student, dùng chung fork đó để lấy mã, mẫu phiếu và commit hồ sơ. Mỗi thành viên nộp link fork lên LMS.</li>
+    <li>Nhóm dùng chung một fork Public, đặt tên và nộp link theo <a href="../SUBMISSION.md#tên-fork-và-cách-nộp">hướng dẫn nộp</a>.</li>
   </ol>
 </section>
 
@@ -195,17 +195,17 @@
     <tr><td>14:00–14:10</td><td class="num">0–10</td><td>Điểm danh, mã phiên, phân phần việc và vai phụ trách</td><td><code>session.md</code></td></tr>
     <tr><td>14:10–14:30</td><td class="num">10–30</td><td>T1 Guideline v0, chốt mã lỗi, lịch chuyền tay</td><td>guideline v0</td></tr>
     <tr><td>14:30–14:45</td><td class="num">30–45</td><td>T2 Pre-label PointPillars cho cả gói</td><td>pre-label trên CVAT</td></tr>
-    <tr class="brk"><td>14:45–15:30</td><td class="num">45–90</td><td><b>T3 Dây chuyền vòng 1</b> (3 lượt × 15′)</td><td>XML v0, <code>audit_log_r1.csv</code></td></tr>
+    <tr class="brk"><td>14:45–15:30</td><td class="num">45–90</td><td><b>T3 Dây chuyền vòng 1</b> (3 lượt × 15′)</td><td>Snapshot K2 vòng 1 và <code>audit_log_r1.csv</code></td></tr>
     <tr><td>15:30–16:05</td><td class="num">90–125</td><td><b>T4 Sprint script</b></td><td><code>checks.py</code>, <code>script_report.md</code></td></tr>
     <tr><td>16:05–16:25</td><td class="num">125–145</td><td>T5 Báo cáo điểm yếu v0, ≥ 3 đề xuất đổi quy tắc</td><td><code>member_report_v0.md</code>, đề xuất đổi quy tắc</td></tr>
     <tr class="hl"><td>16:25–16:30</td><td class="num">145–150</td><td>Đơn đổi yêu cầu và đổi lịch chuyền</td><td>lịch v2, guideline v1</td></tr>
-    <tr class="brk"><td>16:30–17:10</td><td class="num">150–190</td><td><b>T6 Dây chuyền vòng 2</b> với script làm cổng QC</td><td>XML v1, <code>audit_log_r2.csv</code></td></tr>
+    <tr class="brk"><td>16:30–17:10</td><td class="num">150–190</td><td><b>T6 Dây chuyền vòng 2</b> với script làm cổng QC</td><td>Snapshot K2 vòng 2 và <code>audit_log_r2.csv</code></td></tr>
     <tr><td>17:10–17:20</td><td class="num">190–200</td><td>T7 Phiếu QC 5, quyết định</td><td>Hai CSV QC 5, memo</td></tr>
     <tr class="hl"><td>17:20–17:35</td><td class="num">200–215</td><td><b>T8 Mở gold ẩn</b>, coach chiếu bảng kết quả</td><td><code>gold_report.md</code></td></tr>
     <tr><td>17:35–17:55</td><td class="num">215–235</td><td>T9 Present 5 slide và tình huống khách trả lô</td><td><code>present.pdf</code></td></tr>
     <tr><td>17:55–18:00</td><td class="num">235–240</td><td>Exit ticket</td><td>phiếu 3 câu</td></tr>
   </tbody><tfoot><tr><td colspan="2">Tổng</td><td colspan="2">240 phút</td></tr></tfoot></table></div>
-  <p>Buổi không có giờ nghỉ dài. Khoảng đổi phần việc giữa các lượt (1′) là lúc đứng dậy. Nếu trễ giờ, cắt T9 xuống 3 slide trước, không cắt T6 hay T8.</p>
+  <p>Khoảng đổi phần việc giữa các lượt là 1 phút. Nếu thiếu thời gian, Coach có thể yêu cầu trình bày 3 slide. Nhóm vẫn nộp đủ 5 slide trong <code>present.pdf</code>.</p>
 </section>
 
 <section class="part" id="nhiem-vu"><h2><span class="n">7</span>Nhiệm vụ chi tiết</h2>
@@ -223,9 +223,9 @@
     <dt>Xong khi</dt><dd>Mỗi quy tắc có tiêu chí đo được (ví dụ "khoảng hở đáy ≤ 0,3 m"), không có quy tắc kiểu "nên vẽ cho đẹp".</dd></dl></div></div>
 
   <div class="task"><div class="task-h"><b>T2 · Pre-label PointPillars cho cả gói</b><span class="min">15 phút (30–45)</span></div><div class="c"><dl>
-    <dt>Việc</dt><dd>Mỗi thành viên chạy PointPillars của Day 14 trên <b>một phần việc</b> của mình (6 frame) bằng cấu hình tốt nhất. Cả nhóm dùng <b>chung một <code>best_config.json</code></b>: chọn cấu hình có chi phí sửa thấp nhất trong các thành viên bằng <code>pp_compare</code> trên 1 frame; nếu không ai có thì dùng cấu hình mặc định. Nạp vào CVAT theo luồng <code>vf_cvat.py prelabel</code> của Day 14 rồi ghi task ID theo từng phần việc.</dd>
+    <dt>Việc</dt><dd>Mỗi thành viên chạy PointPillars của Day 14 trên <b>một phần việc</b> của mình (6 frame) bằng cấu hình tốt nhất. Cả nhóm dùng <b>chung một <code>best_config.json</code></b>: chọn cấu hình có chi phí sửa thấp nhất trong các thành viên bằng <code>pp_compare</code> trên 1 frame; nếu không ai có thì dùng cấu hình mặc định. Tạo task từ sáu frame được giao rồi nạp pre-label theo <a href="../ngay-24/lab-24.md">lệnh thực hành</a>. Ghi task ID theo từng phần việc.</dd>
     <dt>Vào</dt><dd>Gói frame, các <code>best_config.json</code> từ Day 14.</dd>
-    <dt>Ra</dt><dd>N task CVAT có sẵn cuboid pre-label (thuộc tính <code>pp_id</code>, <code>score</code>, <code>warn</code>).</dd>
+    <dt>Ra</dt><dd>N task CVAT có sẵn cuboid pre-label.</dd>
     <dt>Xong khi</dt><dd>Phần việc nào cũng mở được trong CVAT và có cuboid. Lưu bản pre-label gốc thành <code>r0_L&lt;k&gt;.csv</code> (không sửa) để so sánh ở T8.</dd></dl></div></div>
 
   <div class="task"><div class="task-h"><b>T3 · Dây chuyền vòng 1</b><span class="min">45 phút (45–90) · 3 lượt × 15′</span></div><div class="c"><dl>
@@ -233,47 +233,47 @@
       <b>Lượt 2 (K1):</b> sang máy của tác giả và kiểm phần việc trên CVAT local của máy đó (task không rời máy tác giả). Kiểm từng hộp theo 4 view và ảnh camera, sửa hộp sai, ghi <b>mỗi lỗi tìm được</b> thành một dòng nhật ký (mục 8.2). Xuất <code>r1_L&lt;k&gt;_K1.csv</code>.<br>
       <b>Lượt 3 (K2):</b> kiểm bản đã qua tác giả và K1. Phải bắt cả lỗi K1 làm hỏng. Ghi dòng nhật ký với cột <code>nguon_loi</code> là <code>T</code> (lỗi do tác giả), <code>K1</code> (do người kiểm 1 gây ra) hoặc <code>PL</code> (từ pre-label, không ai sửa). Xuất <code>r1_L&lt;k&gt;_K2.csv</code>.</dd>
     <dt>Vào</dt><dd>Phần việc của mình, guideline v0, bảng mã lỗi, mẫu nhật ký.</dd>
-    <dt>Ra</dt><dd><code>audit_log_r1.csv</code> (Audit lead gom từ cả nhóm), 3 snapshot mỗi phần việc, XML v0 của cả gói.</dd>
+    <dt>Ra</dt><dd><code>audit_log_r1.csv</code> (Audit lead gom từ cả nhóm), ba snapshot mỗi phần việc. Tập <code>r1_L&lt;n&gt;_K2.csv</code> là bản nhãn v0.</dd>
     <dt>Xong khi</dt><dd>Cả 3 lượt xong cho mọi phần việc, mỗi dòng nhật ký đủ cột, không dòng nào thiếu mã lỗi hay phần việc.</dd></dl></div></div>
 
   <div class="task"><div class="task-h"><b>T4 · Sprint script</b><span class="min">35 phút (90–125)</span></div><div class="c"><dl>
-    <dt>Việc</dt><dd>Script lead nhận <code>checks_starter.py</code> trong <code>scripts/</code> có sẵn 3 luật mẫu: <code>R_DAY</code> (khoảng hở đáy với mặt đường), <code>R_SIZE</code> (kích thước ngoài khoảng Bảng 4.3 ± dung sai), <code>R_PTS</code> (số điểm LiDAR trong hộp quá ít). Cả nhóm chia nhau viết thêm <b>≥ 3 luật mới</b> bắt các mã lỗi hay gặp trong nhật ký (ví dụ E1 ngược đầu: hướng ngược chiều di chuyển của hộp cùng nhóm; E6 hộp ma: ít điểm và trùng đất; E6 hai hộp chồng nhau quá 0,3 IoU là hộp trùng; E1 lệch hướng so với trục điểm). Đo bằng <code>scripts/script_eval.py</code>: script chạy trên snapshot <b>trước khi lỗi được sửa</b> (dòng lượt 2 → <code>r1_L&lt;n&gt;_T.csv</code>, dòng lượt 3 → <code>r1_L&lt;n&gt;_K1.csv</code>). Không đo trên <code>r1_*_K2.csv</code>: lỗi trong nhật ký đã được sửa ở đó nên recall gần 0 bất kể luật tốt hay dở. So với nhật ký của người, tính <b>recall</b> (script bắt được bao nhiêu % lỗi người đã ghi) và <b>precision</b> (bao nhiêu % cờ của script là lỗi thật theo nhật ký; đây là cận dưới vì người cũng bỏ sót, nên mở cờ không khớp bằng <code>scripts/bev_viz.py</code> trước khi kết luận cờ nhầm).</dd>
+    <dt>Việc</dt><dd>Script lead nhận <code>checks_starter.py</code> trong <code>scripts/</code> có sẵn 3 luật mẫu: <code>R_DAY</code> (khoảng hở đáy với mặt đường), <code>R_SIZE</code> (kích thước ngoài khoảng Bảng 4.3 ± dung sai), <code>R_PTS</code> (số điểm LiDAR trong hộp quá ít). Cả nhóm chia nhau viết thêm <b>≥ 3 luật mới</b> bắt các mã lỗi hay gặp trong nhật ký (ví dụ E1 ngược đầu: hướng ngược chiều di chuyển của hộp cùng nhóm; E6 hộp ma: ít điểm và trùng đất; E6 hai hộp chồng nhau quá 0,3 IoU là hộp trùng; E1 lệch hướng so với trục điểm). Đo bằng <code>scripts/script_eval.py</code> trên cả hai snapshot trước lượt kiểm của mọi phần việc, kể cả phần không có dòng audit (dòng lượt 2 → <code>r1_L&lt;n&gt;_T.csv</code>, dòng lượt 3 → <code>r1_L&lt;n&gt;_K1.csv</code>). Không đo trên <code>r1_*_K2.csv</code>: lỗi trong nhật ký đã được sửa ở đó nên recall gần 0 bất kể luật tốt hay dở. So với nhật ký của người, tính <b>recall</b> (script bắt được bao nhiêu % lỗi người đã ghi) và <b>precision</b> (bao nhiêu % cờ của script là lỗi thật theo nhật ký; đây là cận dưới vì người cũng bỏ sót, nên mở cờ không khớp bằng <code>scripts/bev_viz.py</code> trước khi kết luận cờ nhầm).</dd>
     <dt>Vào</dt><dd>Snapshot vòng 1, nhật ký vòng 1, <code>checks_starter.py</code>.</dd>
-    <dt>Ra</dt><dd><code>checks.py</code> (≥ 6 luật), <code>script_report.md</code>: bảng luật × mã lỗi × recall × precision, 3 ví dụ cờ đúng và 2 ví dụ cờ nhầm.</dd>
-    <dt>Xong khi</dt><dd>Script chạy hết bộ vòng 1 không lỗi, mỗi luật mới có ít nhất một ví dụ bắt đúng. Recall và precision có số cụ thể (kể cả khi thấp).</dd></dl>
+    <dt>Ra</dt><dd><code>checks.py</code> (≥ 6 luật), <code>script_report.md</code>: recall và precision theo mã lỗi, số cờ và precision theo luật. Ghi tới 3 ví dụ cờ đúng và 2 ví dụ cờ nhầm trong dữ liệu. Nếu thiếu, ghi số ca có thật và dùng ca tự tạo để minh họa luật mới.</dd>
+    <dt>Xong khi</dt><dd>Script chạy hết bộ vòng 1 không lỗi, mỗi luật mới có ít nhất một ví dụ bắt đúng. Ghi tử số và mẫu số của hai chỉ số. Chấp nhận <code>null</code> nếu mẫu số bằng 0 và báo cáo giải thích rõ.</dd></dl>
     <div class="box warn"><b>Không chấm theo độ dài code</b>Điểm theo recall, precision và chất lượng nhận xét về luật nào bắt tốt, luật nào cờ nhầm vì sao.</div></div></div>
 
   <div class="task"><div class="task-h"><b>T5 · Báo cáo điểm yếu v0 và đề xuất đổi quy tắc</b><span class="min">20 phút (125–145)</span></div><div class="c"><dl>
-    <dt>Việc</dt><dd>Audit lead chạy <code>audit_report.py</code> trên <code>audit_log_r1.csv</code> ra hai bảng: (a) <b>mã lỗi × tác giả</b> (ai hay mắc lỗi nào) và (b) <b>lỗi bị bỏ lọt × người kiểm</b> (lỗi mà người này đã nhận kiểm nhưng K2 vẫn tìm ra). Từng người đọc dòng của mình, tự chọn <b>một điểm yếu</b> và <b>một hành động</b> cụ thể có thể đo ở vòng 2. Guideline owner gửi <b>≥ 3 đề xuất đổi quy tắc</b> (mục 8.4) sửa các quy tắc gây lỗi lặp lại. Coach duyệt ≥ 1 đề xuất đổi quy tắc trong 5 phút.</dd>
+    <dt>Việc</dt><dd>Audit lead chạy <code>audit_report.py</code> trên <code>audit_log_r1.csv</code> ra hai bảng: (a) <b>mã lỗi × tác giả</b> (ai hay mắc lỗi nào) và (b) <b>lỗi bị bỏ lọt × người kiểm</b> (lỗi mà người này đã nhận kiểm nhưng K2 vẫn tìm ra). Từng người đọc dòng của mình, tự chọn <b>một điểm yếu</b> và <b>một hành động</b> cụ thể, ghi chỉ số vòng 1 và mục tiêu vòng 2. Guideline owner gửi <b>≥ 3 đề xuất đổi quy tắc</b> (mục 8.4) sửa các quy tắc gây lỗi lặp lại. Coach duyệt ≥ 1 đề xuất đổi quy tắc trong 5 phút.</dd>
     <dt>Vào</dt><dd><code>audit_log_r1.csv</code>, <code>script_report.md</code>.</dd>
     <dt>Ra</dt><dd><code>member_report_v0.md</code> (mục 8.3), ≥ 3 đề xuất đổi quy tắc đúng mẫu, <code>guideline_v1.md</code> với changelog gắn mã đề xuất đổi quy tắc.</dd>
     <dt>Xong khi</dt><dd>Mỗi người có đúng một điểm yếu và một hành động đo được. Không dòng nào kết luận không có số.</dd></dl>
     <div class="box ok"><b>Giữ đúng tinh thần</b>Đây là phản hồi nghề nghiệp. Cách nói đúng: "Bình hay sai E2 ở xe xa, hành động: kiểm z đáy bằng view bên trước khi lưu". Cách nói sai: "Bình làm tệ nhất".</div></div></div>
 
   <div class="task"><div class="task-h"><b>Đơn đổi yêu cầu và đổi lịch chuyền</b><span class="min">5 phút (145–150)</span></div><div class="c"><dl>
-    <dt>Việc</dt><dd>Coach công bố đơn đổi yêu cầu của khách (mục 9.2). Nhóm cập nhật guideline v1 và đổi lịch chuyền: người yếu mã lỗi X được ghép kiểm bởi người mạnh X (người có ít lỗi X bị bỏ lọt nhất). Không ai kiểm phần việc của chính mình.</dd>
-    <dt>Ra</dt><dd>Lịch chuyền v2 trong <code>session.md</code>, ghi chú thay đổi trong changelog.</dd></dl></div></div>
+    <dt>Việc</dt><dd>Coach công bố đơn đổi yêu cầu của khách (mục 9.2). Nhóm cập nhật guideline v1 theo đề xuất đã duyệt. Dùng <code>session.py --round 2</code> để giữ tác giả và frame, đổi chỗ K1/K2. Không ai kiểm phần việc của chính mình.</dd>
+    <dt>Ra</dt><dd>Lưu lịch <code>schedule_r2.csv</code>, ghi thay đổi trong <code>session.md</code> và changelog.</dd></dl></div></div>
 
   <div class="task"><div class="task-h"><b>T6 · Dây chuyền vòng 2 với script làm cổng QC</b><span class="min">40 phút (150–190)</span></div><div class="c"><dl>
     <dt>Việc</dt><dd>Chạy lại dây chuyền 3 lượt theo guideline v1 và lịch v2 (khoảng 13′ mỗi lượt). <b>Cổng QC:</b> trước khi chuyền phần việc cho người kế, chạy <code>checks.py</code> trên phần việc vừa sửa. Phần việc còn cờ phải sửa hết hoặc ghi lý do không sửa (ví dụ "vật thưa điểm, ngoài phạm vi"). Phần việc chưa qua cổng không được chuyền. Nhật ký vòng 2 dùng cùng mã lỗi và thêm cột <code>co_bi_script_co</code> (có/không).</dd>
     <dt>Vào</dt><dd>Phần việc vòng 1 (K2) làm xuất phát, guideline v1, <code>checks.py</code>, lịch v2.</dd>
-    <dt>Ra</dt><dd>XML v1 của cả gói, <code>audit_log_r2.csv</code>, 3 snapshot mỗi phần việc <code>r2_L&lt;k&gt;_*.csv</code>.</dd>
-    <dt>Xong khi</dt><dd>Mọi phần việc qua cổng hoặc có lý do ghi rõ. Số cờ còn lại và số lỗi người tìm được ở vòng 2 đều có trong báo cáo.</dd></dl></div></div>
+    <dt>Ra</dt><dd><code>audit_log_r2.csv</code> và ba snapshot <code>r2_L&lt;k&gt;_*.csv</code> mỗi phần việc. Tập <code>r2_L&lt;n&gt;_K2.csv</code> là bản nhãn v1.</dd>
+    <dt>Xong khi</dt><dd>Mọi phần việc qua cổng hoặc có lý do ghi rõ. Ghi số cờ còn lại và số lỗi người tìm được ở vòng 2. Đo lại chỉ số cá nhân trên cùng cơ sở và tính mức đạt mục tiêu theo <a href="../RUBRIC.md#cách-tính-7-điểm-cải-thiện">rubric</a>.</dd></dl></div></div>
 
   <div class="task"><div class="task-h"><b>T7 · Phiếu QC 5 và quyết định</b><span class="min">10 phút (190–200)</span></div><div class="c"><dl>
-    <dt>Việc</dt><dd>QA lead khóa XML v1 của cả nhóm, rút <b>≥ 60 cuboid</b> và chia lượt quét E5 theo danh sách frame đã chốt. Đối chiếu hai nhật ký, nhập tổng vào <a href="qc5.html">Phiếu QC 5</a> rồi ghi quyết định theo <a href="#khuon-qc5">mục 8.5</a>.</dd>
+    <dt>Việc</dt><dd>QA lead khóa bộ snapshot K2 vòng 2 của cả nhóm, rút <b>≥ 60 cuboid</b> và chia lượt quét E5 theo danh sách frame đã chốt. Đối chiếu hai nhật ký, nhập tổng vào <a href="qc5.html">Phiếu QC 5</a> rồi ghi quyết định theo <a href="#khuon-qc5">mục 8.5</a>.</dd>
     <dt>Ra</dt><dd><code>qc5.csv</code>, <code>qc5-frames.csv</code> và <code>decision.md</code> hoặc bản PDF của phiếu, kèm căn cứ và người ký.</dd>
     <dt>Xong khi</dt><dd>Quyết định khớp cả hai nhật ký. E5 nặng đã xác minh ở lượt quét dẫn đến <b>Rework</b>, kể cả khi mẫu hộp đạt.</dd></dl></div></div>
 
   <div class="task"><div class="task-h"><b>T8 · Mở gold ẩn</b><span class="min">15 phút (200–215)</span></div><div class="c"><dl>
-    <dt>Việc</dt><dd>Nhóm nộp XML/CSV v1 và các snapshot cho coach. Coach đối chiếu các snapshot và chiếu bảng tĩnh: F1 theo lớp, số ca ngược đầu, sai đáy, sai kích thước, và với từng người kiểm: <b>bắt thật</b> (sai → đúng), <b>gây thêm</b> (đúng → sai), <b>bỏ lọt</b> (sai → sai). Cũng chiếu tỉ lệ <b>"ai cũng giữ nguyên nhưng sai"</b> (hộp sai so gold mà không có dòng nhật ký nào).</dd>
+    <dt>Việc</dt><dd>Coach dùng bộ snapshot K2 vòng 2 đã khóa ở T7 và chiếu F1 theo lớp, F1 có trọng số cùng số ca ngược đầu, sai đáy và sai kích thước. Coach so thêm cặp T → K1 hoặc K1 → K2 để đếm <b>bắt thật</b> (sai → đúng), <b>gây thêm</b> (đúng → sai) và <b>bỏ lọt</b> (sai → sai). Dùng snapshot và audit để chỉ ra một ca các lượt giữ nguyên mà Gold cho thấy vẫn sai.</dd>
     <dt>Ra</dt><dd><code>gold_report.md</code> của nhóm do nhóm điền lại số từ bảng chiếu và viết 3 nhận xét có số.</dd>
-    <dt>Xong khi</dt><dd>Nhóm nêu được: lỗi nào còn sót sau v1, người kiểm nào gây thêm lỗi nhiều nhất (ở mức xu hướng, không phán xét), và pre-label sai ở đâu mà cả nhóm không sửa.</dd></dl></div></div>
+    <dt>Xong khi</dt><dd>Nhóm nêu được: lỗi nào còn sót sau v1, một thao tác kiểm có thể gây thêm lỗi và cách phòng tránh, và pre-label sai ở đâu mà cả nhóm không sửa.</dd></dl></div></div>
 
   <div class="task"><div class="task-h"><b>T9 · Present 5 slide</b><span class="min">20 phút (215–235)</span></div><div class="c"><dl>
     <dt>Việc</dt><dd>17 phút đầu dành cho trình bày và hỏi đáp, vừa 4 lượt × (3′ + 1′) và 1′ chuyển. 3 phút cuối dành cho tình huống khách trả lô. Điều phối số lượt theo thời gian thực tế. Khuôn 5 slide: (1) gói frame và pre-label: accept/edit/delete/missed trên một phần việc; (2) dây chuyền và phân vai, một sơ đồ lượt chuyền; (3) điểm yếu → hành động → kết quả vòng 2 (số trước/sau); (4) script: luật nào bắt tốt nhất, recall/precision; (5) quyết định + một bài học từ gold.</dd>
     <dt>Ra</dt><dd><code>ket-qua/present.pdf</code>. Fork sẽ công khai: slide chỉ dùng bảng, biểu đồ và sơ đồ, không chèn ảnh camera, ảnh chụp CVAT hay ảnh BEV. Cần minh họa thì mở CVAT local khi trình bày.</dd>
-    <dt>Xong khi</dt><dd>Đủ 5 slide, mỗi kết luận có số.</dd></dl></div></div>
+    <dt>Xong khi</dt><dd>Nộp PDF đủ 5 slide, mỗi kết luận có số.</dd></dl></div></div>
 
   <div class="task"><div class="task-h"><b>Exit ticket</b><span class="min">5 phút</span></div><div class="c"><p>3 câu trắc nghiệm ở mục 12 (Exit ticket). Coach phát và thu. Đáp án chỉ coach thấy.</p></div></div>
 </section>
@@ -337,10 +337,10 @@ Báo cáo này là phản hồi nghề nghiệp, không dùng để xếp hạng
   <p>Chỉ áp dụng đề xuất đổi quy tắc <code>da_duyet</code>. đề xuất đổi quy tắc <code>cho_duyet</code> không áp dụng, vòng 2 tiếp tục theo quy tắc v0 tương ứng. Hộp bị lấy mẫu QC mà vẫn mơ hồ vì đề xuất đổi quy tắc chờ duyệt phải đánh dấu <code>ambiguous_pending=yes</code>.</p>
 
   <h3 id="khuon-qc5">8.5 Phiếu QC 5 và luật quyết định</h3>
-  <p>Một lô gồm toàn bộ phần việc nhóm nhận. Khóa XML v1, guideline, danh sách frame và phiên bản xuất trước khi kiểm.</p>
+  <p>Một lô gồm toàn bộ phần việc nhóm nhận. Khóa bộ snapshot K2 vòng 2, guideline, danh sách frame và mốc commit trước khi kiểm.</p>
   <p><a href="qc5.html">Mở phiếu quyết định</a> · <a href="qc5.csv" download>Mẫu cuboid</a> · <a href="qc5-frames.csv" download>Mẫu quét frame</a></p>
   <ul>
-    <li><b>Mẫu cuboid.</b> Lấy ≥ 60 hộp duy nhất trong 50 m khớp XML v1, ≥ 10 mỗi phần việc, ≥ 6 ở frame khó do coach chỉ định và ≥ 1 Truck hoặc Bus nếu có. Lấy cả dải trên 30 đến 50 m nếu có hộp. Mỗi hộp tính một lần theo mức lỗi cao nhất đã xác minh.</li>
+    <li><b>Mẫu cuboid.</b> Lấy ≥ 60 hộp duy nhất trong 50 m khớp bộ snapshot v1, ≥ 10 mỗi phần việc, ≥ 6 ở frame khó do coach chỉ định và ≥ 1 Truck hoặc Bus nếu có. Lấy cả dải trên 30 đến 50 m nếu có hộp. Bốc ngẫu nhiên trong từng nhóm mẫu và ghi lại seed. Mỗi hộp tính một lần theo mức lỗi cao nhất đã xác minh.</li>
     <li><b>Quét frame.</b> Chốt trước ≥ 1 frame mỗi phần việc, ưu tiên cả frame thưa hoặc không có hộp. Ghi frame đã xem, các phát hiện và bằng chứng. Với E5, vật đủ điều kiện gán nhãn ở ≤30 m là lỗi nặng. Trên 30 đến 50 m là lỗi chính, ghi và giao xử lý trong nhật ký frame. Tỷ lệ lỗi chính của mẫu cuboid dùng mẫu số là các hộp đã kiểm. Báo riêng số frame có E5 xác minh trên số frame đã quét.</li>
   </ul>
   <p>Áp các bước dưới đây theo thứ tự sau khi đối chiếu phiên bản và phạm vi lô. Khi phạm vi chưa xác minh, giữ <b>Hold</b>.</p>
@@ -365,7 +365,7 @@ Báo cáo này là phản hồi nghề nghiệp, không dùng để xếp hạng
   </ul>
   <p>Nhóm có 5 phút (145–150) ra đề xuất đổi quy tắc, sửa guideline v1, sửa luật script tương ứng (ví dụ ngưỡng <code>R_SIZE</code>) rồi chạy vòng 2. Đơn B chỉ nên dùng khi coach đã kiểm CVAT hỗ trợ gắn hai hộp cho một vật; nếu không, dùng đơn A.</p>
   <h3>9.3 Hiệu suất</h3>
-  <p>Ngoài chất lượng, mỗi nhóm báo <b>số cuboid hoàn thành mỗi giờ</b> (số cuboid trong XML v1 chia cho tổng thời gian gán và kiểm tính theo phút của vòng 1 và vòng 2). Một nhóm đạt F1 cao bằng cách xoá hộp khó, chỉ để lại hộp dễ, sẽ bị lộ ở <code>recall_30m</code> so với gold: số hộp trong 30 m không được thấp hơn 70% số hộp pre-label. Hiệu suất không có điểm riêng, chỉ để diễn giải kết quả.</p>
+  <p>Ngoài chất lượng, mỗi nhóm báo <b>số cuboid hoàn thành mỗi giờ</b> (số cuboid trong các snapshot v1 × 60, chia cho số phút gán và kiểm ở cả hai vòng). Báo riêng số hộp trong 30 m trước và sau để thảo luận ca bị xóa. So với Gold khi cần xác định hộp nào bị bỏ lọt. Hiệu suất không có điểm riêng, chỉ để diễn giải kết quả.</p>
 </section>
 
 <section class="part" id="loi"><h2><span class="n">11</span>Lỗi hay gặp và cách gỡ</h2>

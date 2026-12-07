@@ -19,6 +19,8 @@
 
 ## Bắt đầu ở đây
 
+Sau khi clone, mở các tệp HTML bằng trình duyệt từ thư mục `docs/` trên máy. Ví dụ, mở `docs/lab/nhap-mon-day-24.html` để làm bài cá nhân hoặc `docs/qc5.html` để tính quyết định QC5.
+
 | Bạn muốn làm gì? | Mở gì trước? | Bạn làm ra gì? |
 | --- | --- | --- |
 | **Làm một mình hoặc mới học** | [Bài tập bằng ảnh thật](docs/lab/nhap-mon-day-24.html) · 25–35 phút, dùng trình duyệt hoặc giấy | Chọn nhãn, ghi dấu hiệu, quyết định ba lô và tự kiểm lại |
@@ -96,20 +98,24 @@ Khung giữa cắt thân xe dù tâm đúng, nên nới cạnh. Khung phải gi�
 
 ## Chuẩn bị nếu làm thực hành CVAT
 
-1. Một bạn fork repo này về GitHub của mình và thêm các bạn cùng nhóm làm collaborator. Cả nhóm dùng chung fork đó. Mỗi người clone fork, mở terminal ở thư mục repo rồi chạy:
+1. Khi nhận link bài, một bạn bấm **Fork**, tạo fork **Public** và đặt tên theo [mẫu trong SUBMISSION](SUBMISSION.md#tên-fork-và-cách-nộp). Mời các thành viên làm collaborator. Mỗi người clone từ URL của fork nhóm rồi mở terminal trong thư mục repo. Dùng Python 3.10 trở lên.
+2. Bật CVAT local đã cài ở Day 12–13. Mở trang [thông tin phiên bản CVAT local](http://localhost:8080/api/server/about) và đọc trường `version`. Đổi cổng nếu CVAT của bạn dùng cổng khác. Lab hỗ trợ CVAT nhánh 2.x từ 2.83. Cài SDK có cùng hai số đầu với CVAT. Ví dụ máy chạy CVAT 2.83.0 thì dùng:
 
    ```sh
-   python -m pip install -r requirements.txt
-   python check_setup.py
+   python -m pip install -r requirements.txt "cvat-sdk==2.83.0"
+   python -c "from importlib.metadata import version; print(version('cvat-sdk'))"
    ```
 
-   Thấy **Sẵn sàng** nghĩa là các lệnh starter mở được.
-2. Bật CVAT local đã cài ở Day 12–13. Lớp không có server CVAT chung, mỗi người dùng CVAT trên máy mình tại `http://localhost:8080`. Coach gửi dữ liệu VF bằng file zip. Giải nén vào `data/` (Git bỏ qua thư mục này) hoặc ra ngoài repo, rồi kiểm lại:
+   Nếu CVAT dùng bản khác, thay `2.83.0` bằng phiên bản SDK tương ứng. Khi PyPI thiếu đúng bản vá, chọn SDK cùng nhánh, ví dụ `"cvat-sdk==2.83.*"` cho CVAT 2.83.x. Nếu CVAT cũ hơn 2.83, cập nhật CVAT local trước khi làm bài. [Tương thích giữa CVAT và SDK](https://docs.cvat.ai/docs/api_sdk/#component-compatibility)
+
+   Giải nén ZIP Data-VF của Coach vào `data/` hoặc ra ngoài repo. Dùng cùng môi trường Python để kiểm dữ liệu và kết nối trước khi chia task.
 
    ```sh
-   python check_setup.py --cvat-url http://localhost:8080 --data-vf /duong-dan/Data-VF
+   python check_setup.py --cvat-url http://localhost:8080 --cvat-user TEN_DANG_NHAP --data-vf "DUONG_DAN_DATA_VF"
    ```
-3. Điền [TEAM](TEAM.md). Với mỗi phần việc, ghi rõ ai gán nhãn, ai kiểm lần 1 và ai kiểm lần 2. Mở [đồng hồ Day 24](docs/lab/timer-lab-24.html) nếu nhóm tự canh giờ.
+
+   Nhập mật khẩu CVAT local khi được hỏi. Lệnh so phiên bản CVAT và SDK, đăng nhập rồi thử đọc danh sách task. Nếu API task chưa sẵn sàng, đợi CVAT khởi động xong và chạy lại. Khi thấy **Sẵn sàng**, dùng [lệnh chia lượt](ngay-24/lab-24.md#t1t3--chia-lượt-và-xuất-snapshot) để lấy danh sách frame trước khi tạo task.
+3. Mở task CVAT đã chuẩn bị trên máy tác giả hoặc [tạo task 3D từ BIN](ngay-24/lab-24.md#tạo-task-cvat-3d). Kiểm đúng sáu frame được giao và thử mở ảnh camera trước khi nạp pre-label. Điền [TEAM](TEAM.md). Với mỗi phần việc, ghi rõ ai gán nhãn, ai kiểm lần 1 và ai kiểm lần 2. Mở [đồng hồ Day 24](docs/lab/timer-lab-24.html) nếu nhóm tự canh giờ.
 
 ## Lịch buổi thực hành CVAT · 240 phút
 
@@ -127,9 +133,9 @@ flowchart LR
 | 14:00–14:45 | T1–T2 · Chia vai, guideline v0, pre-label | Lịch chuyền và snapshot gốc r0 cho từng phần việc |
 | 14:45–15:30 | T3 · Tác giả → K1 → K2 | Ba snapshot mỗi phần việc, nhật ký vòng 1 |
 | 15:30–16:30 | T4–T5 · Viết luật, tìm điểm yếu, duyệt thay đổi | `checks.py`, báo cáo script, guideline v1 |
-| 16:30–17:10 | T6 · Vòng 2 có cổng QC | Nhãn v1, snapshot và nhật ký vòng 2 |
+| 16:30–17:10 | T6 · Vòng 2 có cổng QC | Snapshot T/K1/K2 từng phần việc và nhật ký vòng 2 |
 | 17:10–17:35 | T7–T8 · Nghiệm thu, đối chiếu gold do coach mở | Hai CSV QC, quyết định lô, nhận xét có số |
-| 17:35–18:00 | T9 · Trình bày và exit ticket | Năm slide của nhóm, phiếu cá nhân |
+| 17:35–18:00 | T9 · Trình bày và exit ticket | `present.pdf` đủ 5 slide, phiếu cá nhân |
 
 ## Làm lab · Mở đúng công cụ ở từng chặng
 
@@ -141,7 +147,7 @@ flowchart LR
 | Soát đủ tệp trước khi nộp | `python -m labkit`; dùng `--checkpoint round-1` hoặc `--checkpoint qc` nếu đang giữa buổi |
 
 > [!IMPORTANT]
-> T7 kiểm ít nhất 60 cuboid của **cả nhóm** và quét thêm frame để tìm vật chưa có hộp. Một E5 nặng đã xác minh trong lượt quét dẫn đến **Rework** dù các hộp trong mẫu đạt. Nếu bằng chứng còn thiếu, ghi ca chờ phân xử. Xem [quy định làm bài](RULES.md) và [luật quyết định đầy đủ](docs/lab-day24.html#khuon-qc5).
+> T7 lấy mẫu ít nhất 60 cuboid trong 50 m của **cả nhóm**, theo hạn ngạch từng phần việc, frame bẫy và lớp/khoảng cách nếu có. Quét thêm frame để tìm vật chưa có hộp. Một E5 nặng đã xác minh trong lượt quét dẫn đến **Rework** dù các hộp trong mẫu đạt. Nếu bằng chứng còn thiếu, ghi ca chờ phân xử. Xem [quy định làm bài](RULES.md) và [luật quyết định đầy đủ](docs/lab-day24.html#khuon-qc5).
 
 ## Chấm điểm và nộp bài
 
@@ -158,3 +164,8 @@ Trước khi nộp, chạy `python -m labkit --checkpoint submit` và đối chi
 | [`scripts/`](scripts/) | Lịch chuyền, xuất snapshot, starter kiểm hộp và báo cáo audit |
 | [`templates/`](templates/) | Mẫu nhật ký và đề xuất đổi guideline |
 | [`ket-qua/`](ket-qua/) | Hồ sơ làm bài, commit lên fork để nộp |
+
+## Góp ý bài lab (30 giây)
+
+- **L2** gửi góp ý qua kênh lớp do Coach thông báo và ghi **L2 · Day24 · Dây chuyền cuboid**.
+- **L3** chọn **L3 · Day24** trên [form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform).

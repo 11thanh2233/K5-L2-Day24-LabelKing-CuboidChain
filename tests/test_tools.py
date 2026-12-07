@@ -48,7 +48,9 @@ def run(*args):
 class ToolTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = Path(tempfile.mkdtemp())
+        temp = tempfile.TemporaryDirectory(prefix="day24-tools-")
+        cls.addClassCleanup(temp.cleanup)
+        cls.tmp = Path(temp.name)
         lidar = cls.tmp / "vf" / "sequence_01" / "lidar"
         lidar.mkdir(parents=True)
         scene().tofile(lidar / "000000.bin")
@@ -84,6 +86,54 @@ class ToolTest(unittest.TestCase):
         self.assertEqual(res["recall"], 1.0)
         self.assertEqual(res["audit_ngoai_mau"], {"E5": 1})
         self.assertEqual(sorted(res["snapshot_da_chay"]), ["r1_L1_K1.csv", "r1_L1_T.csv"])
+
+    def test_eval_counts_flags_on_snapshots_without_audit(self):
+        audit = self.tmp / "one-row.csv"
+        audit.write_text(
+            "round,lat,frame,box_id,luot,ma_loi\n1,L1,s01f00,1,2,E2\n",
+            encoding="utf-8",
+        )
+        result = json.loads(run(SCRIPTS / "script_eval.py", SCRIPTS / "checks_starter.py", audit,
+                                "--snapshots", self.snaps, "--data-vf", self.tmp / "vf", "--round", "1").stdout)
+        self.assertEqual(result["snapshot_da_chay"], ["r1_L1_K1.csv", "r1_L1_T.csv"])
+        self.assertEqual((result["khop"], result["co"], result["precision_toi_thieu"]), (1, 3, 0.333))
+
+    def test_eval_keeps_every_rule_for_one_audited_error(self):
+        checks = self.tmp / "overlapping_checks.py"
+        checks.write_text(
+            (SCRIPTS / "checks_starter.py").read_text(encoding="utf-8")
+            + "\n\ndef rule_confirm_day(box, ctx):\n    return rule_day(box, ctx) * 2\n",
+            encoding="utf-8",
+        )
+        flags = self.tmp / "overlapping_flags.csv"
+        result = json.loads(run(
+            SCRIPTS / "script_eval.py", checks, self.audit, "--snapshots", self.snaps,
+            "--data-vf", self.tmp / "vf", "--round", "1", "--flags-out", flags,
+        ).stdout)
+        self.assertEqual((result["co"], result["khop"]), (3, 2))
+        self.assertEqual(result["theo_ma_loi"]["E2"]["co"], 1)
+        for label in ("R_DAY", "R_CONFIRM_DAY"):
+            self.assertEqual(result["theo_luat"][label]["co"], 1)
+            self.assertEqual(result["theo_luat"][label]["khop"], 1)
+        rows = list(csv.DictReader(flags.read_text(encoding="utf-8").splitlines()))
+        self.assertCountEqual(
+            [row["luat"] for row in rows if row["ma_loi"] == "E2" and row["khop_audit"] == "1"],
+            ["R_DAY", "R_CONFIRM_DAY"],
+        )
+
+    def test_session_can_write_utf8_without_shell_redirection(self):
+        frames, output = self.tmp / "assigned.txt", self.tmp / "schedule-output.csv"
+        frames.write_text("\n".join(f"s01f{i:02d}" for i in range(18)), encoding="utf-8")
+        run(SCRIPTS / "session.py", frames, "Nhóm A", "B", "C", "--out", output)
+        rows = list(csv.DictReader(output.read_text(encoding="utf-8").splitlines()))
+        self.assertEqual(rows[0]["T"], "Nhóm A")
+
+    def test_prelabel_cost_counts_vertical_and_height_edits(self):
+        pre, final = self.tmp / "pre-geometry.csv", self.tmp / "final-geometry.csv"
+        write(pre, [car(1, 10, z=-0.35), dict(car(2, 20), h=2.0)])
+        write(final, [car(1, 10), car(2, 20)])
+        total = json.loads(run(SCRIPTS / "prelabel.py", "cost", pre, final).stdout)
+        self.assertEqual((total["kept"], total["edited"], total["chi_phi_sua"]), (0, 2, 1.0))
 
     def test_session_round2_swaps_reviewers(self):
         frames = self.tmp / "frames.txt"
@@ -126,7 +176,8 @@ class ToolTest(unittest.TestCase):
         out = self.tmp / "export.csv"
         subprocess.run([sys.executable, SCRIPTS / "export_snapshot.py", "--host", "fake", "--user", "u",
                         "--task", "1", "--out", out], env=env, capture_output=True, text=True, check=True)
-        rows = list(csv.DictReader(out.open()))
+        with out.open(newline="", encoding="utf-8") as source:
+            rows = list(csv.DictReader(source))
         self.assertEqual([(r["frame"], float(r["x"])) for r in rows], [("s01f02", 10.0), ("s01f04", 20.0)])
 
     def test_bev_viz(self):

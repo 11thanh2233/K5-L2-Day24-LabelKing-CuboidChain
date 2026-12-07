@@ -19,6 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audit", type=Path)
     parser.add_argument("--schedule", type=Path, required=True, help="CSV theo vòng đang kiểm")
+    parser.add_argument("--out", type=Path, help="Ghi báo cáo JSON UTF-8 trực tiếp vào tệp")
     args = parser.parse_args()
     try:
         audit = read_rows(args.audit, {"round", "lat", "frame", "box_id", "tac_gia", "nguoi_kiem",
@@ -48,11 +49,17 @@ def main():
                     missed_keys.add(key)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"{exc}\n")
-    print(json.dumps({"loi_tac_gia": [{"tac_gia": k, "ma_loi": code, "so_loi": count}
-                                      for (k, code), count in sorted(by_author.items())],
-                      "loi_con_ton_sau_k1": [{"k1": k, "ma_loi": code, "so_loi": count}
-                                             for (k, code), count in sorted(missed.items())]},
-                     ensure_ascii=False, indent=2))
+    report = {
+        "loi_tac_gia": [{"tac_gia": k, "ma_loi": code, "so_loi": count}
+                       for (k, code), count in sorted(by_author.items())],
+        "loi_con_ton_sau_k1": [{"k1": k, "ma_loi": code, "so_loi": count}
+                             for (k, code), count in sorted(missed.items())],
+    }
+    payload = json.dumps(report, ensure_ascii=False, indent=2)
+    if args.out:
+        args.out.write_text(payload + "\n", encoding="utf-8")
+    else:
+        print(payload)
 
 
 if __name__ == "__main__":

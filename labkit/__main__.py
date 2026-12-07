@@ -3,13 +3,14 @@
 import argparse
 import csv
 from pathlib import Path
+import re
 import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT_FIELDS = set("frame,id,class,x,y,z,l,w,h,yaw,occluded".split(","))
-ROUND_1 = ("session.md", "guideline_v0.md", "annotations_v0.xml")
-ROUND_2 = ("guideline_v1.md", "annotations_v1.xml")
+ROUND_1 = ("session.md", "guideline_v0.md")
+ROUND_2 = ("guideline_v1.md",)
 FINAL = ("TEAM.md", "checks.py", "script_report.md", "member_report_v0.md",
          "member_report_v1.md", "gold_report.md", "present.pdf")
 ROUND_1_SNAPSHOTS = ("r0_{part}.csv", "r1_{part}_T.csv", "r1_{part}_K1.csv", "r1_{part}_K2.csv")
@@ -33,16 +34,22 @@ def template_fields(path):
         return set(next(csv.reader(handle)))
 
 
-def schedule_parts(schedule):
+def load_schedule(schedule):
     rows = list(read_csv(schedule, {"lat", "frames", "T", "K1", "K2"}))
     parts = {row["lat"] for row in rows}
     if not 3 <= len(rows) <= 5 or parts != {f"L{i+1}" for i in range(len(rows))}:
         raise ValueError("cần lịch L1…LN cho 3 đến 5 thành viên")
+    seen_frames = set()
     for row in rows:
+        frames = row["frames"].split()
+        if (len(frames) != 6 or len(set(frames)) != 6 or seen_frames.intersection(frames)
+                or any(re.fullmatch(r"s\d{2}f\d{2}", frame) is None for frame in frames)):
+            raise ValueError(f"{row['lat']}: cần 6 mã frame hợp lệ và riêng cho phần việc")
+        seen_frames.update(frames)
         reviewers = {row["T"].strip(), row["K1"].strip(), row["K2"].strip()}
         if len(reviewers) != 3 or "" in reviewers:
             raise ValueError(f"{row['lat']}: cần ba người khác nhau cho T, K1, K2")
-    return sorted(parts)
+    return {row["lat"]: row for row in rows}
 
 
 def check_submission(out_dir, checkpoint):
@@ -75,14 +82,27 @@ def check_submission(out_dir, checkpoint):
         verify_csv(out_dir, name, template_fields(template), problems)
 
     try:
-        parts = schedule_parts(out_dir / "schedule.csv")
+        schedule = load_schedule(out_dir / "schedule.csv")
     except (OSError, ValueError, csv.Error) as exc:
         problems.append(f"schedule.csv: {exc}")
         return problems
-    for part in parts:
+    if checkpoint in {"qc", "submit"}:
+        try:
+            second = load_schedule(out_dir / "schedule_r2.csv")
+            if second.keys() != schedule.keys():
+                raise ValueError("phần việc phải khớp vòng 1")
+            for part, first in schedule.items():
+                row = second[part]
+                if (row["T"] != first["T"] or row["frames"].split() != first["frames"].split()
+                        or (row["K1"], row["K2"]) != (first["K2"], first["K1"])):
+                    raise ValueError(f"{part}: giữ tác giả và frame, đổi chỗ K1/K2")
+        except (OSError, ValueError, csv.Error) as exc:
+            problems.append(f"schedule_r2.csv: {exc}")
+    for part, row in sorted(schedule.items()):
+        frames = set(row["frames"].split())
         for pattern in snapshots:
             name = "snapshots/" + pattern.format(part=part)
-            verify_csv(out_dir, name, SNAPSHOT_FIELDS, problems)
+            verify_csv(out_dir, name, SNAPSHOT_FIELDS, problems, frames=frames)
     return problems
 
 
@@ -90,10 +110,11 @@ def nonempty(path):
     return path.is_file() and path.stat().st_size > 0
 
 
-def verify_csv(out_dir, name, fields, problems):
+def verify_csv(out_dir, name, fields, problems, frames=None):
     try:
-        for _ in read_csv(out_dir / name, fields):
-            pass
+        for row in read_csv(out_dir / name, fields):
+            if frames is not None and row["frame"] not in frames:
+                raise ValueError(f"frame {row['frame']} không thuộc phần việc")
     except (OSError, ValueError, csv.Error) as exc:
         problems.append(f"{name}: {exc}")
 
