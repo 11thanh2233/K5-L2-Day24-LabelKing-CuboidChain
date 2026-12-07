@@ -98,7 +98,7 @@ Khung giữa cắt thân xe dù tâm đúng, nên nới cạnh. Khung phải gi�
 
 ## Chuẩn bị nếu làm thực hành CVAT
 
-1. Khi nhận link bài, một bạn bấm **Fork**, tạo fork **Public** và đặt tên theo [mẫu trong SUBMISSION](SUBMISSION.md#tên-fork-và-cách-nộp). Mời các thành viên làm collaborator. Mỗi người clone từ URL của fork nhóm rồi mở terminal trong thư mục repo. Dùng Python 3.10 trở lên.
+1. Một thành viên fork repo Student gốc, để fork **Public** và đặt tên theo [mẫu trong SUBMISSION](SUBMISSION.md#tên-fork-và-cách-nộp). Mời các thành viên làm collaborator. Mỗi người clone từ URL của fork nhóm rồi mở terminal trong thư mục repo. Dùng Python 3.11 trở lên.
 2. Bật CVAT local đã cài ở Day 12–13. Mở trang [thông tin phiên bản CVAT local](http://localhost:8080/api/server/about) và đọc trường `version`. Đổi cổng nếu CVAT của bạn dùng cổng khác. Lab hỗ trợ CVAT nhánh 2.x từ 2.83. Cài SDK có cùng hai số đầu với CVAT. Ví dụ máy chạy CVAT 2.83.0 thì dùng:
 
    ```sh
@@ -135,7 +135,7 @@ flowchart LR
 | 15:30–16:30 | T4–T5 · Viết luật, tìm điểm yếu, duyệt thay đổi | `checks.py`, báo cáo script, guideline v1 |
 | 16:30–17:10 | T6 · Vòng 2 có cổng QC | Snapshot T/K1/K2 từng phần việc và nhật ký vòng 2 |
 | 17:10–17:35 | T7–T8 · Nghiệm thu, đối chiếu gold do coach mở | Hai CSV QC, quyết định lô, nhận xét có số |
-| 17:35–18:00 | T9 · Trình bày và exit ticket | `present.pdf` đủ 5 slide, phiếu cá nhân |
+| 17:35–18:00 | T9 · Trình bày và exit ticket | `present.pdf` đủ 5 slide, mỗi người làm exit ticket 3 câu |
 
 ## Làm lab · Mở đúng công cụ ở từng chặng
 
@@ -151,7 +151,9 @@ flowchart LR
 
 ## Chấm điểm và nộp bài
 
-Bài cá nhân bằng ảnh dùng phiếu tự kiểm. Các tiêu chí dưới đây áp dụng cho bài nhóm 100 điểm. [Rubric](RUBRIC.md) cho biết coach chấm guideline, audit, script, cải thiện qua hai vòng, QC 5, đối chiếu gold và trình bày như thế nào. Exit ticket nộp cá nhân.
+Bài bằng ảnh dùng phiếu tự kiểm để tự luyện. [Rubric](RUBRIC.md) mô tả thang điểm 100 của bài thực hành, gồm hồ sơ nhóm và exit ticket cá nhân.
+
+Cuối buổi, mở [mục 12 của hướng dẫn lab](docs/lab-day24.html#exit) trong trình duyệt từ thư mục đã clone. Exit ticket gồm 3 câu trắc nghiệm, tối đa 7 điểm. Coach phát và thu bài của từng người.
 
 Trước khi nộp, chạy `python -m labkit --checkpoint submit` và đối chiếu [danh sách tệp phải nộp](SUBMISSION.md). Commit hồ sơ trong `ket-qua/` lên fork của nhóm, rồi mỗi thành viên nộp link fork lên LMS. Không commit dữ liệu trong file zip của coach (BIN/PCD, ảnh camera) và ảnh BEV dựng từ dữ liệu đó.
 
@@ -167,5 +169,4 @@ Trước khi nộp, chạy `python -m labkit --checkpoint submit` và đối chi
 
 ## Góp ý bài lab (30 giây)
 
-- **L2** gửi góp ý qua kênh lớp do Coach thông báo và ghi **L2 · Day24 · Dây chuyền cuboid**.
-- **L3** chọn **L3 · Day24** trên [form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform).
+Mở [form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform) và chọn mục theo lớp: **L2 · Day24** hoặc **L3 · Day24**. Nếu form chưa có mục của lớp bạn, gửi góp ý qua kênh lớp do Coach thông báo và ghi **L2 · Day24 · Dây chuyền cuboid** hoặc **L3 · Day24 · Dây chuyền cuboid**.

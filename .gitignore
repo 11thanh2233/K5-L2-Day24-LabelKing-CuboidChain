@@ -32,6 +32,11 @@ __pycache__/
 !/ket-qua/**/*.json
 !/ket-qua/**/*.pdf
 
+# Keep raw Gold out of the public submission, even if copied here by mistake.
+/ket-qua/**/[Gg]old/
+/ket-qua/**/[Gg]old*.csv
+/ket-qua/**/[Gg]old*.json
+
 !/docs/assets/hero.png
 !/docs/assets/nhap-mon/bai-xe.jpg
 !/docs/assets/nhap-mon/hoi-an.jpg

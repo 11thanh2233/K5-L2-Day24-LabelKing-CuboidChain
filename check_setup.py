@@ -87,8 +87,8 @@ def main():
     parser.add_argument("--cvat-url", help="Địa chỉ gốc của CVAT")
     parser.add_argument("--cvat-user", help="Tên đăng nhập CVAT local")
     args = parser.parse_args()
-    if sys.version_info < (3, 10):
-        parser.exit(1, "Cần Python 3.10 trở lên.\n")
+    if sys.version_info < (3, 11):
+        parser.exit(1, "Cần Python 3.11 trở lên.\n")
     if bool(args.cvat_url) != bool(args.cvat_user):
         parser.error("Dùng --cvat-url và --cvat-user cùng nhau để kiểm API task.")
 
