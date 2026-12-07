@@ -75,7 +75,12 @@ Khóa các snapshot `r2_L<n>_K2.csv`, lịch và guideline v1. Lấy mẫu có h
 
 ```sh
 python -m labkit --checkpoint qc
+```
+
+Coach so Gold trên cùng bộ CSV v1. Ghi số Coach công bố vào `gold_report.md` và hoàn tất `present.pdf` đủ 5 slide. Khi hồ sơ cuối buổi đã đủ, chạy:
+
+```sh
 python -m labkit --checkpoint submit
 ```
 
-Coach so Gold trên cùng bộ CSV v1. Ghi số Coach công bố vào `gold_report.md` và nộp `present.pdf` đủ 5 slide. Theo [hướng dẫn nộp](../SUBMISSION.md) để nộp URL fork Public.
+Soát các tệp sẽ commit và nộp URL fork Public theo [hướng dẫn nộp](../SUBMISSION.md).

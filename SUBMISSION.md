@@ -1,14 +1,18 @@
 # Nộp bài · Day 24
 
-## Bài thực hành cá nhân
+## Bài tự luyện cá nhân bằng ảnh
 
 Dùng [bài bằng ảnh thật](docs/lab/nhap-mon-day-24.html) và [phiếu cá nhân](ngay-24/phieu-ca-nhan.md). Nộp một phiếu có nhận xét về hai ảnh, quyết định cho ba lô và một điều bạn sửa hoặc còn phân vân sau khi tự đối chiếu. Có thể lưu PDF từ trang bài tập hoặc ghi trên giấy theo hướng dẫn của lớp. Bài này dùng để tự luyện. Nếu dùng thay phần chấm bài nhóm, coach sẽ thông báo cách tính điểm trước buổi.
+
+## Exit ticket cuối buổi
+
+Mở [mục 12 của hướng dẫn lab](docs/lab-day24.html#exit) trong trình duyệt từ thư mục đã clone. Mỗi người làm 3 câu trắc nghiệm, tối đa 7 điểm. Coach phát và thu bài riêng của từng người.
 
 ## Bài thực hành CVAT theo nhóm
 
 ### Tên fork và cách nộp
 
-Khi nhận link bài, một thành viên fork repo Student, kiểm tra fork hiển thị **Public** và mời các bạn trong nhóm làm collaborator. Đặt tên `K5-<Level>-DAY24-TenNhom-CuboidChain`. Ví dụ `K5-L2-DAY24-Nhom03-CuboidChain`. Dùng mã Level của lớp và tên nhóm viết liền, không dấu.
+Một thành viên fork repo Student gốc, để fork **Public** và mời các bạn trong nhóm làm collaborator. Đặt tên `K5-<Level>-DAY24-TenNhom-CuboidChain`. Ví dụ `K5-L2-DAY24-Nhom03-CuboidChain`. Dùng mã Level của lớp và tên nhóm viết liền, không dấu.
 
 Giữ hồ sơ trong `ket-qua/` của fork nhóm. Commit và push lên fork, rồi mỗi thành viên nộp URL trang chính của fork trên LMS. Dùng cửa sổ ẩn danh để kiểm tra có thể mở hồ sơ. Hạn theo thông báo của lớp trên LMS. Nếu chưa có mốc riêng, hạn mặc định là **23:59 giờ Việt Nam (UTC+7) trong ngày lab**. Coach chấm theo commit cuối trước hạn. Không commit dữ liệu trong file zip của coach (BIN/PCD, ảnh camera) và ảnh BEV trong `ket-qua/bev/`; `.gitignore` đã bỏ qua các loại tệp này.
 
@@ -22,7 +26,7 @@ Hồ sơ trên fork Public chỉ chứa số liệu nhãn (tọa độ, kích th
 
 Nếu thiếu thời gian, Coach có thể yêu cầu trình bày 3 slide. Nhóm vẫn nộp đủ 5 slide trong `present.pdf`.
 
-Đặt các snapshot dưới `ket-qua/snapshots/`. Bản nhãn v0 là tập `r1_L<n>_K2.csv` của mọi phần việc. Bản nhãn v1 là tập `r2_L<n>_K2.csv`. Khóa tên tệp và mốc commit của v1 trước QC5, rồi dùng cùng bộ CSV khi Coach so Gold. Chép [TEAM](TEAM.md) vào hồ sơ nhóm. Exit ticket nộp cá nhân.
+Đặt các snapshot dưới `ket-qua/snapshots/`. Bản nhãn v0 là tập `r1_L<n>_K2.csv` của mọi phần việc. Bản nhãn v1 là tập `r2_L<n>_K2.csv`. Khóa tên tệp và mốc commit của v1 trước QC5, rồi dùng cùng bộ CSV khi Coach so Gold. Chép [TEAM](TEAM.md) vào hồ sơ nhóm.
 
 ```sh
 python -m labkit --checkpoint round-1
@@ -30,4 +34,13 @@ python -m labkit --checkpoint qc
 python -m labkit --checkpoint submit
 ```
 
-Các lệnh soát hình thức. Đọc [CHECKPOINTS](CHECKPOINTS.md) và đối chiếu [rubric](RUBRIC.md) trước khi gửi.
+Các lệnh trên soát hình thức. Đọc [CHECKPOINTS](CHECKPOINTS.md) và đối chiếu [rubric](RUBRIC.md) trước khi gửi.
+
+Khi hồ sơ đã đủ, chạy hai lệnh sau để soát danh sách tệp trước khi commit:
+
+```sh
+git add -- ket-qua/
+git diff --cached --name-only
+```
+
+Chỉ commit khi danh sách có đúng hồ sơ nhóm. Nếu thấy Gold, dữ liệu VF hoặc ảnh minh chứng riêng, chuyển các tệp đó ra ngoài `ket-qua/` và bỏ chúng khỏi danh sách chờ commit trước khi push.
