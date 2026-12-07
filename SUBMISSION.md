@@ -43,4 +43,9 @@ git add -- ket-qua/
 git diff --cached --name-only
 ```
 
-Chỉ commit khi danh sách có đúng hồ sơ nhóm. Nếu thấy Gold, dữ liệu VF hoặc ảnh minh chứng riêng, chuyển các tệp đó ra ngoài `ket-qua/` và bỏ chúng khỏi danh sách chờ commit trước khi push.
+Chỉ commit khi danh sách có đúng hồ sơ nhóm. Nếu thấy Gold, dữ liệu VF hoặc ảnh minh chứng riêng, chuyển các tệp đó ra ngoài `ket-qua/` rồi bỏ chúng khỏi danh sách chờ commit trước khi push:
+
+```sh
+git restore --staged -- <đường-dẫn-tệp>
+git diff --cached --name-only
+```

@@ -167,6 +167,6 @@ Trước khi nộp, chạy `python -m labkit --checkpoint submit` và đối chi
 | [`templates/`](templates/) | Mẫu nhật ký và đề xuất đổi guideline |
 | [`ket-qua/`](ket-qua/) | Hồ sơ làm bài, commit lên fork để nộp |
 
-## Góp ý bài lab L2 (30 giây)
+## Góp ý bài lab (30 giây)
 
-[Mở form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform).
+Mở [form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform) và chọn mục theo lớp: **L2 · Day24** hoặc **L3 · Day24**. Nếu form chưa có mục của lớp bạn, gửi góp ý qua kênh lớp do Coach thông báo và ghi **L2 · Day24 · Dây chuyền cuboid** hoặc **L3 · Day24 · Dây chuyền cuboid**.
