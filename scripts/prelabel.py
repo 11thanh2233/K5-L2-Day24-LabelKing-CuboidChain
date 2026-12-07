@@ -124,8 +124,9 @@ def cmd_push(args):
     secret = os.environ.get("CVAT_PASSWORD") or getpass.getpass("Mật khẩu CVAT: ")
     with make_client(args.host, credentials=(args.user, secret)) as client:
         task = client.tasks.retrieve(args.task)
-        if task.get_annotations().shapes:
-            raise ValueError("Task đã có hộp. Pre-label chỉ đẩy vào task trống để không ghi đè bài làm.")
+        annotations = task.get_annotations()
+        if annotations.shapes or annotations.tracks or annotations.tags:
+            raise ValueError("Task đã có nhãn. Chỉ nạp pre-label vào task trống.")
         meta = task.get_meta()
         # annotation frame numbers are task-relative indices into meta.frames, not source numbers
         index = {Path(f.name).stem.removesuffix("_pcd"): i for i, f in enumerate(meta.frames)}
@@ -143,6 +144,14 @@ def cmd_push(args):
     print(f"Đã đẩy {len(shapes)} cuboid; bỏ qua {skipped} (frame hoặc lớp không có trong task)")
 
 
+def is_edited(iou, prelabel, final):
+    bottom = abs((final["z"] - final["h"] / 2) - (prelabel["z"] - prelabel["h"] / 2))
+    dimensions = max(abs(prelabel[k] - final[k]) / final[k] for k in ("l", "w", "h"))
+    return (iou < EDIT_IOU or prelabel["cls"] != final["cls"]
+            or yaw_diff(prelabel["yaw"], final["yaw"]) > math.radians(30)
+            or bottom > 0.2 or dimensions > 0.15)
+
+
 def cmd_cost(args):
     pred, final = read_snapshot(args.prelabel), read_snapshot(args.final)
     # union: a frame whose prelabels were all deleted must still count those deletions
@@ -152,8 +161,7 @@ def cmd_cost(args):
         p = [b for b in pred if b["frame"] == f]
         q = [b for b in final if b["frame"] == f]
         pairs = match(p, q)
-        edited = sum(1 for iou, a, b in pairs
-                     if iou < EDIT_IOU or a["cls"] != b["cls"] or yaw_diff(a["yaw"], b["yaw"]) > math.radians(30))
+        edited = sum(is_edited(iou, a, b) for iou, a, b in pairs)
         total["prelabel"] += len(p)
         total["final"] += len(q)
         total["edited"] += edited

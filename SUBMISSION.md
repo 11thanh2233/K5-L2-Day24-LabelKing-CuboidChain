@@ -6,17 +6,23 @@ Dùng [bài bằng ảnh thật](docs/lab/nhap-mon-day-24.html) và [phiếu cá
 
 ## Bài thực hành CVAT theo nhóm
 
-Giữ hồ sơ trong `ket-qua/` của fork nhóm. Commit và push lên fork, rồi mỗi thành viên nộp link fork lên LMS. Coach chấm theo commit cuối trước hạn nộp. Không commit dữ liệu trong file zip của coach (BIN/PCD, ảnh camera) và ảnh BEV trong `ket-qua/bev/`; `.gitignore` đã bỏ qua các loại tệp này.
+### Tên fork và cách nộp
 
-Fork sẽ công khai khi repo gốc mở public, nên hồ sơ chỉ chứa số liệu nhãn (tọa độ, kích thước, mã lỗi) và văn bản. Trong `present.pdf` và `qc5.pdf`, dùng bảng, biểu đồ và sơ đồ; không chèn ảnh camera, ảnh chụp màn hình CVAT hay ảnh BEV. Cần minh họa một ca thì mở CVAT local khi trình bày. Gold của coach không bao giờ nằm trong fork; `gold_report.md` chỉ ghi số từ bảng coach chiếu.
+Khi nhận link bài, một thành viên fork repo Student, kiểm tra fork hiển thị **Public** và mời các bạn trong nhóm làm collaborator. Đặt tên `K5-<Level>-DAY24-TenNhom-CuboidChain`. Ví dụ `K5-L2-DAY24-Nhom03-CuboidChain`. Dùng mã Level của lớp và tên nhóm viết liền, không dấu.
+
+Giữ hồ sơ trong `ket-qua/` của fork nhóm. Commit và push lên fork, rồi mỗi thành viên nộp URL trang chính của fork trên LMS. Dùng cửa sổ ẩn danh để kiểm tra có thể mở hồ sơ. Hạn theo thông báo của lớp trên LMS. Nếu chưa có mốc riêng, hạn mặc định là **23:59 giờ Việt Nam (UTC+7) trong ngày lab**. Coach chấm theo commit cuối trước hạn. Không commit dữ liệu trong file zip của coach (BIN/PCD, ảnh camera) và ảnh BEV trong `ket-qua/bev/`; `.gitignore` đã bỏ qua các loại tệp này.
+
+Hồ sơ trên fork Public chỉ chứa số liệu nhãn (tọa độ, kích thước, mã lỗi) và văn bản. Trong `present.pdf` và `qc5.pdf`, dùng bảng, biểu đồ và sơ đồ; không chèn ảnh camera, ảnh chụp màn hình CVAT hay ảnh BEV. Cần minh họa một ca thì mở CVAT local khi trình bày. Gold của coach không bao giờ nằm trong fork; `gold_report.md` chỉ ghi số từ bảng coach chiếu.
 
 | Mốc | Hồ sơ |
 | --- | --- |
-| Vòng 1 | `session.md`, `schedule.csv`, `guideline_v0.md`, `annotations_v0.xml`, `audit_log_r1.csv` và snapshot `r0_L<n>.csv`, `r1_L<n>_T.csv`, `r1_L<n>_K1.csv`, `r1_L<n>_K2.csv` |
-| QC 5 | `guideline_v1.md`, `annotations_v1.xml`, `audit_log_r2.csv`, snapshot `r2_L<n>_T.csv`, `r2_L<n>_K1.csv`, `r2_L<n>_K2.csv`, `qc5.csv`, `qc5-frames.csv`, `decision.md` hoặc `qc5.pdf` |
-| Cuối buổi | Hồ sơ từ hai mốc trên, `checks.py`, `script_report.md`, `member_report_v0.md`, `member_report_v1.md`, `cr_form.csv`, `gold_report.md` và `present.pdf` |
+| Vòng 1 | `session.md`, `schedule.csv`, `guideline_v0.md`, `audit_log_r1.csv` và snapshot `r0_L<n>.csv`, `r1_L<n>_T.csv`, `r1_L<n>_K1.csv`, `r1_L<n>_K2.csv` |
+| QC 5 | `schedule_r2.csv`, `guideline_v1.md`, `audit_log_r2.csv`, snapshot `r2_L<n>_T.csv`, `r2_L<n>_K1.csv`, `r2_L<n>_K2.csv`, `qc5.csv`, `qc5-frames.csv`, `decision.md` hoặc `qc5.pdf` |
+| Cuối buổi | Hồ sơ từ hai mốc trên, `checks.py`, `script_report.md`, `member_report_v0.md`, `member_report_v1.md`, `cr_form.csv`, `gold_report.md` và `present.pdf` đủ 5 slide |
 
-Đặt các snapshot dưới `ket-qua/snapshots/`. Chép [TEAM](TEAM.md) vào hồ sơ nhóm. Exit ticket nộp cá nhân.
+Nếu thiếu thời gian, Coach có thể yêu cầu trình bày 3 slide. Nhóm vẫn nộp đủ 5 slide trong `present.pdf`.
+
+Đặt các snapshot dưới `ket-qua/snapshots/`. Bản nhãn v0 là tập `r1_L<n>_K2.csv` của mọi phần việc. Bản nhãn v1 là tập `r2_L<n>_K2.csv`. Khóa tên tệp và mốc commit của v1 trước QC5, rồi dùng cùng bộ CSV khi Coach so Gold. Chép [TEAM](TEAM.md) vào hồ sơ nhóm. Exit ticket nộp cá nhân.
 
 ```sh
 python -m labkit --checkpoint round-1

@@ -1,4 +1,5 @@
 numpy>=1.26
+# Khi dùng CVAT local, cài kèm yêu cầu SDK cùng nhánh server như trong README.
 cvat-sdk>=2.83,<3
 # tùy chọn, cho scripts/bev_viz.py
 matplotlib>=3.8
