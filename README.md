@@ -98,7 +98,7 @@ Khung giữa cắt thân xe dù tâm đúng, nên nới cạnh. Khung phải gi�
 
 ## Chuẩn bị nếu làm thực hành CVAT
 
-1. Một thành viên fork repo Student gốc, để fork **Public** và đặt tên theo [mẫu trong SUBMISSION](SUBMISSION.md#tên-fork-và-cách-nộp). Mời các thành viên làm collaborator. Mỗi người clone từ URL của fork nhóm rồi mở terminal trong thư mục repo. Dùng Python 3.10 trở lên.
+1. Một thành viên fork repo Student gốc, để fork **Public** và đặt tên theo [mẫu trong SUBMISSION](SUBMISSION.md#tên-fork-và-cách-nộp). Mời các thành viên làm collaborator. Mỗi người clone từ URL của fork nhóm rồi mở terminal trong thư mục repo. Dùng Python 3.11 trở lên.
 2. Bật CVAT local đã cài ở Day 12–13. Mở trang [thông tin phiên bản CVAT local](http://localhost:8080/api/server/about) và đọc trường `version`. Đổi cổng nếu CVAT của bạn dùng cổng khác. Lab hỗ trợ CVAT nhánh 2.x từ 2.83. Cài SDK có cùng hai số đầu với CVAT. Ví dụ máy chạy CVAT 2.83.0 thì dùng:
 
    ```sh
