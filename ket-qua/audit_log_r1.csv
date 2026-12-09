@@ -1,0 +1,67 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L1,s01f02,7242,Car,A,B,2,E2,chinh,co,PL,đáy thấp hơn mặt đường 0.90 m ở 31 m; view bên
+1,L1,s01f02,7249,Car,A,B,2,E4,chinh,co,PL,"xe máy có người lái, camera cam08; Car -> Cyclist"
+1,L1,s01f24,7263,Car,A,B,2,E2,chinh,co,PL,đáy thấp hơn mặt đường 0.36 m ở 37 m; view bên
+1,L1,s01f24,7265,Car,A,B,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.45 m ở 34 m; view bên
+1,L1,s01f24,7266,Car,A,B,2,E2,chinh,co,PL,đáy thấp hơn mặt đường 0.64 m ở 41 m; view bên
+1,L1,s01f24,7270,Car,A,B,2,E2,chinh,co,PL,đáy cao hơn mặt đường 1.59 m ở 35 m; view bên
+1,L1,s01f24,7273,Car,A,B,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.70 m ở 30 m; view bên
+1,L1,s02f37,7279,Car,A,B,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.31 m ở 40 m; view bên
+1,L1,s02f37,7280,Car,A,B,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.36 m ở 43 m; view bên
+1,L1,s02f37,7281,Car,A,B,2,E6,chinh,co,PL,"xe đạp dựng ở bồn cây, không người lái; 11.5 m; kiểm camera"
+1,L1,s02f37,7283,Car,A,B,2,E4,chinh,co,PL,hai người đi bộ trên vỉa hè bị gộp thành một hộp Car; Car -> Pedestrian
+1,L1,s02f37,7284,Car,A,B,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.73 m ở 34 m; view bên
+1,L1,s04f07,7292,Car,A,B,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.31 m ở 31 m; view bên
+1,L1,s04f07,7302,Car,A,B,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.43 m ở 32 m; view bên
+1,L1,s04f07,7309,Car,A,B,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.42 m ở 50 m; view bên
+1,L1,s04f07,7310,Car,A,B,2,E6,chinh,co,PL,"lan can/rào xanh, không có xe; 14.3 m; kiểm camera"
+1,L1,s05f20,7320,Car,A,B,2,E6,chinh,co,PL,biển quảng cáo nhà chờ và bồn hoa; 16.2 m; kiểm camera
+1,L2,s01f48,7335,Cyclist,B,C,2,E2,chinh,co,PL,đáy thấp hơn mặt đường 0.68 m ở 38 m; view bên
+1,L2,s02f09,7354,Car,B,C,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.57 m ở 34 m; view bên
+1,L2,s02f09,7355,Car,B,C,2,E2,chinh,co,PL,đáy thấp hơn mặt đường 0.32 m ở 32 m; view bên
+1,L2,s02f09,7356,Car,B,C,2,E2,chinh,co,PL,đáy thấp hơn mặt đường 0.55 m ở 49 m; view bên
+1,L2,s03f22,7380,Car,B,C,2,E4,chinh,co,PL,"xe máy có người, camera cam07; Car -> Cyclist"
+1,L2,s05f29,7401,Car,B,C,2,E6,chinh,co,PL,bụi cây dải phân cách; 14.8 m; kiểm camera
+1,L2,s05f29,7403,Car,B,C,2,E6,chinh,co,PL,bụi cây sát lề; 8.9 m; kiểm camera
+1,L3,s01f15,7415,Car,C,D,2,E2,chinh,co,PL,đáy thấp hơn mặt đường 0.35 m ở 34 m; view bên
+1,L3,s01f15,7417,Car,C,D,2,E2,chinh,co,PL,đáy cao hơn mặt đường 1.02 m ở 35 m; view bên
+1,L3,s02f23,7428,Car,C,D,2,E4,chinh,co,PL,"xe máy có người lái, camera cam09; Car -> Cyclist"
+1,L3,s03f43,7455,Car,C,D,2,E6,chinh,co,PL,bụi cây dải phân cách; 19.1 m; kiểm camera
+1,L3,s03f43,7456,Car,C,D,2,E6,chinh,co,PL,bụi cây dải phân cách; 15.4 m; kiểm camera
+1,L3,s05f35,7475,Cyclist,C,D,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.92 m ở 37 m; view bên
+1,L4,s01f42,7491,Cyclist,D,E,2,E2,chinh,co,PL,đáy thấp hơn mặt đường 0.37 m ở 32 m; view bên
+1,L4,s01f42,7492,Car,D,E,2,E6,chinh,co,PL,hàng cây ven đường; 15.1 m; kiểm camera
+1,L4,s03f52,7509,Car,D,E,2,E6,chinh,co,PL,bụi cây thấp; 11.0 m; kiểm camera
+1,L4,s03f52,7513,Car,D,E,2,E6,chinh,co,PL,bụi cây dải phân cách; 19.5 m; kiểm camera
+1,L4,s05f06,7557,Car,D,E,2,E6,chinh,co,PL,hàng rào cây đỏ; 12.3 m; kiểm camera
+1,L5,s01f31,7570,Car,E,A,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.33 m ở 38 m; view bên
+1,L5,s01f31,7571,Cyclist,E,A,2,E2,chinh,co,PL,đáy thấp hơn mặt đường 0.92 m ở 31 m; view bên
+1,L5,s01f31,7573,Cyclist,E,A,2,E2,chinh,co,PL,đáy thấp hơn mặt đường 0.34 m ở 36 m; view bên
+1,L5,s02f55,7580,Pedestrian,E,A,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.59 m ở 37 m; view bên
+1,L5,s02f55,7582,Car,E,A,2,E6,chinh,co,PL,hòn non bộ và bồn hoa; 14.9 m; kiểm camera
+1,L5,s03f14,7587,Car,E,A,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.60 m ở 33 m; view bên
+1,L5,s03f14,7593,Car,E,A,2,E6,chinh,co,PL,bụi cây dải phân cách; 16.4 m; kiểm camera
+1,L5,s03f14,7594,Car,E,A,2,E6,chinh,co,PL,mép đường trống; 8.8 m; kiểm camera
+1,L5,s05f14,7610,Car,E,A,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.53 m ở 32 m; view bên
+1,L5,s05f14,7621,Car,E,A,2,E2,chinh,co,PL,đáy cao hơn mặt đường 1.01 m ở 36 m; view bên
+1,L5,s05f14,7623,Car,E,A,2,E6,chinh,co,PL,bụi cây sát xe; 5.8 m; kiểm camera
+1,L5,s05f45,7627,Car,E,A,2,E6,chinh,co,PL,cột biển báo và bụi cây; 11.9 m; kiểm camera
+1,L5,s05f45,7630,Car,E,A,2,E2,chinh,co,PL,đáy cao hơn mặt đường 0.31 m ở 35 m; view bên
+1,L5,s05f45,7634,Car,E,A,2,E6,chinh,co,PL,cột biển báo và bụi cây; 17.7 m; kiểm camera
+1,L1,s01f24,7268,Car,A,C,3,E6,chinh,co,PL,dãy xe đạp công cộng dựng; 32.0 m; K1 chưa xóa
+1,L1,s01f24,7270,Car,A,C,3,E6,chinh,co,PL,cột biển báo chỉ hướng; 34.7 m; K1 chưa xóa
+1,L1,s01f24,7273,Car,A,C,3,E6,chinh,co,PL,dãy xe đạp công cộng dựng; 30.3 m; K1 chưa xóa
+1,L1,s03f34,7289,Car,A,C,3,E6,chinh,co,PL,bồn cây trước cửa hàng; 27.2 m; K1 chưa xóa
+1,L1,s04f07,7301,Car,A,C,3,E4,chinh,co,PL,"xe tải thùng trắng, điểm cao 1.79 m; Car 3,36 m -> Truck 6,0 x 2,3 x 2,9"
+1,L1,s02f37,7636,Pedestrian,A,C,3,E5,nang,co,T,"người đi bộ thứ hai cạnh hộp 7283, cam07; 15 m; 15.0 m; T và K1 chưa thêm"
+1,L1,s01f24,7637,Bus,A,C,3,E5,nang,co,T,"xe buýt sau xe, thấy ở cam09; 21.1 m; T và K1 chưa thêm"
+1,L1,s04f07,7638,Bus,A,C,3,E5,nang,co,T,xe buýt xanh thấy ở cam01; 25.2 m; T và K1 chưa thêm
+1,L1,s04f07,7639,Bus,A,C,3,E5,chinh,co,T,"xe buýt xanh sau lan can, cam01; 42.9 m; T và K1 chưa thêm"
+1,L2,s01f48,7331,Car,B,D,3,E1,chinh,co,PL,"trục hộp lệch 39° so với trục cụm điểm; xe cùng làn đi xa, cam03"
+1,L3,s03f00,7640,Car,C,E,3,E5,nang,co,T,"xe van trắng sau xe đỏ, cam09; 20.8 m; T và K1 chưa thêm"
+1,L4,s01f42,7484,Car,D,A,3,E1,chinh,co,PL,"trục hộp lệch 37° so với trục cụm điểm; xe cùng làn đi xa, cam03"
+1,L4,s04f19,7641,Car,D,A,3,E5,nang,co,T,"xe trắng trong hàng chờ, cam01; 19.2 m; T và K1 chưa thêm"
+1,L4,s04f19,7642,Car,D,A,3,E5,nang,co,T,"xe sau taxi, cam01; 29.6 m; T và K1 chưa thêm"
+1,L5,s03f14,7643,Truck,E,B,3,E5,nang,co,T,"xe tải nhỏ thùng lửng xanh, cam03; 12.2 m; T và K1 chưa thêm"
+1,L5,s03f14,7644,Car,E,B,3,E5,chinh,co,T,"xe van trắng, cam09; 32.8 m; T và K1 chưa thêm"
+1,L5,s05f14,7645,Car,E,B,3,E5,chinh,co,T,"xe tối màu sau bụi cây, cam06; 39.9 m; T và K1 chưa thêm"
