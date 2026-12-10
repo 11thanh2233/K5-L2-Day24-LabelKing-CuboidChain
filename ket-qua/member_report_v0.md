@@ -1,6 +1,6 @@
 # Báo cáo điểm yếu v0 · Nhóm LabelKing
 
-Người tổng hợp: C (Audit lead). Nguồn: `audit_log_r1.csv` (66 dòng, 66 lỗi tìm thấy sau lượt 3; K1 ghi 49, K2 ghi 17) và `audit_report_r1.json`.
+Người tổng hợp: Bùi Anh Dũng (Audit lead). Nguồn: `audit_log_r1.csv` (66 dòng, 66 lỗi tìm thấy sau lượt 3; K1 ghi 49, K2 ghi 17) và `audit_report_r1.json`.
 
 Theo nguồn lỗi: 56 dòng PL (pre-label không ai sửa trước lượt kiểm), 10 dòng T (vật tác giả chưa thêm, đều là E5), 0 dòng K1.
 
@@ -8,11 +8,11 @@ Theo nguồn lỗi: 56 dòng PL (pre-label không ai sửa trước lượt ki�
 
 | Tác giả | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| A (L1) | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 |
-| B (L2) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| C (L3) | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| D (L4) | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
-| E (L5) | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
+| Võ Duy Thành (L1) | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 4 |
+| Trần Quang Nam (L2) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Bùi Anh Dũng (L3) | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| Nguyễn Minh Hiếu (L4) | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
+| Lê Vĩnh Khải (L5) | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
 
 Lỗi PL còn trong phần của từng tác giả sau lượt T (mọi mã): L1 22, L2 8, L3 6, L4 6, L5 14. Dạng chính: E2 ở 30–50 m (28 dòng; tác giả chỉ hạ đáy trong 30 m) và E6 trên bụi cây (21 dòng).
 
@@ -20,11 +20,11 @@ Lỗi PL còn trong phần của từng tác giả sau lượt T (mọi mã): L1
 
 | Người kiểm (K1 của) | E1 | E4 | E5 | E6 | Tổng bỏ lọt | Gây thêm |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| B (L1) | 0 | 1 | 4 | 4 | 9 | 0 |
-| C (L2) | 1 | 0 | 0 | 0 | 1 | 0 |
-| D (L3) | 0 | 0 | 1 | 0 | 1 | 0 |
-| E (L4) | 1 | 0 | 2 | 0 | 3 | 0 |
-| A (L5) | 0 | 0 | 3 | 0 | 3 | 0 |
+| Trần Quang Nam (L1) | 0 | 1 | 4 | 4 | 9 | 0 |
+| Bùi Anh Dũng (L2) | 1 | 0 | 0 | 0 | 1 | 0 |
+| Nguyễn Minh Hiếu (L3) | 0 | 0 | 1 | 0 | 1 | 0 |
+| Lê Vĩnh Khải (L4) | 1 | 0 | 2 | 0 | 3 | 0 |
+| Võ Duy Thành (L5) | 0 | 0 | 3 | 0 | 3 | 0 |
 
 "Gây thêm" theo nhật ký vòng 1 là 0 vì không dòng nào có `nguon_loi = K1`. Con số này chỉ cho biết K2 chưa ghi lỗi do K1, chưa chứng minh K1 không gây lỗi; cần đối chiếu Gold.
 
@@ -44,11 +44,11 @@ Cùng định nghĩa ở hai vòng: **số lỗi người kiểm tìm thấy tro
 
 | Thành viên | Điểm yếu (có số) | Hành động đo được ở vòng 2 | Chỉ số kiểm tra | Vòng 1 | Mục tiêu vòng 2 |
 | --- | --- | --- | --- | ---: | ---: |
-| A | Phần L1 còn 10 lỗi trong 30 m sau lượt tác giả (2,00/10 hộp); 4/10 là E5 xe buýt, người đi bộ chưa thêm | Mở đủ 7 camera và đánh dấu mọi xe buýt, người, xe hai bánh trong 30 m trước khi lưu | Lỗi/10 hộp ≤ 30 m trong phần L1 | 2,00 | 1,00 |
-| B | Làm K1 của L1 bỏ lọt 5 lỗi trong 30 m (1,00/10 hộp), gồm 4 E5 và 1 E4 | Sau khi kiểm từng hộp, quét lại frame theo vòng 10 m / 20 m / 30 m ở view Top trước khi chuyền | Lỗi K2 tìm thêm sau lượt K1 của B / 10 hộp ≤ 30 m | 1,00 | 0,50 |
-| C | Phần L3 còn 4 lỗi trong 30 m (0,91/10 hộp): 2 E6 trên bụi cây, 1 E4, 1 E5 | Với mọi hộp có cờ R_FLAT hoặc ở cạnh dải bụi cây: mở camera trước khi giữ | Lỗi/10 hộp ≤ 30 m trong phần L3 | 0,91 | 0,45 |
-| D | Phần L4 còn 6 lỗi trong 30 m (0,90/10 hộp): 4 E6, 2 E5 | Chạy `checks.py` trước khi chuyền và xử lý hết cờ R_FLAT/R_NARROW; quét VRU trong 30 m | Lỗi/10 hộp ≤ 30 m trong phần L4 | 0,90 | 0,45 |
-| E | Phần L5 còn 7 lỗi trong 30 m (1,56/10 hộp), 6/7 là E6 trên bụi cây và biển báo | Xóa hộp xe khi camera chỉ thấy bụi cây/cột; kiểm từng hộp ở cạnh dải phân cách | Lỗi/10 hộp ≤ 30 m trong phần L5 | 1,56 | 0,80 |
+| Võ Duy Thành | Phần L1 còn 10 lỗi trong 30 m sau lượt tác giả (2,00/10 hộp); 4/10 là E5 xe buýt, người đi bộ chưa thêm | Mở đủ 7 camera và đánh dấu mọi xe buýt, người, xe hai bánh trong 30 m trước khi lưu | Lỗi/10 hộp ≤ 30 m trong phần L1 | 2,00 | 1,00 |
+| Trần Quang Nam | Làm K1 của L1 bỏ lọt 5 lỗi trong 30 m (1,00/10 hộp), gồm 4 E5 và 1 E4 | Sau khi kiểm từng hộp, quét lại frame theo vòng 10 m / 20 m / 30 m ở view Top trước khi chuyền | Lỗi K2 tìm thêm sau lượt K1 của Trần Quang Nam / 10 hộp ≤ 30 m | 1,00 | 0,50 |
+| Bùi Anh Dũng | Phần L3 còn 4 lỗi trong 30 m (0,91/10 hộp): 2 E6 trên bụi cây, 1 E4, 1 E5 | Với mọi hộp có cờ R_FLAT hoặc ở cạnh dải bụi cây: mở camera trước khi giữ | Lỗi/10 hộp ≤ 30 m trong phần L3 | 0,91 | 0,45 |
+| Nguyễn Minh Hiếu | Phần L4 còn 6 lỗi trong 30 m (0,90/10 hộp): 4 E6, 2 E5 | Chạy `checks.py` trước khi chuyền và xử lý hết cờ R_FLAT/R_NARROW; quét VRU trong 30 m | Lỗi/10 hộp ≤ 30 m trong phần L4 | 0,90 | 0,45 |
+| Lê Vĩnh Khải | Phần L5 còn 7 lỗi trong 30 m (1,56/10 hộp), 6/7 là E6 trên bụi cây và biển báo | Xóa hộp xe khi camera chỉ thấy bụi cây/cột; kiểm từng hộp ở cạnh dải phân cách | Lỗi/10 hộp ≤ 30 m trong phần L5 | 1,56 | 0,80 |
 
 Chỉ số và mục tiêu chốt trước vòng 2 (phút 150) và không đổi sau đó.
 

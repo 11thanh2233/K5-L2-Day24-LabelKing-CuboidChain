@@ -1,24 +1,24 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
-2,L1,s02f37,7283,Pedestrian,A,C,2,E6,chinh,co,T,"hộp Pedestrian nằm trên gốc cây, người đi bộ ở hộp 7636 bên cạnh; lỗi do lượt K1 vòng 1 dời hộp",khong
-2,L1,s04f07,7638,Bus,A,C,2,E4,chinh,co,T,"xe tải thùng trắng-xanh lá, không phải xe buýt; 25 m, cam06; Bus -> Truck",khong
-2,L1,s02f37,7646,Cyclist,A,C,2,E5,nang,co,T,"xe máy có người lái trên làn, cam01; 8.2 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L1,s03f34,7647,Cyclist,A,C,2,E5,nang,co,T,"xe máy có người lái, cam01; 11.5 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L2,s02f09,7648,Cyclist,B,D,2,E5,nang,co,T,"người đạp xe đạp trước chốt cảnh sát, cam01; 14.4 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L4,s01f42,7649,Cyclist,D,A,2,E5,nang,co,T,"người đạp xe tối màu trên vỉa hè, cam07; 11.2 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L4,s03f52,7650,Cyclist,D,A,2,E5,nang,co,T,"người đạp xe áo trắng sau lan can, cam01; 9.6 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L4,s04f19,7651,Cyclist,D,A,2,E5,nang,co,T,"xe máy có người lái trên làn, cam09; 12.1 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L4,s04f28,7652,Cyclist,D,A,2,E5,nang,co,T,"xe máy có người lái trên làn, cam09; 11.8 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L1,s01f24,7653,Cyclist,A,B,3,E5,nang,co,T,"người đi xe máy cạnh xe hàng có ô, cam07; 17.3 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L1,s03f34,7654,Pedestrian,A,B,3,E5,nang,co,T,"người đi bộ trên vỉa hè, cam09; 21.9 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L2,s05f29,7408,Car,B,C,3,E8,nhe,co,PL,"xe tối màu sau bụi cây, chỉ thấy nóc, cam01; occluded 0 -> 1 theo R-LK-01",khong
-2,L2,s05f29,7409,Car,B,C,3,E8,nhe,co,PL,"xe van trắng sau bụi cây, cam09; occluded 0 -> 1 theo R-LK-01",khong
-2,L2,s03f22,7367,Car,B,C,3,E8,nhe,co,PL,"xe sau bụi cây dải phân cách, cam01; occluded 0 -> 1 theo R-LK-01",co
-2,L2,s02f09,7655,Pedestrian,B,C,3,E5,nang,co,T,"người mặc áo mưa xanh đứng ở vạch qua đường, cam08; 19.5 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L2,s02f09,7656,Cyclist,B,C,3,E5,nang,co,T,"xe máy áo đỏ cạnh xe đạp, cam07; 14.9 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L2,s03f22,7657,Pedestrian,B,C,3,E5,nang,co,T,"người đi bộ qua đường, cam09; 28.8 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L4,s01f42,7658,Cyclist,D,E,3,E5,nang,co,T,"người đạp xe áo đỏ trên vỉa hè, cam01; 16.4 m; quét theo R-LK-06 (ĐX-01)",khong
-2,L5,s05f14,7612,Car,E,A,3,E8,nhe,co,PL,"xe sau dải bụi cây, chỉ thấy nóc, cam09; occluded 0 -> 1 theo R-LK-01",khong
-2,L5,s05f14,7616,Car,E,A,3,E8,nhe,co,PL,"xe trắng sau bụi cây, cam01; occluded 0 -> 1 theo R-LK-01",khong
-2,L5,s05f14,7617,Car,E,A,3,E8,nhe,co,PL,"xe sau bụi cây, thấy nóc, cam06; occluded 0 -> 1 theo R-LK-01",khong
-2,L5,s05f14,7622,Car,E,A,3,E8,nhe,co,PL,"xe sau bụi cây, thấy nóc, cam06; occluded 0 -> 1 theo R-LK-01",khong
-2,L5,s05f14,7659,Cyclist,E,A,3,E5,nang,co,T,"xe máy có người lái phía sau, cam09; 25.3 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L1,s02f37,7283,Pedestrian,Võ Duy Thành,Bùi Anh Dũng,2,E6,chinh,co,T,"hộp Pedestrian nằm trên gốc cây, người đi bộ ở hộp 7636 bên cạnh; lỗi do lượt K1 vòng 1 dời hộp",khong
+2,L1,s04f07,7638,Bus,Võ Duy Thành,Bùi Anh Dũng,2,E4,chinh,co,T,"xe tải thùng trắng-xanh lá, không phải xe buýt; 25 m, cam06; Bus -> Truck",khong
+2,L1,s02f37,7646,Cyclist,Võ Duy Thành,Bùi Anh Dũng,2,E5,nang,co,T,"xe máy có người lái trên làn, cam01; 8.2 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L1,s03f34,7647,Cyclist,Võ Duy Thành,Bùi Anh Dũng,2,E5,nang,co,T,"xe máy có người lái, cam01; 11.5 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L2,s02f09,7648,Cyclist,Trần Quang Nam,Nguyễn Minh Hiếu,2,E5,nang,co,T,"người đạp xe đạp trước chốt cảnh sát, cam01; 14.4 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L4,s01f42,7649,Cyclist,Nguyễn Minh Hiếu,Võ Duy Thành,2,E5,nang,co,T,"người đạp xe tối màu trên vỉa hè, cam07; 11.2 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L4,s03f52,7650,Cyclist,Nguyễn Minh Hiếu,Võ Duy Thành,2,E5,nang,co,T,"người đạp xe áo trắng sau lan can, cam01; 9.6 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L4,s04f19,7651,Cyclist,Nguyễn Minh Hiếu,Võ Duy Thành,2,E5,nang,co,T,"xe máy có người lái trên làn, cam09; 12.1 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L4,s04f28,7652,Cyclist,Nguyễn Minh Hiếu,Võ Duy Thành,2,E5,nang,co,T,"xe máy có người lái trên làn, cam09; 11.8 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L1,s01f24,7653,Cyclist,Võ Duy Thành,Trần Quang Nam,3,E5,nang,co,T,"người đi xe máy cạnh xe hàng có ô, cam07; 17.3 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L1,s03f34,7654,Pedestrian,Võ Duy Thành,Trần Quang Nam,3,E5,nang,co,T,"người đi bộ trên vỉa hè, cam09; 21.9 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L2,s05f29,7408,Car,Trần Quang Nam,Bùi Anh Dũng,3,E8,nhe,co,PL,"xe tối màu sau bụi cây, chỉ thấy nóc, cam01; occluded 0 -> 1 theo R-LK-01",khong
+2,L2,s05f29,7409,Car,Trần Quang Nam,Bùi Anh Dũng,3,E8,nhe,co,PL,"xe van trắng sau bụi cây, cam09; occluded 0 -> 1 theo R-LK-01",khong
+2,L2,s03f22,7367,Car,Trần Quang Nam,Bùi Anh Dũng,3,E8,nhe,co,PL,"xe sau bụi cây dải phân cách, cam01; occluded 0 -> 1 theo R-LK-01",co
+2,L2,s02f09,7655,Pedestrian,Trần Quang Nam,Bùi Anh Dũng,3,E5,nang,co,T,"người mặc áo mưa xanh đứng ở vạch qua đường, cam08; 19.5 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L2,s02f09,7656,Cyclist,Trần Quang Nam,Bùi Anh Dũng,3,E5,nang,co,T,"xe máy áo đỏ cạnh xe đạp, cam07; 14.9 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L2,s03f22,7657,Pedestrian,Trần Quang Nam,Bùi Anh Dũng,3,E5,nang,co,T,"người đi bộ qua đường, cam09; 28.8 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L4,s01f42,7658,Cyclist,Nguyễn Minh Hiếu,Lê Vĩnh Khải,3,E5,nang,co,T,"người đạp xe áo đỏ trên vỉa hè, cam01; 16.4 m; quét theo R-LK-06 (ĐX-01)",khong
+2,L5,s05f14,7612,Car,Lê Vĩnh Khải,Võ Duy Thành,3,E8,nhe,co,PL,"xe sau dải bụi cây, chỉ thấy nóc, cam09; occluded 0 -> 1 theo R-LK-01",khong
+2,L5,s05f14,7616,Car,Lê Vĩnh Khải,Võ Duy Thành,3,E8,nhe,co,PL,"xe trắng sau bụi cây, cam01; occluded 0 -> 1 theo R-LK-01",khong
+2,L5,s05f14,7617,Car,Lê Vĩnh Khải,Võ Duy Thành,3,E8,nhe,co,PL,"xe sau bụi cây, thấy nóc, cam06; occluded 0 -> 1 theo R-LK-01",khong
+2,L5,s05f14,7622,Car,Lê Vĩnh Khải,Võ Duy Thành,3,E8,nhe,co,PL,"xe sau bụi cây, thấy nóc, cam06; occluded 0 -> 1 theo R-LK-01",khong
+2,L5,s05f14,7659,Cyclist,Lê Vĩnh Khải,Võ Duy Thành,3,E5,nang,co,T,"xe máy có người lái phía sau, cam09; 25.3 m; quét theo R-LK-06 (ĐX-01)",khong

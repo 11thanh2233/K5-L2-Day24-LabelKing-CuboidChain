@@ -4,7 +4,7 @@
 | --- | --- |
 | Mã nhóm | LabelKing |
 | Lớp | K5-L2 |
-| Số thành viên | 5 (bí danh A, B, C, D, E theo thứ tự 1…5) |
+| Số thành viên | 5: Võ Duy Thành (2A202603211), Trần Quang Nam (2A202603118), Bùi Anh Dũng (2A202603033), Nguyễn Minh Hiếu (2A202603169), Lê Vĩnh Khải (2A202603322) |
 | SEED gói frame | `DAY24-LABELKING-20261209` |
 | SHA256 `local/frames.txt` (in bởi `session.py`) | `fd5d1abd8211194aeb27172838b5d47b68d729060aeaac7eafc8f2b85cf583f2` |
 | Dữ liệu | Data-VF (5 sequence × 60 frame), 30 frame = 6 frame × 5 phần việc |
@@ -17,11 +17,11 @@ Gói frame không đi kèm danh sách cố định nên nhóm bốc 6 frame/sequ
 
 | Phần việc | Frame | Task CVAT | T | K1 | K2 | Hộp pre-label (r0) |
 | --- | --- | ---: | --- | --- | --- | ---: |
-| L1 | s01f02 s01f24 s02f37 s03f34 s04f07 s05f20 | 59 | A | B | C | 88 |
-| L2 | s01f48 s02f09 s02f46 s03f22 s04f37 s05f29 | 60 | B | C | D | 90 |
-| L3 | s01f15 s02f23 s03f00 s03f43 s04f56 s05f35 | 61 | C | D | E | 66 |
-| L4 | s01f42 s02f01 s03f52 s04f19 s04f28 s05f06 | 62 | D | E | A | 88 |
-| L5 | s01f31 s02f55 s03f14 s04f46 s05f14 s05f45 | 63 | E | A | B | 70 |
+| L1 | s01f02 s01f24 s02f37 s03f34 s04f07 s05f20 | 59 | Võ Duy Thành | Trần Quang Nam | Bùi Anh Dũng | 88 |
+| L2 | s01f48 s02f09 s02f46 s03f22 s04f37 s05f29 | 60 | Trần Quang Nam | Bùi Anh Dũng | Nguyễn Minh Hiếu | 90 |
+| L3 | s01f15 s02f23 s03f00 s03f43 s04f56 s05f35 | 61 | Bùi Anh Dũng | Nguyễn Minh Hiếu | Lê Vĩnh Khải | 66 |
+| L4 | s01f42 s02f01 s03f52 s04f19 s04f28 s05f06 | 62 | Nguyễn Minh Hiếu | Lê Vĩnh Khải | Võ Duy Thành | 88 |
+| L5 | s01f31 s02f55 s03f14 s04f46 s05f14 s05f45 | 63 | Lê Vĩnh Khải | Võ Duy Thành | Trần Quang Nam | 70 |
 
 Tổng r0: 402 cuboid (Car 350, Cyclist 47, Pedestrian 5; model không ra Truck/Bus ở gói này).
 
@@ -29,11 +29,11 @@ Tổng r0: 402 cuboid (Car 350, Cyclist 47, Pedestrian 5; model không ra Truck/
 
 | Vai | Thành viên |
 | --- | --- |
-| Guideline owner | A |
-| Script lead | B |
-| Audit lead | C |
-| QA lead | D |
-| Điều phối lịch, đồng hồ, kiểm tên snapshot | E |
+| Guideline owner | Võ Duy Thành |
+| Script lead | Trần Quang Nam |
+| Audit lead | Bùi Anh Dũng |
+| QA lead | Nguyễn Minh Hiếu |
+| Điều phối lịch, đồng hồ, kiểm tên snapshot | Lê Vĩnh Khải |
 
 ## Số hộp qua các lượt vòng 1
 
@@ -62,8 +62,8 @@ Lịch vòng 2 (`schedule_r2.csv`) giữ tác giả và frame, đổi chỗ K1/K
 
 | Phần việc | T | K1 vòng 2 | K2 vòng 2 |
 | --- | --- | --- | --- |
-| L1 | A | C | B |
-| L2 | B | D | C |
-| L3 | C | E | D |
-| L4 | D | A | E |
-| L5 | E | B | A |
+| L1 | Võ Duy Thành | Bùi Anh Dũng | Trần Quang Nam |
+| L2 | Trần Quang Nam | Nguyễn Minh Hiếu | Bùi Anh Dũng |
+| L3 | Bùi Anh Dũng | Lê Vĩnh Khải | Nguyễn Minh Hiếu |
+| L4 | Nguyễn Minh Hiếu | Võ Duy Thành | Lê Vĩnh Khải |
+| L5 | Lê Vĩnh Khải | Trần Quang Nam | Võ Duy Thành |

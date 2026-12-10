@@ -1,8 +1,8 @@
 lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
-L1,s01f24,QF-01,xac_minh,Pedestrian,16.1,E5,nang,R-LK-06,"cụm 79 điểm cao 1,2–2,0 m, người đứng cạnh nhóm xe máy ở cam07",D,,
-L1,s01f24,QF-02,xac_minh,Pedestrian,13.2,E5,nang,R-LK-06,"cụm 77 điểm, người đứng ở vạch qua đường cam07",D,,
-L2,s05f29,QF-03,xac_minh,Car,5,E6,chinh,R-LK-02,hộp nhỏ nằm trong hộp xe xám sát xe ego ở cam07/cam08 (hộp trùng),D,,chưa gắn được ID trên ảnh ghép; mở CVAT task 60 để xác định
-L3,s05f35,QF-04,xac_minh,Cyclist,25,E6,chinh,R-LK-02,"3 hộp Cyclist xanh lá trên hàng rào cây đỏ ở cam06, không có người",D,,
-L4,s01f42,QF-05,xac_minh,Cyclist,20,E6,chinh,R-LK-02,2 hộp Cyclist trên bãi cỏ trống ở cam06,D,,
-L5,s05f45,QF-06,xac_minh,Truck,22.1,E5,nang,R-LK-05,"cụm 2075 điểm, xe tải ben xanh lá ở cam06, không có hộp",D,,
-L5,s05f45,QF-07,cho_phan_xu,Car,15,E5,nang,R-LK-02,xe con xanh dương cạnh bồn cây ở cam01; cụm điểm dính bồn cây nên chưa tách được,D,Coach,cần xác nhận khoảng cách trên CVAT
+L1,s01f24,QF-01,xac_minh,Pedestrian,16.1,E5,nang,R-LK-06,"cụm 79 điểm cao 1,2–2,0 m, người đứng cạnh nhóm xe máy ở cam07",Nguyễn Minh Hiếu,,
+L1,s01f24,QF-02,xac_minh,Pedestrian,13.2,E5,nang,R-LK-06,"cụm 77 điểm, người đứng ở vạch qua đường cam07",Nguyễn Minh Hiếu,,
+L2,s05f29,QF-03,xac_minh,Car,5,E6,chinh,R-LK-02,hộp nhỏ nằm trong hộp xe xám sát xe ego ở cam07/cam08 (hộp trùng),Nguyễn Minh Hiếu,,chưa gắn được ID trên ảnh ghép; mở CVAT task 60 để xác định
+L3,s05f35,QF-04,xac_minh,Cyclist,25,E6,chinh,R-LK-02,"3 hộp Cyclist xanh lá trên hàng rào cây đỏ ở cam06, không có người",Nguyễn Minh Hiếu,,
+L4,s01f42,QF-05,xac_minh,Cyclist,20,E6,chinh,R-LK-02,2 hộp Cyclist trên bãi cỏ trống ở cam06,Nguyễn Minh Hiếu,,
+L5,s05f45,QF-06,xac_minh,Truck,22.1,E5,nang,R-LK-05,"cụm 2075 điểm, xe tải ben xanh lá ở cam06, không có hộp",Nguyễn Minh Hiếu,,
+L5,s05f45,QF-07,cho_phan_xu,Car,15,E5,nang,R-LK-02,xe con xanh dương cạnh bồn cây ở cam01; cụm điểm dính bồn cây nên chưa tách được,Nguyễn Minh Hiếu,Coach,cần xác nhận khoảng cách trên CVAT

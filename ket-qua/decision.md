@@ -2,7 +2,7 @@
 
 **Quyết định: REWORK**
 
-Người ký: D (QA lead). Ngày 09/12/2026.
+Người ký: Nguyễn Minh Hiếu (QA lead). Ngày 09/12/2026.
 
 ## Lô đã khóa
 

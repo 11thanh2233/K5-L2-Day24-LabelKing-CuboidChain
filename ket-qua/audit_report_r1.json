@@ -1,64 +1,64 @@
 {
   "loi_tac_gia": [
     {
-      "tac_gia": "A",
+      "tac_gia": "Võ Duy Thành",
       "ma_loi": "E5",
       "so_loi": 4
     },
     {
-      "tac_gia": "C",
+      "tac_gia": "Bùi Anh Dũng",
       "ma_loi": "E5",
       "so_loi": 1
     },
     {
-      "tac_gia": "D",
+      "tac_gia": "Nguyễn Minh Hiếu",
       "ma_loi": "E5",
       "so_loi": 2
     },
     {
-      "tac_gia": "E",
+      "tac_gia": "Lê Vĩnh Khải",
       "ma_loi": "E5",
       "so_loi": 3
     }
   ],
   "loi_con_ton_sau_k1": [
     {
-      "k1": "A",
+      "k1": "Võ Duy Thành",
       "ma_loi": "E5",
       "so_loi": 3
     },
     {
-      "k1": "B",
+      "k1": "Trần Quang Nam",
       "ma_loi": "E4",
       "so_loi": 1
     },
     {
-      "k1": "B",
+      "k1": "Trần Quang Nam",
       "ma_loi": "E5",
       "so_loi": 4
     },
     {
-      "k1": "B",
+      "k1": "Trần Quang Nam",
       "ma_loi": "E6",
       "so_loi": 4
     },
     {
-      "k1": "C",
+      "k1": "Bùi Anh Dũng",
       "ma_loi": "E1",
       "so_loi": 1
     },
     {
-      "k1": "D",
+      "k1": "Nguyễn Minh Hiếu",
       "ma_loi": "E5",
       "so_loi": 1
     },
     {
-      "k1": "E",
+      "k1": "Lê Vĩnh Khải",
       "ma_loi": "E1",
       "so_loi": 1
     },
     {
-      "k1": "E",
+      "k1": "Lê Vĩnh Khải",
       "ma_loi": "E5",
       "so_loi": 2
     }

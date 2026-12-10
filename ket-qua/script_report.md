@@ -1,6 +1,6 @@
 # Báo cáo sprint script · Nhóm LabelKing
 
-Người viết: B (Script lead). Công cụ đo: `scripts/script_eval.py`, chạy trên snapshot **T** và **K1** của cả 5 phần việc (lượt 2 nối với `_T`, lượt 3 nối với `_K1`). Không đo trên `_K2`.
+Người viết: Trần Quang Nam (Script lead). Công cụ đo: `scripts/script_eval.py`, chạy trên snapshot **T** và **K1** của cả 5 phần việc (lượt 2 nối với `_T`, lượt 3 nối với `_K1`). Không đo trên `_K2`.
 
 ## Bộ luật trong `checks.py` (8 luật, 5 luật nhóm thêm)
 
